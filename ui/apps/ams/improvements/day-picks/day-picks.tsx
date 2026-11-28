@@ -1,19 +1,44 @@
 // In our improvements, each day of the Meeting Calendar starts with the attendee's best talks that day.
-import type { AroundAbstract, AroundMatch, AroundPools } from "@repo/host-contracts";
+import type { AroundAbstract, AroundMatch, AroundPools, LaidOutSession, SessionSummary } from "@repo/host-contracts";
 import { useFormatter, useTranslations } from "next-intl";
 import Link from "next/link";
 
+import { DayList } from "@/base/calendar";
 import { aroundAbstract } from "@/improvements/matches/matches";
+import { MEETING_ZONE } from "@/shared/app";
 import { When } from "@/shared/meeting-time";
 import { Badge } from "@/shared/ui/badge";
 import type { Change } from "@/versions/change";
+import { GoldOutline } from "@/versions/gold";
 
-/** Above the Meeting Calendar's day, the day's best talks for the abstract. */
-export const dayPicks: Change<"calendar.beforeDay"> = {
-  at: "calendar.beforeDay",
+/** In place of the Meeting Calendar's day, the day's best talks for the abstract, then the day's sessions. */
+export const dayPicks: Change<"calendar.day"> = {
+  at: "calendar.day",
   label: "dayPicks",
-  render: async ({ date }) => <DayPicksView date={date} around={await aroundAbstract()} />,
+  outlinesItself: true,
+  render: async ({ date, sessions }, label) => <CalendarDayPicks date={date} sessions={sessions} around={await aroundAbstract()} label={label} />,
 };
+
+/** The sessions a test set's layout places on a day, at their start there. */
+function laidOutOn(date: string, layout: LaidOutSession[]): SessionSummary[] {
+  const dayOf = new Intl.DateTimeFormat("en-CA", { timeZone: MEETING_ZONE, year: "numeric", month: "2-digit", day: "2-digit" });
+  return layout.map((laid) => laid.session).filter((s) => s.startsAt && dayOf.format(new Date(s.startsAt)) === date);
+}
+
+/** The Meeting Calendar's day: the day's box in its gold outline, drawn even when empty, then the day's sessions as AMS
+ *  lists them, or, with a test set's layout, the sessions the layout places on the day, under one gold note. */
+export function CalendarDayPicks({ date, sessions, around, label }: { date: string; sessions: SessionSummary[]; around: AroundAbstract; label: string }) {
+  const changes = useTranslations("versions.change");
+  return (
+    <>
+      <GoldOutline label={label}>
+        <DayPicksView date={date} around={around} />
+      </GoldOutline>
+      {around.layout && <GoldOutline label={changes("laidOut")} />}
+      <DayList sessions={around.layout ? laidOutOn(date, around.layout) : sessions} />
+    </>
+  );
+}
 
 /** The talks the backend's pool for this day holds, as many as a day shows, one from each session, the better score
  *  first; never padded. */

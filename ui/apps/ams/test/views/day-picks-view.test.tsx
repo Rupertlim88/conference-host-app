@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
 import type { AroundAbstract, AroundMatch } from "@repo/host-contracts";
-import { within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { expect, test } from "vitest";
 
-import { DayPicksView } from "@/improvements/day-picks/day-picks";
+import { DayList } from "@/base/calendar";
+import { CalendarDayPicks, DayPicksView } from "@/improvements/day-picks/day-picks";
 
-import { aroundPools, talkSummary, track } from "../fixtures";
+import { aroundPools, sessionSummary, talkSummary, track } from "../fixtures";
 import { renderApp } from "../render";
 
 const health = track({ id: "1958", title: "18th Conference on Environment and Health" });
@@ -68,4 +69,50 @@ test("when the matching API cannot answer, one line says so", () => {
 
 test("with no abstract, one line says so", () => {
   expect(shown("2027-01-12", { abstract: null, abstractTrackIds: [], pools: null, layout: null }).textContent).toBe("The demo has no abstract to pick talks for yet.");
+});
+
+// The calendar's day in our improvements: the day's box first, then the day's sessions.
+const LABEL = "Our change: your best talks today";
+const LAID_OUT = "Our change: sessions and talks sit where the test set lays them out";
+const lightning = sessionSummary({ id: "76096", title: "Global Lightning Observations and Climatology", startsAt: "2027-01-12T15:30:00.000Z", endsAt: "2027-01-12T17:00:00.000Z" });
+const coffee = sessionSummary({ id: "75349", kind: "Break", title: "Coffee Break", startsAt: "2027-01-12T17:00:00.000Z", endsAt: "2027-01-12T17:45:00.000Z" });
+const day = [lightning, coffee];
+/** The base's list for these sessions, as HTML. */
+function amsList(sessions = day) {
+  const { container, unmount } = renderApp(<DayList sessions={sessions} />);
+  const html = container.innerHTML;
+  unmount();
+  return html;
+}
+
+test("the calendar's day opens with the day's box in its gold outline, then the day's sessions exactly as AMS lists them", () => {
+  const base = amsList();
+  const { container } = renderApp(<CalendarDayPicks date="2027-01-12" sessions={day} around={around()} label={LABEL} />);
+  const box = screen.getByText(LABEL).closest("section")!;
+  expect(container.firstElementChild).toBe(box);
+  expect(within(box).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/talks/53", "/talks/486"]);
+  const rest = container.cloneNode(true) as HTMLElement;
+  rest.firstElementChild!.remove();
+  expect(rest.innerHTML).toBe(base);
+});
+
+test("the day's box is drawn even when it has nothing to show", () => {
+  renderApp(<CalendarDayPicks date="2027-01-13" sessions={day} around={around()} label={LABEL} />);
+  expect(screen.getByText(LABEL).closest("section")!.textContent).toBe(LABEL);
+});
+
+test("with a test set's layout, the day holds the sessions the layout places on it, at their start there, under one gold note", () => {
+  // The layout moves the lightning session to 2:00 PM and leaves the coffee break off the day.
+  const moved = { ...lightning, startsAt: "2027-01-12T21:00:00.000Z", endsAt: "2027-01-12T22:30:00.000Z" };
+  const elsewhere = { ...coffee, id: "75350", startsAt: "2027-01-13T17:00:00.000Z", endsAt: "2027-01-13T17:45:00.000Z" };
+  const laidOut = around({ layout: [{ session: moved, talks: [] }, { session: elsewhere, talks: [] }] });
+  renderApp(<CalendarDayPicks date="2027-01-12" sessions={day} around={laidOut} label={LABEL} />);
+  expect(screen.getByText(LAID_OUT)).toBeInTheDocument();
+  expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["2:00 PM - 3:30 PM"]);
+  expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/talks/53", "/talks/486", "/sessions/76096"]);
+});
+
+test("without a layout, there is no note about one", () => {
+  renderApp(<CalendarDayPicks date="2027-01-12" sessions={day} around={around()} label={LABEL} />);
+  expect(screen.queryByText(LAID_OUT)).not.toBeInTheDocument();
 });

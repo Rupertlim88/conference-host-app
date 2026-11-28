@@ -15,12 +15,12 @@ export interface ChangePoints {
   "talk.afterAbstract": { talkId: string };
   /** Conferences and Symposia's whole list. */
   "programmes.list": { tracks: Track[] };
-  /** Above the Meeting Calendar's list of one day's sessions; the base shows nothing there. */
-  "calendar.beforeDay": { date: string };
   /** The Meeting Calendar's list of one day's sessions, below the day's heading and the strip of days. */
   "calendar.day": { date: string; sessions: SessionSummary[] };
   /** On a session's page, its list of talks, under Presentations. */
   "session.talks": { session: SessionDetail };
+  /** On My Schedule, under its title, above the guest's starred lists; the base shows nothing there. */
+  "schedule.beforeList": Record<string, never>;
 }
 type Point = keyof ChangePoints;
 

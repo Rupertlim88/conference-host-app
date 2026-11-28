@@ -333,16 +333,17 @@
     "change": {
       "relatedTalks": "Our change: related talks",
       "conferencePicks": "Our change: other conferences, ranked for your abstract",
-      "calendarPicks": "Our change: recommended around your abstract",
+      "timeSlotPicks": "Our change: recommended for each time slot, around your abstract",
       "sessionPicks": "Our change: come for this talk",
       "dayPicks": "Our change: your best talks today",
       "laidOut": "Our change: sessions and talks sit where the test set lays them out"
     }
   },
   "improvements": {
-    "calendarPicks": {
+    "timeSlotPicks": {
+      "pickedFor": "Picked for your abstract: up to two sessions in each time slot",
       "talkAt": "Related talk at <time></time>",
-      "unavailable": "The matching API cannot answer right now, so no sessions are recommended around your abstract and the calendar stays as AMS has it.",
+      "unavailable": "The matching API cannot answer right now, so no sessions are recommended around your abstract.",
       "noAbstract": "The demo has no abstract to recommend sessions around yet."
     },
     "why": "<b>Why:</b> {reason}",

@@ -28,8 +28,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
    base a version may change, and holds each version's changes: the base changes nothing, and each other version's
    list of changes comes from its own folder. A change replaces what the base shows there, or adds to it. The chosen
    version is read on the server from the guest's choice, so a page never shows the base first. The change point draws the change's gold outline and label (the AMS UI's rule on gold
-   outlines); a change that edits only parts of what the base shows there, such as each time block of a calendar day
-   or one talk of a session, outlines each part itself. Where the version changes nothing, the base shows as it is.
+   outlines); a change that edits only parts of what the base shows there, such as the calendar's day, whose box
+   sits above AMS's list, or one talk of a session, outlines each part itself. Where the version changes nothing, the base shows as it is.
    *How:* code alone: a server component reading the guest's cookie; the pages place the change points.
    *File:* `change.tsx`
 

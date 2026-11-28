@@ -37,7 +37,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
    - **Across the whole meeting:** on each talk's page, the talks related to that talk.
    - **Per conference:** Conferences and Symposia ranked by the best talk for the attendee in each conference, each with its reason. The attendee's own conferences are left out, so it always points them to other conferences.
    - **Per day:** the best talks for the attendee on each day of the meeting, across all its conferences.
-   - **Per time block:** the Meeting Calendar, with up to two recommended sessions at the top of each time block.
+   - **Per time block:** My Schedule, with up to two recommended sessions for each time block.
    - **Per session:** a session page's talk to come for, and in a poster session the board to visit first.
 
 ### Organisers

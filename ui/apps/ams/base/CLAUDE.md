@@ -53,7 +53,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
     sessions from the meeting's start, or else the earliest day with sessions; with no sessions at all it goes home. A
     strip of days marks the current one. Sessions with the same start and end are grouped, earliest first; untimed
     sessions are left out; a day with none says so; an address that is not a date is "not found". The day's list is
-    a change point, where our versions can change it. Above the day's list is a change point too.
+    a change point, where our versions can change it.
     *How:* code alone; the calendar's pages count with this file.
     *File:* `calendar.tsx`
 
@@ -94,7 +94,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 11. **A guest stars talks and sessions, and My Schedule lists what they starred.** The star shows whether it is on, and
     cannot be pressed while stars load or a change saves. My Schedule lists sessions, then presentations; with nothing
-    starred, it says how to add some.
+    starred, it says how to add some. Under its title is a change point, where our versions can add to the page.
     *How:* code alone; the schedule page counts with this file.
     *File:* `my-schedule.tsx`
 

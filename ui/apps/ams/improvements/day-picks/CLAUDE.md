@@ -20,8 +20,10 @@ Everything else is a lower level, written by Claude to carry out these specifica
    three the matching API lists in its pool for that day, for the fixed abstract, the better score first and never
    padded with weak ones. Each shows its time, number and title, whether it is a close or an unexpected match, its
    conference and the reason, and links to the talk. They sit in a gold outline saying they were picked for the attendee's abstract. A day with none
-   shows the box empty; when the matching API cannot answer, one line there says so.
-   *How:* code alone: the improvement's addition above the calendar's day, from the backend's day pool for the fixed
+   shows the box empty; when the matching API cannot answer, one line there says so. Below the box, the day's sessions
+   follow as AMS lists them; with a test set's layout, the day holds the sessions the layout places on it, at their
+   start there, under one gold note saying the sessions and talks sit where the test set lays them out.
+   *How:* code alone: the improvement's change to the calendar's day, from the backend's day pool for the fixed
    abstract, which holds the first three the matching API lists; the matching API lists at most one talk from each
-   session in a day. The change point draws the gold outline around it.
+   session in a day. It draws its own gold outlines: the box, and with a layout, the note.
    *File:* `day-picks.tsx`
