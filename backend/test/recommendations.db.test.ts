@@ -155,7 +155,7 @@ describe.skipIf(!url)("the report on an abstract tested", { timeout: 60_000 }, (
     expect(res.status).toBe(200);
     const report = await res.json();
     expect(report.places.map((p: { layout: string; key: string; pool: string[]; shown: string[] }) => [p.layout, p.key, p.pool, p.shown])).toEqual([
-      ["related", "T1", ["T2", "T3", "T4", "T5", "T7", "T8"], ["T3", "T5", "T2", "T4"]],
+      ["related", "T1", ["T2", "T3", "T4", "T5", "T7", "T8"], ["T3", "T5"]],
       ["conference_outside", "P3", ["T3", "T4", "T7", "T8"], ["T4"]],
       ["conference_outside", "P4", ["T5"], ["T5"]],
       ["conference_inside", "P1", ["T2"], []],
@@ -169,11 +169,11 @@ describe.skipIf(!url)("the report on an abstract tested", { timeout: 60_000 }, (
     ]);
   });
 
-  test("asks for what every place shows with the pages' own searches: six in the whole conference, and four in every one of each other kind", async () => {
+  test("asks for what every place shows with the pages' own searches: three in the whole conference, and four in every one of each other kind", async () => {
     const searched: [string[], number][] = [];
     await ask("?abstract=T1", scripted([], {}, searched));
     expect(searched).toEqual([
-      [["conference"], 6],
+      [["conference"], 3],
       [["subConference", "day", "timeBlock", "session"], 4],
     ]);
   });

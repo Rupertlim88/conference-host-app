@@ -55,8 +55,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
    *File:* `attendee-router.ts`
 
 5. **A talk's related talks are the matching API's matches shown as this programme's talks, in the API's order.** The
-   matching API is asked for six of its matches for the whole conference around the talk, one more than the panel
-   shows, and the panel shows the first five.
+   matching API is asked for three of its matches for the whole conference around the talk, one more than the panel
+   shows, and the panel shows the first two.
    Each is shown with its kind, score and reason, as the talk this programme holds; a match to a talk this programme
    does not show is left out, and so is anything listed outside the whole conference. When the API cannot answer, the
    panel says so; while the API is still judging the talk, it says its talks are still being matched; when nothing is

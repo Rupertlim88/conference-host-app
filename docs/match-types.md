@@ -42,7 +42,7 @@ unavailable. Every request is checked against the host app's copy of the confere
 
 | Box                                      | Restriction     | Asked for | Shown |
 | ---------------------------------------- | --------------- | --------- | ----- |
-| Related talks, on a talk page            | `conference`    | 6         | 5     |
+| Related talks, on a talk page            | `conference`    | 3         | 2     |
 | Conferences and Symposia, per conference | `subConference` | 4         | 1     |
 | Meeting Calendar, per day                | `day`           | 4         | 3     |
 | Meeting Calendar, per time block         | `timeBlock`     | 4         | 2     |
