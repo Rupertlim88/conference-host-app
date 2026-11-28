@@ -13,19 +13,19 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ## The user's specification of the per-time-block improvement
 
-### On the Meeting Calendar
+### In My Schedule
 
-2. **In our improvements, each time block of the Meeting Calendar starts with up to two sessions recommended around the demo's abstract.**
-   A time block is every session that starts at the same time on that day. Its recommendations are the sessions of the
-   talks the matching API lists in its pool for that block, for the fixed abstract: at most two, from different
-   sessions, in the matching API's order, and never padded with weak ones. Each shows whether it is a close or an
-   unexpected match, the reason, and the time of its related talk. They sit at the top of the block in a gold outline
-   that opens with the block's time as a heading, like AMS's own, so that it reads as the start of that block; the rest of the block follows in AMS's order, without them. A
-   block with no recommendation opens with its box empty, and the rest of the block stays as AMS has it. When the
-   matching API cannot answer, every block's box is empty, the rest of the calendar stays as AMS has it, and one gold
-   note says so. With a test set's layout, the day holds the sessions the layout places on it, at their start there,
-   under one gold note saying the sessions and talks sit where the test set lays them out.
-   *How:* code alone: our improvements' change to the calendar's day, from the backend's time-block pool for the fixed
-   abstract, the one that starts when the block does, which holds the first two talks the matching API lists whose
-   session starts with the block; the matching API lists at most one talk from each session in a time block.
+2. **In our improvements, My Schedule recommends up to two sessions around the demo's abstract for each time block.**
+   A time block is every session that starts at the same time on one day. Its recommendations are the sessions of the
+   talks the matching API lists in its pool for that block, for the fixed abstract: at most two, from different sessions,
+   in the matching API's order, and never padded with weak ones. They sit under My Schedule's title, above the guest's
+   starred lists, in one gold outline saying they are recommended for each time slot around the attendee's abstract,
+   grouped by day and then by time block, earliest first, each block under its time as a heading. Each shows the
+   session, whether it is a close or an unexpected match, the time of its related talk, and the reason. With no
+   recommendation the outline is empty; when the matching API cannot answer, one line there says so. With a test set's
+   layout, each session sits where the layout places it.
+   *How:* code alone: our improvements' addition under My Schedule's title, from the backend's time-block pools for the
+   fixed abstract, each holding the first two talks the matching API lists whose session starts with the block, joined
+   to the sessions the layout places or, without one, AMS's sessions on each day a pool falls on; the matching API lists
+   at most one talk from each session in a time block. The change point draws the gold outline.
    *File:* `time-block-picks.tsx`

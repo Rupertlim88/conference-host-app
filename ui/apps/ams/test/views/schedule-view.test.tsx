@@ -24,3 +24,9 @@ test("only the kinds that have stars get a heading", () => {
   renderApp(<ScheduleView schedule={{ talks: [talkSummary()], sessions: [] }} />);
   expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["Presentations"]);
 });
+
+test("what our versions add sits under the title, above the starred lists", () => {
+  renderApp(<ScheduleView schedule={{ talks: [], sessions: [sessionSummary()] }} beforeList={<p>Our picks</p>} />);
+  const order = [screen.getByRole("heading", { level: 1 }), screen.getByText("Our picks"), screen.getByRole("heading", { level: 2, name: "Sessions" })];
+  for (let i = 1; i < order.length; i++) expect(order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});

@@ -61,12 +61,14 @@ export function StarToggle({
   );
 }
 
-/** The guest's starred sessions, then starred presentations; with none, how to add some. */
-export function ScheduleView({ schedule }: { schedule: Schedule }) {
+/** The guest's starred sessions, then starred presentations; with none, how to add some. What our versions add goes
+ *  in `beforeList`, under the title. */
+export function ScheduleView({ schedule, beforeList }: { schedule: Schedule; beforeList?: React.ReactNode }) {
   const t = useTranslations("schedule");
   return (
     <>
       <PageTitle>{t("title")}</PageTitle>
+      {beforeList}
       {schedule.talks.length + schedule.sessions.length === 0 && <p className="text-sm text-muted-foreground">{t("empty")}</p>}
       {schedule.sessions.length > 0 && (
         <section className="mb-5">
