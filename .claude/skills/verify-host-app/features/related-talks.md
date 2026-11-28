@@ -1,6 +1,6 @@
 # Related talks
 
-In Our improvements, every talk page has a **Related talks** panel, in a gold outline labelled "Our change: related talks", subtitled "Talks related to this one, found by the conference API". It lists the first five of the up to ten talks the conference API lists in its pool for the whole conference around this one. Each shows a match kind, the talk's day and time, a link to the talk, and the reason the API gave. With no matches, the panel is empty: only its heading and subtitle. This panel is what the demo shows societies.
+In Our improvements, every talk page has a **Related talks** panel, in a gold outline labelled "Our change: related talks", subtitled "Talks related to this one, found by the conference API". It lists the first two of the up to three talks the conference API lists for the whole conference around this one. Each shows a match kind, the talk's day and time, a link to the talk, and the reason the API gave. With no matches, the panel is empty: only its heading and subtitle. This panel is what the demo shows societies.
 
 ## Sub-features
 

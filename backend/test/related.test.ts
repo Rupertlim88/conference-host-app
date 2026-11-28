@@ -41,10 +41,10 @@ const m = (talk: string, kind: "core" | "unexpected", restriction: Restriction =
 });
 
 describe("relatedTalks", () => {
-  test("asks the matching API for six matches around the talk in the whole conference, one more than the panel shows", async () => {
+  test("asks the matching API for three matches around the talk in the whole conference, one more than the panel shows", async () => {
     asked.length = 0;
     await relatedTalks({ talkSummaries }, apiAnswering({ status: "ok", matches: [], judging: [] }), "T1");
-    expect(asked).toEqual([["T1", ["conference"], 6]]);
+    expect(asked).toEqual([["T1", ["conference"], 3]]);
   });
 
   test("joins each match to its talk, in the API's order, skipping talks this programme lacks", async () => {
@@ -58,10 +58,10 @@ describe("relatedTalks", () => {
     });
   });
 
-  test("shows the first five of the matches the whole conference lists", async () => {
+  test("shows the first two of the matches the whole conference lists", async () => {
     const ten = ["T2", "T9", "T3", "T4", "T5", "T6", "T7", "T8", "T10", "T11"].map((id) => m(id, "core"));
     const got = await relatedTalks({ talkSummaries }, apiAnswering({ status: "ok", matches: ten, judging: [] }), "T1");
-    expect(got.status === "matches" && got.matches.map((x) => x.talk.id)).toEqual(["T2", "T3", "T4", "T5", "T6"]);
+    expect(got.status === "matches" && got.matches.map((x) => x.talk.id)).toEqual(["T2", "T3"]);
   });
 
   test("shows only what the matching API listed under the whole conference", async () => {

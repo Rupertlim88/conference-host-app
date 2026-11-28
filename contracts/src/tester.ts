@@ -85,7 +85,7 @@ export type PlaceLayout = z.infer<typeof PlaceLayoutSchema>;
 /** How many talks each place shows visitors at most. The backend keeps that many in each place's related talks or
  *  pool, which the pages show and the tester's report reads. */
 export const SHOWN_PER_PLACE = {
-  related: 5,
+  related: 2,
   conference_outside: 1,
   conference_inside: 0,
   day: 3,

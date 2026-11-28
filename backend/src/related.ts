@@ -6,7 +6,7 @@ import type { ConferenceApi, Match } from "./matching-api";
 type Talks = { talkSummaries(ids: string[]): Promise<TalkSummary[]> };
 
 /** The related-talks panel for one talk: still being matched while the API is judging the talk; otherwise the matches
- *  the API lists under the whole conference, joined to this programme's talks, the first five of them. */
+ *  the API lists under the whole conference, joined to this programme's talks, the first two of them. */
 export async function relatedTalks(store: Talks, api: ConferenceApi, talkId: string): Promise<RelatedTalks> {
   const answer = await searchRelated(api, talkId);
   if (answer.status === "unavailable") return { status: "unavailable" };
@@ -21,7 +21,7 @@ export function searchRelated(api: ConferenceApi, talkId: string) {
 }
 
 /** The panel from a search's results: those listed under the whole conference, in the API's order, joined to this
- *  programme's talks, the first five of them. The tester's report reads its related talks this way too. */
+ *  programme's talks, the first two of them. The tester's report reads its related talks this way too. */
 export async function relatedFrom(store: Talks, results: Match[]): Promise<RelatedTalks> {
   const listed = results.filter((x) => x.restriction.type === "conference");
   const talks = new Map((await store.talkSummaries(listed.map((x) => x.talk))).map((t) => [t.id, t]));
