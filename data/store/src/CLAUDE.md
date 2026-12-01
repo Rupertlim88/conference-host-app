@@ -32,8 +32,12 @@ Everything else is a lower level, written by Claude to carry out these specifica
    *File:* `migrations/`
 
 4. **Every connection to a database off this machine is encrypted.** A connection with no setting is made to require
-   encryption, and a setting that turns it off is refused. Each process keeps a pool of at most four connections.
-   *How:* code alone: the connection address's `sslmode` is checked before connecting.
+   encryption, and a setting that turns it off is refused. Each process keeps a pool of at most four connections. A
+   connection closes after five seconds idle, and opening one gives up after ten seconds. Where the host pauses idle
+   copies of the app, as Vercel does, every query keeps its copy awake until no connection is open, so a copy never
+   wakes to a connection that died while it was paused.
+   *How:* code alone: the connection address's `sslmode` is checked before connecting; the driver closes idle
+   connections, and on every query hands the host's keep-awake hook a promise that settles once none is open.
    *File:* `connect.ts`
 
 5. **Migrations are applied by a command of their own, which loads nothing, so organisers' edits stay.** They are kept

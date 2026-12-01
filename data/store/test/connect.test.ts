@@ -1,6 +1,23 @@
+import { createServer, type AddressInfo } from "node:net";
+
+import { sql } from "drizzle-orm";
 import { describe, expect, test } from "vitest";
 
-import { sslFor } from "../src/connect";
+import { connect, CONNECT_SECONDS, sslFor } from "../src/connect";
+
+describe("connect", () => {
+  test("a database that never answers fails within the time limit for opening a connection, instead of hanging", async () => {
+    const silent = createServer(() => {}).listen(0, "127.0.0.1");
+    await new Promise((resolve) => silent.once("listening", resolve));
+    const { port } = silent.address() as AddressInfo;
+    const { db, close } = connect(`postgres://u:p@127.0.0.1:${port}/db`);
+    const started = Date.now();
+    await expect(db.execute(sql`select 1`)).rejects.toThrow();
+    expect(Date.now() - started).toBeLessThan((CONNECT_SECONDS + 2) * 1000);
+    await close();
+    silent.close();
+  }, (CONNECT_SECONDS + 10) * 1000);
+});
 
 describe("sslFor", () => {
   test("a database off this machine is always reached over TLS", () => {

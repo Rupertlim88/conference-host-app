@@ -11,6 +11,7 @@ import {
   createWholeProgramme,
 } from "@repo/host-store";
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
+import { waitUntil } from "@vercel/functions";
 import { betterAuth } from "better-auth";
 import { z } from "zod";
 
@@ -123,7 +124,8 @@ export function matchingApiFor(config: HostConfig): ConferenceApi {
 
 function build(env: Record<string, string | undefined>) {
   const config = readConfig(env);
-  const { db } = connect(config.databaseUrl);
+  // On Vercel each request stays awake until the database connections it used have closed; elsewhere this does nothing.
+  const { db } = connect(config.databaseUrl, { keepAwake: waitUntil });
   const store = { ...createProgramme(db, config.society), ...createGuestData(db, config.society) };
   const conference = CONFERENCE_IDS[config.society];
   const api = matchingApiFor(config);
