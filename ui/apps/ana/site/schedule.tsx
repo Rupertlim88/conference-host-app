@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { GoldBox } from "./ours";
-import { dayDate, programme, sessionsOn, timeBlocks, track, type Session } from "./programme";
+import { dayDate, programme, sessionsOn, timeBlocks, type Session } from "./programme";
 
 const LONG_DAY = { weekday: "long", month: "long", day: "numeric", year: "numeric" } as const;
 const TIME = { hour: "numeric", minute: "2-digit" } as const;
@@ -43,7 +43,6 @@ export async function SessionRow({ session }: { session: Session }) {
           room: session.room,
         })}
       </p>
-      <p className="text-xs text-muted">{session.trackIds.map((id) => track(id)?.title).join(" · ")}</p>
     </li>
   );
 }
