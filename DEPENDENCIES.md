@@ -606,6 +606,7 @@ and `backend/verification/pinned-tools.json`. Do not edit by hand: change the ma
 | @repo/host-contracts | typescript | ~5.9.3 | 5.9.3 | dev |
 | @repo/host-contracts | vitest | ^4.1.11 | 4.1.11 | dev |
 | @repo/host-backend | @trpc/server | ^11.18.0 | 11.18.0 | runtime |
+| @repo/host-backend | @vercel/functions | ^3.12.0 | 3.12.0 | runtime |
 | @repo/host-backend | better-auth | 1.7.1 | 1.7.1 | runtime |
 | @repo/host-backend | zod | ^4.4.3 | 4.6.7 | runtime |
 | @repo/host-backend | @types/node | 26.3.0 | 26.3.0 | dev |

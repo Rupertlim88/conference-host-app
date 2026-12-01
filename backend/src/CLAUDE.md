@@ -25,7 +25,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
    requests. A page's caller answers as the guest the page has already looked up, without looking them up again.
    The developer console is told only the API's address, without any query
    or credentials, and whether a key is set: never the key. An unexpected error in a request from the browser is logged
-   on the server.
+   on the server. On Vercel, each request stays awake until the database connections it used have closed.
    *How:* code alone: the settings are parsed with zod into typed values once, and one backend is built from them on
    first use, once per process.
    *File:* `server.ts`
