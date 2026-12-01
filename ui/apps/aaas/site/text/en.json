@@ -1,5 +1,135 @@
 {
-  "demo": {
-    "building": "This demo of the AAAS Annual Meeting is being built."
+  "meta": {
+    "title": "Agora 2027 (Demo): AAAS Annual Meeting programme",
+    "description": "A demo of the 2027 AAAS Annual Meeting programme, built from public information."
+  },
+  "frame": {
+    "name": "Agora 2027 (Demo)",
+    "meeting": "2027 AAAS Annual Meeting",
+    "where": "Chicago, IL · February 18–20, 2027",
+    "menu": "Menu",
+    "switch": "Switch between their site and our version",
+    "theirs": "Their site",
+    "ours": "Our version",
+    "oursBanner": "You are looking at our version: every change from their site is outlined in gold.",
+    "searchLabel": "Search the programme",
+    "searchPlaceholder": "Search sessions, talks, people",
+    "searchButton": "Go",
+    "footer": "A demo of the 2027 AAAS Annual Meeting programme, built only from public information. It is not run by or affiliated with AAAS.",
+    "footerLink": "The meeting's own site"
+  },
+  "nav": {
+    "home": "Home",
+    "byDay": "Browse by Day",
+    "types": "Browse by Session Type",
+    "sections": "Section Highlight",
+    "registration": "Browse by Registration Type",
+    "people": "Participants",
+    "exhibitors": "Exhibitors",
+    "info": "General Information",
+    "register": "Registration",
+    "mySchedule": "My Schedule",
+    "search": "Search"
+  },
+  "home": {
+    "title": "Welcome to the 2027 Annual Meeting programme",
+    "intro": "Browse every scheduled session of the meeting by day, by session type or by AAAS section. Open a panel to see its presentations and their abstracts, and star sessions to build your own schedule.",
+    "days": "Browse by Day",
+    "explore": "Explore the programme"
+  },
+  "day": {
+    "title": "{day}",
+    "others": "Other days"
+  },
+  "groups": {
+    "types": {
+      "title": "Browse by Session Type",
+      "intro": "Panels, workshops, lectures and events, grouped by the kind of session."
+    },
+    "sections": {
+      "title": "Section Highlight",
+      "intro": "Sessions grouped by the AAAS sections that highlight them."
+    },
+    "registration": {
+      "title": "Browse by Registration Type",
+      "intro": "The sessions each kind of registration lets you attend."
+    },
+    "count": "{count, plural, =0 {No sessions} one {# session} other {# sessions}}",
+    "empty": "No sessions are listed here yet."
+  },
+  "session": {
+    "when": "{day}, {time}",
+    "people": "Speakers and organisers",
+    "description": "About this session",
+    "talks": "Presentations",
+    "noTalks": "The society has not published separate presentations for this session; its description stands in for them.",
+    "noDescription": "The society has not yet published a description of this session.",
+    "sections": "Section highlights",
+    "type": "Session type"
+  },
+  "talk": {
+    "session": "Part of",
+    "authors": "Presenter",
+    "abstract": "Abstract",
+    "noAbstract": "The society has not yet published an abstract for this presentation.",
+    "back": "Back to the session"
+  },
+  "people": {
+    "title": "Participants",
+    "intro": "Everyone who speaks at or organises a scheduled session, as the programme lists them."
+  },
+  "exhibitors": {
+    "title": "Exhibitors",
+    "intro": "The organisations with a booth at the meeting.",
+    "branded": "Booth with branding",
+    "booth": "Booth"
+  },
+  "info": {
+    "title": "General Information",
+    "intro": "Short notes on attending the meeting. The meeting's own site has the full details.",
+    "more": "Read more on the meeting's own site",
+    "topics": {
+      "badge": { "title": "Name badge", "body": "Wear your badge to enter sessions and the exhibit hall." },
+      "sections": { "title": "AAAS sections", "body": "Each session can be highlighted by one or more of the society's disciplinary sections; Section Highlight lists them." },
+      "policies": { "title": "Policies", "body": "The society's conduct, photography and safety policies apply to everyone at the meeting." },
+      "rooms": { "title": "Meeting rooms", "body": "Sessions are held at the Hyatt Regency Chicago, across its East and West Towers; each session lists its room and level." },
+      "resources": { "title": "Attendee resources", "body": "Help desks, quiet spaces and accessibility services are available during the meeting." },
+      "emergency": { "title": "Local emergency resources", "body": "Hotel staff and the help desk can direct you to medical and emergency services nearby." },
+      "land": { "title": "Land acknowledgement", "body": "The society acknowledges the Indigenous peoples of the land on which Chicago stands." },
+      "development": { "title": "Meeting development", "body": "The programme is built from proposals reviewed by the society's meeting committee." },
+      "coi": { "title": "Conflict of interest", "body": "Speakers are asked to disclose any conflicts of interest related to their presentations." },
+      "disclaimers": { "title": "Disclaimers", "body": "Views expressed in sessions are the speakers' own, not the society's." }
+    }
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search for",
+    "button": "Search",
+    "prompt": "Type a word from a title, an abstract or a name.",
+    "results": "Results for “{query}”",
+    "sessions": "Sessions",
+    "talks": "Presentations",
+    "people": "Participants",
+    "none": "Nothing matches “{query}”."
+  },
+  "mySchedule": {
+    "title": "My Schedule",
+    "intro": "Sessions you star are kept here, in this browser only.",
+    "empty": "You have not starred any sessions yet. Open a day or a session and press “Add to My Schedule”.",
+    "add": "Add to My Schedule",
+    "remove": "In My Schedule (remove)"
+  },
+  "ours": {
+    "related": "Our change: related talks",
+    "sections": "Our change: sections to visit, ranked for your abstract",
+    "day": "Our change: the best talks for you today",
+    "timeBlock": "Our change: up to two sessions for you at {when}",
+    "session": "Our change: the talk to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address.",
+    "home": "Go to the programme home"
   }
 }

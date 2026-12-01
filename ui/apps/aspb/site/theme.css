@@ -1,0 +1,51 @@
+/* The look follows the Plant Biology site's colours and type. */
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #e7dec6;
+  --color-teal: #295b60;
+  --color-teal-dark: #1f474b;
+  --color-rust: #a3481d;
+  --color-orange: #e0662a;
+  --color-olive: #6b8a3a;
+  --color-lime: #a9c23f;
+  --color-sky: #19b5d6;
+  --color-ink: #080a0c;
+  --color-gold: #b8860b;
+  --color-gold-soft: #fdf6e3;
+  --font-sans: "Interstate", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Quincy CF", Georgia, "Times New Roman", serif;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-serif font-bold text-teal;
+}
+
+/* The striped band under the header and above the footer, in the meeting's colours. */
+.stripes {
+  height: 7px;
+  background: linear-gradient(
+    90deg,
+    var(--color-rust) 0 8%,
+    var(--color-teal) 8% 15%,
+    var(--color-orange) 15% 21%,
+    var(--color-sky) 21% 28%,
+    var(--color-olive) 28% 34%,
+    var(--color-lime) 34% 40%,
+    var(--color-sky) 40% 46%,
+    var(--color-cream) 46% 52%,
+    var(--color-rust) 52% 59%,
+    var(--color-teal) 59% 66%,
+    var(--color-orange) 66% 72%,
+    var(--color-olive) 72% 79%,
+    var(--color-lime) 79% 85%,
+    var(--color-sky) 85% 92%,
+    var(--color-teal) 92% 100%
+  );
+}

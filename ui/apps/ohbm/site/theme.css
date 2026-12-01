@@ -1,0 +1,22 @@
+/* The look follows the OHBM site: a navy header, a grey menu bar and plain white pages. */
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1f3e53;
+  --color-band: #2e3a87;
+  --color-bar: #666666;
+  --color-link: #2a6fa8;
+  --color-panel: #efefef;
+  --color-line: #d9d9d9;
+  --color-gold: #b8860b;
+  --color-gold-soft: #fdf8ea;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  @apply bg-white text-neutral-700 antialiased;
+}
+
+a {
+  @apply text-link;
+}
