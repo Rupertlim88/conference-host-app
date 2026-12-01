@@ -5,8 +5,10 @@ import { programme, search, sessionsIn, sessionsOn, talksIn } from "../site/prog
 
 const { conference, tracks, sessions, talks } = programme;
 
-test("every session has at least one talk", () => {
-  for (const session of sessions) assert.ok(talksIn(session.id).length > 0, `session ${session.id} has no talks`);
+test("every session has at least one talk, or a panel's description in place of talks", () => {
+  for (const session of sessions) {
+    assert.ok(talksIn(session.id).length > 0 || session.description, `session ${session.id} has no talks`);
+  }
 });
 
 test("ids are unique", () => {

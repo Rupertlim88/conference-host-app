@@ -31,9 +31,9 @@ export async function Home() {
           <li key={href}>
             <Link
               href={href}
-              className="flex h-32 flex-col items-center justify-center gap-3 rounded-md border border-line bg-white text-center text-sm font-semibold text-brand-dark shadow-sm hover:border-brand hover:no-underline"
+              className="flex h-32 flex-col items-center justify-center gap-3 rounded-md border border-line bg-white text-center text-sm font-semibold text-navy shadow-sm hover:border-blue hover:no-underline"
             >
-              <Icon className="size-8 text-brand" aria-hidden />
+              <Icon className="size-8 text-blue" aria-hidden />
               {nav(key)}
             </Link>
           </li>

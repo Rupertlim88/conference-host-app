@@ -1,4 +1,4 @@
-// The sample programme gives the pages typed days, programs, sessions and talks.
+// The sample programme gives the pages typed days, streams, sessions and papers.
 import data from "./programme/programme.json" with { type: "json" };
 
 export interface Conference {
@@ -23,6 +23,8 @@ export interface Session {
   start: string;
   end: string;
   room: string;
+  /** ATCE's session number. */
+  number: string;
   description: string | null;
 }
 export interface Author {
@@ -35,7 +37,11 @@ export interface Talk {
   title: string;
   authors: Author[];
   start: string;
-  abstract: string | null;
+  /** The author line as ATCE's programme prints it. */
+  byline: string | null;
+  /** The SPE paper number, under which OnePetro holds the paper and its abstract. */
+  paper: string | null;
+  abstract: null;
 }
 export interface Programme {
   conference: Conference;
@@ -72,7 +78,7 @@ export function search(query: string, limit = 50): { sessions: Session[]; talks:
   const matches = (text: string) => words.every((w) => text.toLowerCase().includes(w));
   return {
     sessions: programme.sessions.filter((s) => matches(s.title)).slice(0, limit),
-    talks: programme.talks.filter((t) => matches([t.title, ...t.authors.map((a) => a.name)].join(" "))).slice(0, limit),
+    talks: programme.talks.filter((t) => matches([t.title, t.byline ?? "", ...t.authors.map((a) => a.name)].join(" "))).slice(0, limit),
   };
 }
 

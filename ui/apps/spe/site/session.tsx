@@ -1,4 +1,4 @@
-// A session's page shows when and where it is, and lists its talks with their authors.
+// A session's page shows when and where it is, its description and chairs, and lists its papers with their authors.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -20,7 +20,7 @@ export async function SessionPage({ id }: { id: string }) {
       <p className="text-sm">
         <Link href={`/program/${session.day}`}>{format.dateTime(dayDate(session.day), { weekday: "long", month: "long", day: "numeric" })}</Link>
       </p>
-      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{session.type}</p>
+      <p className="text-xs font-semibold uppercase tracking-wide text-muted">{t("number", { number: session.number, type: session.type })}</p>
       <h1>{session.title}</h1>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
         <dt className="text-muted">{t("when")}</dt>
@@ -45,6 +45,7 @@ export async function SessionPage({ id }: { id: string }) {
       <StarButton sessionId={session.id} />
       {session.description && <p className="text-sm">{session.description}</p>}
       <GoldBox change="session" />
+      {talks.length > 0 && (
       <section className="space-y-2">
         <h2>{t("talks")}</h2>
         <ul className="divide-y divide-line">
@@ -55,13 +56,15 @@ export async function SessionPage({ id }: { id: string }) {
                 <Link href={`/papers/${talk.id}`} className="font-semibold">
                   {talk.title}
                 </Link>
-                <p className="text-sm text-muted">{talk.authors.map((a) => a.name).join("; ")}</p>
+                <p className="text-xs text-muted">{t("paper", { paper: talk.paper ?? "" })}</p>
+                <p className="text-sm text-muted">{talk.byline}</p>
               </div>
             </li>
           ))}
         </ul>
         <p className="text-xs text-muted">{t("sample")}</p>
       </section>
+      )}
     </article>
   );
 }

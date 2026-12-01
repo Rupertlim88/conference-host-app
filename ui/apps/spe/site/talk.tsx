@@ -1,4 +1,4 @@
-// A talk's page shows its title, authors, place in the programme and abstract.
+// A paper's page shows its title, number, authors and place in the programme, and points to OnePetro for its abstract.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -25,18 +25,20 @@ export async function TalkPage({ id }: { id: string }) {
           room: session.room,
         })}
       </p>
-      <ul className="space-y-1 text-sm">
-        {talk.authors.map((a, i) => (
-          <li key={`${a.name}-${i}`}>
-            <span className={i === 0 ? "font-bold" : "font-semibold"}>{a.name}</span>
-            {a.affiliation && <span className="text-muted">, {a.affiliation}</span>}
-          </li>
-        ))}
-      </ul>
-      <section className="space-y-2">
-        <h2>{t("abstract")}</h2>
-        <p className="text-sm leading-relaxed">{talk.abstract ?? t("noAbstract")}</p>
+      {talk.paper && <p className="text-sm font-semibold text-navy">{t("paper", { paper: talk.paper })}</p>}
+      <p className="text-sm">{talk.byline}</p>
+      <section className="space-y-2 border-l-4 border-amber bg-wash p-4 text-sm">
+        <p>{t("abstractElsewhere")}</p>
+        <a href="https://onepetro.org" target="_blank" rel="noreferrer">
+          {t("onepetro")}
+        </a>
       </section>
+      {session.description && (
+        <section className="space-y-2">
+          <h2>{t("aboutSession")}</h2>
+          <p className="text-sm leading-relaxed text-muted">{session.description}</p>
+        </section>
+      )}
       <GoldBox change="related" />
     </article>
   );

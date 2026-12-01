@@ -1,4 +1,4 @@
-// The programs page lists APHA's sections and caucuses, and each program's page lists its sessions by day.
+// The streams page lists the kinds of session ATCE's programme filters by, and each stream's page lists its sessions by day.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
@@ -45,7 +45,7 @@ export async function TrackPage({ id }: { id: string }) {
         .filter((day) => sessions.some((s) => s.day === day))
         .map((day) => (
           <section key={day}>
-            <h2 className="border-b-2 border-sun pb-1 text-base">
+            <h2 className="border-b-2 border-amber pb-1 text-base">
               {format.dateTime(dayDate(day), { weekday: "long", month: "long", day: "numeric" })}
             </h2>
             <ul className="divide-y divide-line">

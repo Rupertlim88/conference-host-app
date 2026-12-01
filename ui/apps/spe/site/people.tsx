@@ -1,4 +1,4 @@
-// The presenters page lists everyone named on a talk, by surname, with links to their talks.
+// The authors page lists everyone named on a paper, by surname, with links to their papers.
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -19,7 +19,7 @@ export async function PeoplePage({ letter }: { letter: string }) {
           <li key={l}>
             <Link
               href={`/authors?letter=${l}`}
-              className={`block w-8 rounded border py-1 text-center text-sm ${l === current ? "border-brand bg-brand text-white" : "border-line"}`}
+              className={`block w-8 rounded border py-1 text-center text-sm ${l === current ? "border-blue bg-blue text-white" : "border-line"}`}
             >
               {l}
             </Link>

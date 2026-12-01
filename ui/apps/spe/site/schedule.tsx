@@ -1,10 +1,10 @@
-// The schedule lists each day's sessions by time block.
+// The technical programme lists each day's sessions by time block.
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { GoldBox } from "./ours";
-import { dayDate, programme, sessionsOn, timeBlocks, track, type Session } from "./programme";
+import { dayDate, programme, sessionsOn, timeBlocks, type Session } from "./programme";
 
 const LONG_DAY = { weekday: "long", month: "long", day: "numeric", year: "numeric" } as const;
 const TIME = { hour: "numeric", minute: "2-digit" } as const;
@@ -17,7 +17,7 @@ export async function DayTabs({ current }: { current?: string }) {
         <li key={day}>
           <Link
             href={`/program/${day}`}
-            className={`block rounded border px-3 py-1.5 text-sm ${day === current ? "border-brand bg-brand text-white" : "border-line"}`}
+            className={`block rounded border px-3 py-1.5 text-sm ${day === current ? "border-blue bg-blue text-white" : "border-line"}`}
           >
             {format.dateTime(dayDate(day), { weekday: "short", month: "short", day: "numeric" })}
           </Link>
@@ -33,6 +33,7 @@ export async function SessionRow({ session }: { session: Session }) {
   return (
     <li className="py-3">
       <Link href={`/sessions/${session.id}`} className="font-semibold">
+        <span className="mr-2 text-muted">{session.number}</span>
         {session.title}
       </Link>
       <p className="mt-1 text-xs text-muted">
@@ -43,7 +44,6 @@ export async function SessionRow({ session }: { session: Session }) {
           room: session.room,
         })}
       </p>
-      <p className="text-xs text-muted">{session.trackIds.map((id) => track(id)?.title).join(" · ")}</p>
     </li>
   );
 }
@@ -80,7 +80,7 @@ export async function DayPage({ day }: { day: string }) {
       <GoldBox change="day" />
       {timeBlocks(sessionsOn(day)).map((block) => (
         <section key={block.start}>
-          <h2 className="border-b-2 border-sun pb-1 text-base">{t("startsAt", { time: format.dateTime(new Date(block.start), TIME) })}</h2>
+          <h2 className="border-b-2 border-amber pb-1 text-base">{t("startsAt", { time: format.dateTime(new Date(block.start), TIME) })}</h2>
           <ul className="divide-y divide-line">
             {block.sessions.map((s) => (
               <SessionRow key={s.id} session={s} />

@@ -1,4 +1,4 @@
-// Search finds sessions and talks by words in their titles or their authors' names.
+// Search finds sessions and papers by words in their titles or their author lines.
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
@@ -18,7 +18,7 @@ export async function SearchPage({ query }: { query: string }) {
           placeholder={t("placeholder")}
           className="min-w-0 flex-1 rounded border border-line px-3 py-2 text-sm"
         />
-        <button type="submit" className="rounded bg-brand px-4 py-2 text-sm font-semibold text-white">
+        <button type="submit" className="rounded bg-blue px-4 py-2 text-sm font-semibold text-white">
           {t("submit")}
         </button>
       </form>

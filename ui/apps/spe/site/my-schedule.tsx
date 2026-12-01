@@ -50,9 +50,9 @@ export function StarButton({ sessionId }: { sessionId: string }) {
       type="button"
       aria-pressed={isSaved}
       onClick={() => toggle(sessionId)}
-      className="inline-flex items-center gap-2 rounded border border-brand px-3 py-1.5 text-sm font-semibold text-brand"
+      className="inline-flex items-center gap-2 rounded border border-blue px-3 py-1.5 text-sm font-semibold text-blue"
     >
-      <Star className={`size-4 ${isSaved ? "fill-sun text-sun" : ""}`} aria-hidden />
+      <Star className={`size-4 ${isSaved ? "fill-amber text-amber" : ""}`} aria-hidden />
       {isSaved ? t("remove") : t("add")}
     </button>
   );
@@ -93,7 +93,7 @@ export function MySchedule({ days, sessions }: { days: string[]; sessions: Sched
         if (blocks.length === 0) return null;
         return (
           <section key={day} className="space-y-2">
-            <h2 className="border-b-2 border-sun pb-1 text-base">
+            <h2 className="border-b-2 border-amber pb-1 text-base">
               {format.dateTime(new Date(`${day}T18:00:00Z`), { weekday: "long", month: "long", day: "numeric" })}
             </h2>
             {blocks.map(({ start, mine }) => (
