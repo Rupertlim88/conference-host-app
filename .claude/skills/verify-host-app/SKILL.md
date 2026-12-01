@@ -80,6 +80,18 @@ A proof follows these rules:
 
 Stop ends the app's process group, and ends the conference API too once no app started by this skill is left. It never touches processes it did not start. The evidence in `.verify/evidence/` stays. Logs from the last launch are in `.verify/run/`.
 
+## Demo UIs: crawl
+
+The 34 demo UIs (every folder in `ui/apps` but `ams`) are front ends only, so they need no database, API or sign-in. Prove one by crawling it:
+
+```sh
+npx tsx .claude/skills/verify-host-app/scripts/crawl.mts <ui> [--port 3101] [--no-build] [--shots]
+```
+
+It builds the UI, starts it on the port, follows every link from its home page, and clicks each button once on the first page of each kind of page. It fails on an error status, an error in the page, a page with an empty main area, a link that leads nowhere, or a button that does nothing. Its report is `.verify/crawl/<ui>.json`; with `--shots`, one screenshot per kind of page goes in `.verify/crawl/<ui>/`. Delete the UI's `.next` folder afterwards to save disk.
+
+`npm run equip` prints the equipped UI, and `npm run equip -- <ui>` equips another; `npm run dev` runs the equipped UI only.
+
 ## Helpers
 
 | File | What it does |
@@ -87,6 +99,7 @@ Stop ends the app's process group, and ends the conference API too once no app s
 | `scripts/verify.sh` | `launch`, `doctor` and `stop` for one society. |
 | `scripts/look.mts` | Opens a route, runs steps, saves the evidence. |
 | `scripts/lib.mjs` | The facts about each app (folder, port, name, conference id, schema, a known talk) and the parser for `look.mts`. `node scripts/lib.mjs S port` prints one fact. |
+| `scripts/crawl.mts` | Crawls a demo UI and fails on any broken page, dead link or button that does nothing. |
 | `scripts/lib.test.mjs` | Tests for `lib.mjs`. They run with `npm run test:scripts`. |
 
 ## Gotchas

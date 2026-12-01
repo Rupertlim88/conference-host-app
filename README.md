@@ -1,6 +1,6 @@
 # Conference host app
 
-A demo conference system for the American Meteorological Society's 2027 Annual Meeting: Isobar Meetings, with an attendee app, an organiser console and a developer console. The app gets its talk matches from the conference API over HTTP, as any outside conference system would. It has no other link to the conference API.
+A demo conference system: for the American Meteorological Society's 2027 Annual Meeting, Isobar Meetings, with an attendee app, an organiser console and a developer console; and, beside it, one front-end demo of each other society's conference site. The app gets its talk matches from the conference API over HTTP, as any outside conference system would. It has no other link to the conference API.
 
 ## What it needs to run by itself
 
@@ -16,6 +16,7 @@ This repo began as a copy of the host app from ConferenceApp. These were added s
 | Folder | What it holds |
 | --- | --- |
 | `ui/apps/ams` | The AMS app, in Next.js |
+| `ui/apps/<id>` | One self-contained front-end demo per society (`aaas`, `asco`, `ohbm`, …); `ui/equipped` names the equipped UI, set with `npm run equip -- <id>` |
 | `backend` | `@repo/host-backend`: the tRPC routers, and the client that calls the conference API |
 | `data/store` | `@repo/host-store`: the Postgres schema, migrations and the programme loader |
 | `data/programmes/ams2027` | AMS's published programme, public fields only |

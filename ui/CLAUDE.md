@@ -15,6 +15,12 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 2. **The UI has an attendee-facing app.**
 
-3. **The UI has an organiser console, for each conference's staff.**
+3. **A UI has an organiser console, for its conference's staff, where its own CLAUDE.md asks for one.**
 
-4. **The UI has a developer console, for the user's own team.**
+4. **A UI has a developer console, for the user's own team, where its own CLAUDE.md asks for one.**
+
+## Demo UIs
+
+5. **Every UI but AMS's is a demo: a front end only, with as little code as possible.** It shows its society's site and our improvements outlined in gold, with no consoles and no sign-in. Every page is wired, with nothing left that a visitor cannot open, and every place that shows abstracts shows them, with abstracts in every session.
+
+6. **Until a demo UI is connected to the backend, it carries its conference's sample programme in its own folder.** The sample holds every session of the edition it copies, each with a few talks, so that every page works; once a tester chooses that UI's test set, the sample also holds exactly those talks, where the tester placed them.
