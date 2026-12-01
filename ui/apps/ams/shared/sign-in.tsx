@@ -70,9 +70,9 @@ export function SignOutButton() {
         router.replace("/sign-in");
         router.refresh();
       }}
-      className="flex items-center gap-1.5 text-xs font-medium text-heading"
+      className="flex flex-col items-center gap-0.5 text-xs font-medium text-neutral-700"
     >
-      <LogOut className="size-5" aria-hidden />
+      <LogOut className="size-6" aria-hidden />
       <span className="leading-tight">{t("signOut")}</span>
     </button>
   );
