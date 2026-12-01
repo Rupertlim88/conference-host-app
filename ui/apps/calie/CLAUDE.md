@@ -15,6 +15,16 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the CALIE.** It will approximate the programme site of Spring Forward, formerly Spring CUE, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
-   *How:* not built yet; this folder holds only the empty workspace.
-   *File:* needed
+2. **This UI is the demo for CALIE, the California educators' association founded as Computer Using Educators (CUE).** It approximates the event pages of Spring Forward 2027, CALIE's conference in Palm Springs on 17 to 20 March 2027, formerly Spring CUE, as the UI rules on demo UIs ask: a front end only, with every page wired, at phone and computer sizes, and our improvements outlined in gold.
+
+3. **Its name says it is a demo.** It is called SpringBoard (Demo), with a text mark of its own; it never shows CALIE's logo, images or long passages of CALIE's text.
+
+4. **It carries Spring Forward 2027 as far as CALIE has published it.** Every programme block of the schedule at a glance, with the keynotes, the pre-conference workshops and every talk whose title, speakers and description CALIE has made public; the concurrent sessions and their talks join the sample as soon as CALIE publishes them. Lunches, registration and the exhibit hall hours are left out.
+
+5. **Session descriptions stand in for abstracts.** CALIE publishes no research abstracts, so each talk's description, as CALIE published it, is its abstract; a block whose talks are not public shows its description instead.
+
+6. **The gold boxes go where each kind of match fits CALIE's site best.** Related talks on each talk's page; the tracks to visit, ranked for the attendee's abstract, on the tracks page; the best talks for the attendee on each day of the schedule; up to two picks for each time block on My Schedule; and the talk to come for on each session's page.
+
+### This UI's further CLAUDE.md files
+
+7. **This UI's code sits in one folder, site, with its own CLAUDE.md.** The site's CLAUDE.md holds one rule for each of its files: the sample programme, the text, the look, the frame, each kind of page and our version. The files the web framework needs in its own folders hand over to one of those files and count with it.
