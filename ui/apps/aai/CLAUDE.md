@@ -15,16 +15,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for The American Association of Immunologists (AAI).** It approximates the program pages of IMMUNOLOGY, the AAI annual meeting, as the UI rules on demo UIs ask: a front end only, with every page wired, and our improvements outlined in gold. It copies the most recent edition with a public program, IMMUNOLOGY2026™ (Boston, April 15–19, 2026), because the IMMUNOLOGY2027 program is not yet public.
-
-3. **Its name, ImmunoMeet 2026 Planner (Demo), says it is a demo.** Its mark and look are its own, close to the meeting site but never a copy: it never shows the society's logo, images or long copied text.
-
-4. **It shows each talk's title, speakers and place, never the abstract text, because AAI restricts the reuse of its abstracts.** AAI licenses its meeting abstracts for publication in The Journal of Immunology, so each talk page says where the abstract is published instead.
-
-5. **It shows only what the society published on pages the demo can read, and never invents a talk or speaker.** It carries every coded session of the public Program Guide, with the speakers and talk titles the meeting's own program pages name; where a session's speakers are listed only in the society's meeting planner, the session page says so.
-
-6. **Our version adds the five gold boxes where they fit the meeting site best.** Related talks on each talk page; session types ranked for the attendee's abstract on the list of session types; the best talks for the attendee on each day of the full program; up to two recommended sessions for each time block on My planner; and the talk to come for on each session page.
-
-### This UI's further CLAUDE.md files
-
-7. **This UI's code sits in one folder, site, with its own CLAUDE.md.** That CLAUDE.md holds one rule for each of the site's files. The files the web framework needs in its own folders, such as its pages, each hand over to one of the site's files and count with it.
+2. **This UI is the demo for the American Association of Immunologists.** It will approximate the programme site of IMMUNOLOGY, the AAI annual meeting, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+   *How:* not built yet; this folder holds only the empty workspace.
+   *File:* needed

@@ -15,14 +15,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the American Association for the Advancement of Science (AAAS).** It approximates the programme of the AAAS 2027 Annual Meeting (Chicago, 18–20 February 2027) as the society publishes it in its online meeting app: Home, Browse by Day, Browse by Session Type, Section Highlight, Browse by Registration Type, Participants, Exhibitors, General Information, Registration, Search, My Schedule, and a page for each session and each presentation, at phone and computer sizes. It follows the meeting app's general layout, not its exact design.
-
-3. **Its name, Agora 2027 (Demo), says it is a demo, and it has its own simple mark and colours.** It never shows the society's logo, images or long passages of its text; its general information is written in its own words, and the Registration item leads to the society's own registration page.
-
-4. **It carries every scheduled session of the 2027 Annual Meeting, with every presentation the society has published and its public abstract.** Each abstract is trimmed to about its first 120 words, and so is each session's description. A session with no separate presentations, such as a workshop, lecture or event, shows its description instead. Withdrawn and unscheduled sessions are left out, and so are the exhibitors' own descriptions.
-
-5. **A switch in the header flips between their site and our version, which adds five gold boxes where the matching API's results will show.** Each box has a small gold label saying what changed: the related talks on each presentation's page; the sections to visit, ranked for the attendee's abstract, on Section Highlight; the best talks for the attendee on each day's page; up to two sessions for each time block on My Schedule; and the talk to come for on each session's page. Until the conference API is connected, each box says only that matches appear there once it is.
-
-### This UI's further CLAUDE.md files
-
-6. **This UI's code sits in one folder, site, with its own CLAUDE.md.** That CLAUDE.md holds one rule for each file of the site folder. The files the web framework needs in its own folders each hand over to one file there, and count with it.
+2. **This UI is the demo for the American Association for the Advancement of Science.** It will approximate the programme site of the AAAS Annual Meeting, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+   *How:* not built yet; this folder holds only the empty workspace.
+   *File:* needed

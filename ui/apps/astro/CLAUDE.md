@@ -15,14 +15,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the American Society for Radiation Oncology.** It approximates the public programme portal of the ASTRO Annual Meeting, in its 2026 edition (the 68th Annual Meeting, Boston, 26 to 30 September 2026), the most recent one whose programme is public, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
-
-3. **Its name says it is a demo.** It is called Fraction 2026 (Demo), with its own plain letter mark; it never uses the society's logo or images as its own, and never copies long passages of the society's own wording.
-
-4. **Its sample programme holds every session that has presentations, each with up to three real talks.** Social and hands-on events with no presentations, such as receptions, the Paw Zone, speed mentoring, one-to-one demonstrations and hands-on workshops, are left out. Introductions, question-and-answer slots, discussants and panels are not taken as talks. Scientific abstracts are shown in full, or as their first 120 words when they run past 150; education talks, which have no abstract, show their session's description instead.
-
-5. **Our version puts each gold box where the portal would show it.** The related talks sit on each talk page, below the abstract; the tracks to visit, ranked for the attendee's abstract, at the top of the tracks page; the best talks of the day at the top of each day's schedule; up to two recommended sessions in each time block of My Schedule; and the talk to come for on each session page, above its presentations.
-
-### Where the code sits
-
-6. **This UI's code sits in one folder, site, with its own CLAUDE.md.** The site's CLAUDE.md holds one rule for each of the site's files.
+2. **This UI is the demo for the American Society for Radiation Oncology.** It will approximate the programme site of the ASTRO Annual Meeting, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+   *How:* not built yet; this folder holds only the empty workspace.
+   *File:* needed
