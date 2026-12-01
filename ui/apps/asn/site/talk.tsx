@@ -29,6 +29,7 @@ export async function TalkPage({ id }: { id: string }) {
           })}
         </p>
       </section>
+      {talk.authors.length > 0 && (
       <section className="space-y-1">
         <h2 className="text-lg">{talk.code ? t("authors") : t("speakers")}</h2>
         <ul className="ml-6 list-disc text-sm">
@@ -40,6 +41,7 @@ export async function TalkPage({ id }: { id: string }) {
           ))}
         </ul>
       </section>
+      )}
       <section className="space-y-1 border-l-4 border-teal bg-paper p-4 text-sm">
         <p>{talk.link ? t("abstractElsewhere") : t("noAbstract")}</p>
         {talk.link && (
