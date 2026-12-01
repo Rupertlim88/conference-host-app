@@ -17,14 +17,16 @@
   --font-serif: "Quincy CF", Georgia, "Times New Roman", serif;
 }
 
-body {
-  @apply bg-white font-sans text-ink antialiased;
-}
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
 
-h1,
-h2,
-h3 {
-  @apply font-serif font-bold text-teal;
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-bold text-teal;
+  }
 }
 
 /* The striped band under the header and above the footer, in the meeting's colours. */

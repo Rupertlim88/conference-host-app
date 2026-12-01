@@ -40,7 +40,8 @@ async function Logo() {
       </span>
       <span className="font-serif leading-none">
         <span className="block text-xl font-bold text-rust">
-          {t("logoTop")} {t("logoBottom")} <span className="text-teal">{t("logoYear")}</span>
+          {t("logoTop")} {t("logoBottom")}{" "}
+          <span className="text-teal">{t("logoYear")}</span>
         </span>
         <span className="mt-1 block text-xs font-semibold text-teal">
           {t("where")} · {t("demo")}
@@ -55,7 +56,7 @@ export async function Frame({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="bg-teal-dark">
-        <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-1.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-end px-4 py-1.5 text-right">
           <VersionSwitch />
         </div>
       </div>
@@ -81,19 +82,28 @@ export async function Frame({ children }: { children: ReactNode }) {
         <div className="stripes" />
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm md:grid-cols-3">
           <div>
-            <h2 className="mb-2 text-sm tracking-wider uppercase">{t("footerAbout")}</h2>
+            <h2 className="mb-2 text-sm tracking-wider uppercase">
+              {t("footerAbout")}
+            </h2>
             <p>{t("footerAboutText")}</p>
           </div>
           <div>
-            <h2 className="mb-2 text-sm tracking-wider uppercase">{t("footerProgram")}</h2>
+            <h2 className="mb-2 text-sm tracking-wider uppercase">
+              {t("footerProgram")}
+            </h2>
             <nav className="flex flex-col gap-1">
               <NavLinks className="text-teal hover:underline" />
             </nav>
           </div>
           <div>
-            <h2 className="mb-2 text-sm tracking-wider uppercase">{t("footerSource")}</h2>
+            <h2 className="mb-2 text-sm tracking-wider uppercase">
+              {t("footerSource")}
+            </h2>
             <p>{t("footerSourceText")}</p>
-            <a href="https://plantbiology.aspb.org/" className="mt-2 inline-block text-teal underline">
+            <a
+              href="https://plantbiology.aspb.org/"
+              className="mt-2 inline-block text-teal underline"
+            >
               {t("footerSourceLink")}
             </a>
           </div>
@@ -104,7 +114,13 @@ export async function Frame({ children }: { children: ReactNode }) {
 }
 
 /** The dark band at the top of each page, with its breadcrumb and title. */
-export async function PageHeader({ crumb, title }: { crumb: string; title: string }) {
+export async function PageHeader({
+  crumb,
+  title,
+}: {
+  crumb: string;
+  title: string;
+}) {
   const t = await getTranslations("frame");
   return (
     <div className="bg-teal">
@@ -129,7 +145,10 @@ export async function NotFound() {
       <PageHeader crumb={t("notFoundTitle")} title={t("notFoundTitle")} />
       <div className="mx-auto max-w-6xl px-4 py-8">
         <p>{t("notFoundText")}</p>
-        <Link href="/" className="mt-4 inline-block font-semibold text-orange underline">
+        <Link
+          href="/"
+          className="mt-4 inline-block font-semibold text-orange underline"
+        >
           {t("backHome")}
         </Link>
       </div>

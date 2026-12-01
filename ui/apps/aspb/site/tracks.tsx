@@ -20,12 +20,20 @@ export async function ProgramPage() {
         <Ours kind="tracks" />
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {tracks.map((track) => (
-            <li key={track.id} className="rounded-lg border-t-4 border-orange bg-cream/40 p-5">
-              <Link href={`/program/${track.id}`} className="font-serif text-xl font-bold text-teal hover:underline">
+            <li
+              key={track.id}
+              className="rounded-lg border-t-4 border-orange bg-cream/40 p-5"
+            >
+              <Link
+                href={`/program/${track.id}`}
+                className="font-serif text-xl font-bold text-teal hover:underline"
+              >
                 {track.name}
               </Link>
               <p className="mt-2 text-sm">{track.description}</p>
-              <p className="mt-2 text-xs font-bold text-rust uppercase">{t("sessions", { count: sessionsIn(track.id).length })}</p>
+              <p className="mt-2 text-xs font-bold text-rust uppercase">
+                {t("sessions", { count: sessionsIn(track.id).length })}
+              </p>
             </li>
           ))}
         </ul>
@@ -34,7 +42,11 @@ export async function ProgramPage() {
   );
 }
 
-export async function StrandPage({ params }: { params: Promise<{ strand: string }> }) {
+export async function StrandPage({
+  params,
+}: {
+  params: Promise<{ strand: string }>;
+}) {
   const track = trackById((await params).strand);
   if (!track) notFound();
   const t = await getTranslations("program");
@@ -48,7 +60,10 @@ export async function StrandPage({ params }: { params: Promise<{ strand: string 
             <SessionCard key={session.id} session={session} />
           ))}
         </ul>
-        <Link href="/program" className="mt-6 inline-block font-semibold text-orange underline">
+        <Link
+          href="/program"
+          className="mt-6 inline-block font-semibold text-orange underline"
+        >
           {t("back")}
         </Link>
       </div>

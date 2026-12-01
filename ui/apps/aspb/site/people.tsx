@@ -14,13 +14,23 @@ export default async function SpeakersPage() {
         <p>{t("intro")}</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {speakers().map((speaker) => (
-            <li key={speaker.name} className="rounded border border-teal/15 p-4">
-              <p className="font-serif text-lg font-bold text-teal">{speaker.name}</p>
-              {speaker.affiliation && <p className="text-sm text-ink/70">{speaker.affiliation}</p>}
+            <li
+              key={speaker.name}
+              className="rounded border border-teal/15 p-4"
+            >
+              <p className="font-serif text-lg font-bold text-teal">
+                {speaker.name}
+              </p>
+              {speaker.affiliation && (
+                <p className="text-sm text-ink/70">{speaker.affiliation}</p>
+              )}
               <ul className="mt-2 space-y-1 text-sm">
                 {speaker.talks.map((talk) => (
                   <li key={talk.id}>
-                    <Link href={`/talk/${talk.id}`} className="text-orange hover:underline">
+                    <Link
+                      href={`/talk/${talk.id}`}
+                      className="text-orange hover:underline"
+                    >
                       {talk.title}
                     </Link>
                   </li>

@@ -60,12 +60,13 @@ export const sessionsOn = (day: string) => sessions.filter((s) => s.day === day)
 export const sessionsIn = (trackId: string) => sessions.filter((s) => s.trackIds.includes(trackId));
 export const talksOf = (sessionId: string) => talks.filter((t) => t.sessionId === sessionId).sort((a, b) => a.start.localeCompare(b.start));
 
-/** The meeting's time blocks: the sessions that start together on each day, in time order. */
+/** The meeting's time blocks: the sessions that start in the same hour of each day, in time order. */
 export function timeBlocks(): TimeBlock[] {
   const blocks = new Map<string, TimeBlock>();
   for (const s of sessions) {
-    const key = s.day + s.start;
-    if (!blocks.has(key)) blocks.set(key, { day: s.day, start: s.start, sessions: [] });
+    const start = `${s.start.slice(0, 2)}:00`;
+    const key = s.day + start;
+    if (!blocks.has(key)) blocks.set(key, { day: s.day, start, sessions: [] });
     blocks.get(key)!.sessions.push(s);
   }
   return [...blocks.values()];

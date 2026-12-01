@@ -8,18 +8,31 @@ import { Ours } from "./ours";
 import { blocksOn, conference, dayDate } from "./programme";
 import { SessionCard } from "./session";
 
-export const generateStaticParams = () => conference.days.map((day) => ({ day }));
+export const generateStaticParams = () =>
+  conference.days.map((day) => ({ day }));
 
-export default async function AgendaPage({ params }: { params: Promise<{ day: string }> }) {
+export default async function AgendaPage({
+  params,
+}: {
+  params: Promise<{ day: string }>;
+}) {
   const { day } = await params;
   if (!conference.days.includes(day)) notFound();
   const t = await getTranslations("agenda");
   const format = await getFormatter();
   const label = (d: string, long: boolean) =>
-    format.dateTime(dayDate(d), long ? { weekday: "long", month: "long", day: "numeric" } : { weekday: "short", month: "short", day: "numeric" });
+    format.dateTime(
+      dayDate(d),
+      long
+        ? { weekday: "long", month: "long", day: "numeric" }
+        : { weekday: "short", month: "short", day: "numeric" },
+    );
   return (
     <>
-      <PageHeader crumb={t("crumb")} title={`${t("title")}: ${label(day, true)}`} />
+      <PageHeader
+        crumb={t("crumb")}
+        title={`${t("title")}: ${label(day, true)}`}
+      />
       <div className="mx-auto max-w-6xl px-4 py-8">
         <nav aria-label={t("days")} className="flex flex-wrap gap-2">
           {conference.days.map((d) => (
@@ -33,11 +46,15 @@ export default async function AgendaPage({ params }: { params: Promise<{ day: st
             </Link>
           ))}
         </nav>
-        <p className="mt-4 text-sm text-ink/80">{t("intro", { day: label(day, true) })}</p>
+        <p className="mt-4 text-sm text-ink/80">
+          {t("intro", { day: label(day, true) })}
+        </p>
         <Ours kind="day" />
         {blocksOn(day).map(({ track, sessions }) => (
           <section key={track.id} className="mt-8">
-            <h2 className="border-b-2 border-cream pb-1 text-2xl">{track.name}</h2>
+            <h2 className="border-b-2 border-cream pb-1 text-2xl">
+              {track.name}
+            </h2>
             <Ours kind="block" />
             <ul className="mt-4 space-y-3">
               {sessions.map((session) => (

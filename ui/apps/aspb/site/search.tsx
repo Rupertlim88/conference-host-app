@@ -6,7 +6,11 @@ import { search } from "./programme";
 import { SessionCard } from "./session";
 import { TalkLine } from "./talk";
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
   const raw = (await searchParams).q;
   const query = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? "";
   const t = await getTranslations("search");
@@ -26,7 +30,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             placeholder={t("placeholder")}
             className="flex-1 rounded border border-teal/40 px-4 py-2"
           />
-          <button type="submit" className="rounded bg-orange px-6 py-2 font-bold text-white uppercase">
+          <button
+            type="submit"
+            className="rounded bg-orange px-6 py-2 font-bold text-white uppercase"
+          >
             {t("button")}
           </button>
         </form>
@@ -34,7 +41,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <p className="mt-6">{t("prompt")}</p>
         ) : (
           <>
-            <p className="mt-6 font-semibold">{t("results", { count: found.sessions.length + found.talks.length, query })}</p>
+            <p className="mt-6 font-semibold">
+              {t("results", {
+                count: found.sessions.length + found.talks.length,
+                query,
+              })}
+            </p>
             {found.sessions.length > 0 && (
               <section className="mt-6">
                 <h2 className="text-2xl">{t("sessions")}</h2>

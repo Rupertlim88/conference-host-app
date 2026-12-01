@@ -69,8 +69,8 @@ export function SessionCard({ session }: { session: Session }) {
     <li className="flex gap-4 bg-card px-4 py-5 sm:gap-6 sm:px-7">
       <DateBadge day={session.day} />
       <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-3">
-          <Link href={`/session/${session.id}`} className="text-lg font-semibold text-link underline">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+          <Link href={`/session/${session.id}`} className="text-lg font-semibold break-words text-link underline">
             {session.code} - {session.title}
           </Link>
           <SaveButton id={session.id} />

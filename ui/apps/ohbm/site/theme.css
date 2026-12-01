@@ -13,10 +13,12 @@
   --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-body {
-  @apply bg-white text-neutral-700 antialiased;
-}
+@layer base {
+  body {
+    @apply bg-white text-neutral-700 antialiased;
+  }
 
-a {
-  @apply text-link;
+  a {
+    @apply text-link;
+  }
 }

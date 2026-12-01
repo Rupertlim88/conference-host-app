@@ -1,5 +1,89 @@
 {
-  "demo": {
-    "building": "This demo of BakingTECH is being built."
+  "frame": {
+    "name": "BakeWeek Planner (Demo)",
+    "mark": "bwp",
+    "title": "BakeWeek Planner (Demo): BakingTECH 2026 programme",
+    "dates": "{first} – {last}",
+    "nav": {
+      "overview": "Home",
+      "schedule": "Schedule",
+      "tracks": "Program Areas",
+      "speakers": "Speakers",
+      "mySchedule": "My Schedule",
+      "search": "Search"
+    },
+    "disclaimer": "A demo built from the public pages of the American Society of Baking for BakingTECH 2026. It is not ASB's site and is not run by ASB.",
+    "source": "See the schedule on ASB's site"
+  },
+  "ours": {
+    "viewingTheirs": "Their site",
+    "viewingOurs": "Our version",
+    "toOurs": "show our version",
+    "toTheirs": "show their site",
+    "related": "Our change: related sessions",
+    "tracks": "Our change: program areas to visit, ranked for your abstract",
+    "day": "Our change: best sessions for you this day",
+    "block": "Our change: up to two picks for this time slot",
+    "session": "Our change: the talk to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "home": {
+    "title": "Welcome to {name}",
+    "intro": "Find your way around the baking industry's technical conference: browse the schedule day by day, follow a program area, and save the sessions you want in My Schedule.",
+    "note": "ASB publishes the speakers and descriptions of most BakingTECH sessions only in its event app. This demo holds the public schedule at a glance and the pre-conference workshops with their descriptions.",
+    "sessions": "sessions",
+    "talks": "talks",
+    "tracks": "program areas",
+    "speakers": "speakers",
+    "days": "Days",
+    "daySessions": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "schedule": {
+    "title": "Schedule",
+    "intro": "Four days of workshops, mainstage sessions, technical breakouts and networking, in Central Time. Pick a day to see its sessions.",
+    "filter": "Program areas",
+    "talks": "{count, plural, =0 {Details in ASB's event app} one {# talk} other {# talks}}"
+  },
+  "tracks": {
+    "title": "Program Areas",
+    "intro": "The kinds of session that make up BakingTECH. Open one to see its sessions.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All program areas"
+  },
+  "session": {
+    "tracks": "Program area:",
+    "talks": "Talks",
+    "noTalks": "ASB publishes this session's speakers and description only in its event app.",
+    "back": "Back to the schedule"
+  },
+  "talk": {
+    "session": "Session:",
+    "abstract": "Description",
+    "noAbstract": "No description is published for this talk."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the schedule",
+    "placeholder": "A word from a title, speaker or description",
+    "button": "Search",
+    "hint": "Type a word and press Search to find sessions and talks.",
+    "sessions": "{count, plural, =0 {No sessions found} one {# session} other {# sessions}}",
+    "talks": "{count, plural, =0 {No talks found} one {# talk} other {# talks}}"
+  },
+  "people": {
+    "title": "Speakers",
+    "intro": "{count, plural, one {# speaker} other {# speakers}} published outside ASB's event app, with their talks."
+  },
+  "mySchedule": {
+    "title": "My Schedule",
+    "intro": "{count, plural, =0 {You have not saved any sessions yet. Open a session and add it to see it here.} one {You have saved # session.} other {You have saved # sessions.}}",
+    "nothing": "{count, plural, one {Nothing saved for this time (# session runs).} other {Nothing saved for this time (# sessions run).}}",
+    "browse": "Browse this day",
+    "add": "Add to My Schedule",
+    "remove": "Remove from My Schedule"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to the home page"
   }
 }

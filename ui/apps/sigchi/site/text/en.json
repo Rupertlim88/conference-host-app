@@ -46,7 +46,7 @@
     "title": "Program",
     "days": "Conference days",
     "items": "{count, plural, one {# item} other {# items}}",
-    "etAl": "{names} and {count, plural, one {# other} other {# others}}"
+    "sessions": "{count, plural, one {# session} other {# sessions}}"
   },
   "types": {
     "title": "Session types",

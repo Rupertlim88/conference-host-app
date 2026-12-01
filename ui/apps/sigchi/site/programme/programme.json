@@ -33,7 +33,7 @@
  "sessions": [
   {
    "id": "k1",
-   "title": "Anticipatory Arts",
+   "title": "Opening Plenary & Keynote",
    "type": "Keynote",
    "trackIds": [
     "keynotes"
@@ -1341,7 +1341,7 @@
   },
   {
    "id": "k2",
-   "title": "With, Not For: Rethinking the Body (and Brain?) in Augmented Interaction",
+   "title": "Keynote & Closing Plenary",
    "type": "Keynote",
    "trackIds": [
     "keynotes"

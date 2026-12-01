@@ -1,5 +1,112 @@
 {
-  "demo": {
-    "building": "This demo of the AAHKS Annual Meeting is being built."
+  "frame": {
+    "name": "Pivot 2026 (Demo)",
+    "short": "A demo of a hip and knee surgeons' meeting site",
+    "tagline": "A demo of a hip and knee surgeons' meeting site · Grapevine, Texas · November 5–8, 2026",
+    "menu": "Menu",
+    "searchLabel": "Search the programme",
+    "searchPlaceholder": "Search",
+    "search": "Search",
+    "nav": {
+      "schedule": "Daily Schedule",
+      "topics": "Topics",
+      "papers": "Papers",
+      "presenters": "Presenters",
+      "mySchedule": "My Schedule"
+    },
+    "footer": "Pivot 2026 (Demo) is a demo, not the society's own site. It shows the public programme of the {meeting} ({edition}, {dates}, {venue}): the daily schedule, every scientific session and symposium with its talks, and the published paper abstracts.",
+    "source": "See the original daily schedule on the society's own site",
+    "notFound": {
+      "title": "Page not found",
+      "body": "There is nothing at this address in the demo.",
+      "home": "Back to the home page"
+    }
+  },
+  "ours": {
+    "theirSite": "Their site",
+    "ourVersion": "Our version",
+    "toOurs": "Switch to our version",
+    "toTheirs": "Switch to their site",
+    "waiting": "Matches appear here once the conference API is connected.",
+    "label": {
+      "related": "Our change: related talks",
+      "tracks": "Our change: topics to visit",
+      "day": "Our change: best talks today",
+      "timeBlock": "Our change: picks for this time block",
+      "session": "Our change: the talk to come for"
+    },
+    "title": {
+      "related": "Talks related to this one",
+      "tracks": "The topics to visit, ranked for your abstract",
+      "day": "The best talks for you this day",
+      "timeBlock": "Up to two sessions we recommend in this time block",
+      "session": "The talk in this session to come for"
+    }
+  },
+  "home": {
+    "headline": "Hip and knee surgery, four days in Texas",
+    "when": "{edition} | {dates} | Dallas",
+    "about": "{sessions} scientific sessions and symposia, {talks} talks and papers, and the full daily schedule, at the {venue}.",
+    "buttons": {
+      "schedule": "Daily schedule",
+      "topics": "Topics",
+      "papers": "Papers",
+      "presenters": "Presenters",
+      "mySchedule": "My schedule"
+    }
+  },
+  "schedule": {
+    "title": "Daily Schedule",
+    "home": "Home",
+    "breadcrumbs": "Breadcrumbs",
+    "note": "Times and topics may change. All times are Central Time.",
+    "time": "Time",
+    "topic": "Session/Topic",
+    "where": "Location/Presenter",
+    "industry": "Industry symposia",
+    "industryNote": "Industry symposia are run by their sponsors, apart from the society's own educational programme.",
+    "range": "{start} - {end}"
+  },
+  "session": {
+    "banner": "Session",
+    "when": "When",
+    "where": "Where",
+    "chairs": "Moderators",
+    "talks": "Talks"
+  },
+  "talk": {
+    "banner": "Paper",
+    "talk": "Talk",
+    "presenter": "Presenter:",
+    "authors": "Authors:",
+    "abstract": "Abstract",
+    "sessionDescription": "From the symposium description",
+    "noAbstract": "This talk has no published abstract.",
+    "trimmed": "The abstract is shortened here; the full text is in the society's final program."
+  },
+  "topics": {
+    "title": "Topics",
+    "intro": "The scientific sessions and symposia, grouped by the topic each session is named for.",
+    "count": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "search": {
+    "title": "Search the programme",
+    "label": "Search:",
+    "button": "Search",
+    "empty": "Type a word from a title, a presenter's name or a paper number.",
+    "browse": "Or browse the sessions by topic",
+    "results": "{talks, plural, one {# talk} other {# talks}} and {sessions, plural, one {# session} other {# sessions}} match “{query}”."
+  },
+  "people": {
+    "title": "Presenters",
+    "intro": "{count} presenters of the talks and papers in this demo."
+  },
+  "mySchedule": {
+    "title": "My Schedule",
+    "intro": "{count, plural, =0 {Use “Add to schedule” on any session to keep it here. Your choices stay in this browser only.} one {You saved # session. It stays in this browser only.} other {You saved # sessions. They stay in this browser only.}}",
+    "block": "{time} · {count, plural, one {# session starts} other {# sessions start}}",
+    "none": "Nothing saved in this time block.",
+    "save": "Add to schedule",
+    "saved": "In my schedule"
   }
 }

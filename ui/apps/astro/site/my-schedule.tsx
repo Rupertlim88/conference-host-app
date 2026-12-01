@@ -66,7 +66,7 @@ export function SaveButton({ id }: { id: string }) {
 }
 
 /** Every time block of the meeting, with the sessions saved in it and our pick for it. */
-export function MySchedule({ blocks, zone }: { blocks: TimeBlock[]; zone: string }) {
+export function MySchedule({ blocks }: { blocks: TimeBlock[] }) {
   const t = useTranslations("mySchedule");
   const format = useFormatter();
   const saved = useSaved();
@@ -89,7 +89,7 @@ export function MySchedule({ blocks, zone }: { blocks: TimeBlock[]; zone: string
                 return (
                   <li key={b.start} className="px-4 py-3">
                     <h3 className="font-bold">
-                      {t("block", { time: clock(b.start), zone, count: b.sessions.length })}
+                      {t("block", { time: clock(b.start), count: b.sessions.length })}
                     </h3>
                     {mine.length === 0 ? (
                       <p className="text-sm text-gray-600">{t("none")}</p>

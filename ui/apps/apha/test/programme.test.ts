@@ -47,7 +47,7 @@ test("each day and each track lists its sessions in time order", () => {
 });
 
 test("search finds a talk by a word of its title and by an author", () => {
-  const talk = talks[0]!;
+  const talk = talks.find((t) => t.authors.length > 0)!;
   const word = talk.title.split(/\s+/).find((w) => w.length > 5)!;
   assert.ok(search(word).talks.some((t) => t.id === talk.id));
   assert.ok(search(talk.authors[0]!.name).talks.some((t) => t.id === talk.id));

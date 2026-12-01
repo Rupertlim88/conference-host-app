@@ -22,7 +22,7 @@ function Mark() {
 function Switch() {
   const t = useTranslations("frame");
   const [ours, flip] = useOurVersion();
-  const side = (active: boolean) => `rounded-full px-2.5 py-1 ${active ? "bg-gold text-black" : "text-white/80"}`;
+  const side = (active: boolean) => `rounded-full px-2 py-1 sm:px-2.5 ${active ? "bg-gold text-black" : "text-white/80"}`;
   return (
     <button
       type="button"
@@ -30,7 +30,7 @@ function Switch() {
       aria-checked={ours}
       aria-label={t("switch")}
       onClick={flip}
-      className="flex shrink-0 items-center rounded-full border border-gold/70 p-0.5 text-xs font-semibold"
+      className="ml-auto flex shrink-0 items-center rounded-full border border-gold/70 p-0.5 lg:ml-0 text-[11px] font-semibold sm:text-xs"
     >
       <span className={side(!ours)}>{t("theirs")}</span>
       <span className={side(ours)}>{t("ours")}</span>
@@ -95,7 +95,7 @@ export function Frame({ days, children }: { days: string[]; children: ReactNode 
           </button>
           <Link href="/" className="flex min-w-0 items-center gap-2 font-semibold text-white no-underline">
             <Mark />
-            <span className="truncate">{t("name")}</span>
+            <span className="leading-tight">{t("name")}</span>
           </Link>
           <div className="ml-auto hidden text-right text-xs leading-tight lg:block">
             <p className="font-semibold tracking-wide uppercase">{t("meeting")}</p>

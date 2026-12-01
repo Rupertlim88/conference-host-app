@@ -104,6 +104,8 @@
     "block": "sessions for this block",
     "blockTitle": "Up to two sessions to choose in this block",
     "session": "the talk to come for",
-    "sessionTitle": "The talk in this session to come for"
+    "sessionTitle": "The talk in this session to come for",
+    "showingTheirs": "Showing their site, as the society has it.",
+    "showingOurs": "Showing our version: our changes are outlined in gold."
   }
 }

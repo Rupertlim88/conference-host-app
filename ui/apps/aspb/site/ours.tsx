@@ -6,7 +6,8 @@ import { useEffect, useSyncExternalStore } from "react";
 const KEY = "version";
 const CHANGED = "versionchange";
 
-const ourVersionShown = () => document.documentElement.dataset.version === "ours";
+const ourVersionShown = () =>
+  document.documentElement.dataset.version === "ours";
 
 function subscribe(onChange: () => void) {
   window.addEventListener(CHANGED, onChange);
@@ -34,19 +35,28 @@ export function VersionSwitch() {
       // Storage is blocked: start on their site.
     }
   }, []);
-  const side = (on: boolean) => `rounded-full px-3 py-1 ${on ? "bg-white text-teal" : "text-white/80"}`;
+  const side = (on: boolean) =>
+    `rounded-full px-3 py-1 ${on ? "bg-white text-teal" : "text-white/80"}`;
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={ours}
-      aria-label={t("switchLabel")}
-      onClick={() => show(!ours)}
-      className="flex shrink-0 rounded-full border border-white/40 p-0.5 text-xs font-semibold"
-    >
-      <span className={side(!ours)}>{t("theirs")}</span>
-      <span className={side(ours)}>{t("ours")}</span>
-    </button>
+    <div className="flex items-center gap-3">
+      <p
+        className="text-[11px] leading-tight text-white/90 sm:text-xs"
+        aria-live="polite"
+      >
+        {t(ours ? "showingOurs" : "showingTheirs")}
+      </p>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={ours}
+        aria-label={t("switchLabel")}
+        onClick={() => show(!ours)}
+        className="flex shrink-0 rounded-full border border-white/40 p-0.5 text-xs font-semibold"
+      >
+        <span className={side(!ours)}>{t("theirs")}</span>
+        <span className={side(ours)}>{t("ours")}</span>
+      </button>
+    </div>
   );
 }
 
@@ -60,7 +70,9 @@ export function Ours({ kind }: { kind: OursKind }) {
       <p className="inline-block rounded bg-gold px-2 py-0.5 text-xs font-bold tracking-wide text-white uppercase">
         {t("change", { what: t(kind) })}
       </p>
-      <p className="mt-2 font-serif text-lg font-bold text-teal">{t(`${kind}Title`)}</p>
+      <p className="mt-2 font-serif text-lg font-bold text-teal">
+        {t(`${kind}Title`)}
+      </p>
       <p className="mt-1 text-sm">{t("waiting")}</p>
     </aside>
   );

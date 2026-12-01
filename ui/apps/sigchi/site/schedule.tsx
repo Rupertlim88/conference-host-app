@@ -56,7 +56,7 @@ export function Program({ day = conference.days[0]! }: { day?: string }) {
           <section key={slot} className="mt-6">
             <h2 className="mb-2 flex items-baseline gap-2 text-sm font-semibold">
               {slot}
-              <span className="font-normal text-muted">{t("items", { count: inSlot.length })}</span>
+              <span className="font-normal text-muted">{t("sessions", { count: inSlot.length })}</span>
             </h2>
             <ul className="grid gap-2 lg:grid-cols-2">
               {inSlot.map((s) => (

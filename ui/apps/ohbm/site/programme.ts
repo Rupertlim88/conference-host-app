@@ -40,6 +40,7 @@ export interface Talk {
 export interface TimeBlock {
   day: string;
   start: string;
+  moment: Date;
   sessions: Session[];
 }
 
@@ -64,7 +65,7 @@ export function timeBlocks(): TimeBlock[] {
   for (const session of sessions) {
     const last = blocks[blocks.length - 1];
     if (last && last.day === session.day && last.start === session.start) last.sessions.push(session);
-    else blocks.push({ day: session.day, start: session.start, sessions: [session] });
+    else blocks.push({ day: session.day, start: session.start, moment: at(session.day, session.start), sessions: [session] });
   }
   return blocks;
 }

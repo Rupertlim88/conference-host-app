@@ -10,13 +10,18 @@ import { sessionById, talkById, talks, talksOf, type Talk } from "./programme";
 export const generateStaticParams = () => talks.map((t) => ({ id: t.id }));
 
 const names = (talk: Talk) =>
-  talk.authors.map((a) => (a.affiliation ? `${a.name} (${a.affiliation})` : a.name)).join(", ");
+  talk.authors
+    .map((a) => (a.affiliation ? `${a.name} (${a.affiliation})` : a.name))
+    .join(", ");
 
 /** A talk as one entry in a list: its title, linking to its page, and its speakers. */
 export function TalkLine({ talk }: { talk: Talk }) {
   return (
     <li className="rounded border border-teal/15 bg-white p-4">
-      <Link href={`/talk/${talk.id}`} className="font-serif text-lg font-bold text-teal hover:underline">
+      <Link
+        href={`/talk/${talk.id}`}
+        className="font-serif text-lg font-bold text-teal hover:underline"
+      >
         {talk.title}
       </Link>
       <p className="mt-1 text-sm text-ink/80">{names(talk)}</p>
@@ -24,7 +29,11 @@ export function TalkLine({ talk }: { talk: Talk }) {
   );
 }
 
-export default async function TalkPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function TalkPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const talk = talkById((await params).id);
   if (!talk) notFound();
   const session = sessionById(talk.sessionId)!;
@@ -38,11 +47,16 @@ export default async function TalkPage({ params }: { params: Promise<{ id: strin
           <h2 className="text-xl">{t("speakers")}</h2>
           <p className="mt-1">{names(talk)}</p>
           <h2 className="mt-6 text-xl">{t("session")}</h2>
-          <Link href={`/session/${session.id}`} className="mt-1 inline-block text-teal underline">
+          <Link
+            href={`/session/${session.id}`}
+            className="mt-1 inline-block text-teal underline"
+          >
             {session.title}
           </Link>
           <h2 className="mt-6 text-xl">{t("abstract")}</h2>
-          <p className="mt-1 leading-relaxed">{talk.abstract ?? t("noAbstract")}</p>
+          <p className="mt-1 leading-relaxed">
+            {talk.abstract ?? t("noAbstract")}
+          </p>
           <Ours kind="related" />
         </article>
         {others.length > 0 && (
