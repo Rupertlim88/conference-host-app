@@ -15,16 +15,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the American Industrial Hygiene Association (AIHA).** It approximates the public programme search AIHA publishes for AIHA Connect, its conference and expo for occupational and environmental health and safety professionals, with its event pages, as the UI rules on demo UIs ask: a front end only, with every page wired, at phone and computer sizes, and our improvements outlined in gold.
-
-3. **Its name says it is a demo.** It is called OEHS Connect Planner (Demo), with a text mark of its own; it never shows AIHA's or AIHA Connect's logo, images or long passages of AIHA's text.
-
-4. **It carries AIHA Connect 2027, the next edition, as far as AIHA has published it.** Houston, 20 to 28 May 2027, with the main conference on 24 to 26 May: every event of AIHA's public programme search, with its presentations; events AIHA adds later join the sample.
-
-5. **Each presentation shows its abstract.** AIHA's event descriptions and research abstracts are public, so each presentation's page shows its abstract, cut to its first 120 words where longer.
-
-6. **The gold boxes go where each kind of match fits AIHA's site best.** Related presentations on each presentation's page; the core competencies to follow, ranked for the attendee's abstract, on the core competencies page; the best events for the attendee on each day's events; up to two picks for each time block on My Schedule; and the presentation to come for on each event's page.
-
-### This UI's further CLAUDE.md files
-
-7. **This UI's code sits in one folder, site, with its own CLAUDE.md.** The site's CLAUDE.md holds one rule for each of its files: the sample programme, the text, the look, the frame, each kind of page and our version. The files the web framework needs in its own folders hand over to one of those files and count with it.
+2. **This UI is the demo for the American Industrial Hygiene Association.** It will approximate the programme site of AIHA Connect, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+   *How:* not built yet; this folder holds only the empty workspace.
+   *File:* needed
