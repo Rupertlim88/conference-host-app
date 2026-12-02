@@ -1,0 +1,23 @@
+/* The theme gives the demo a look close to the society's meeting site, in its own colours and type. */
+@import "tailwindcss";
+
+/* Pivot 2026: a white menu bar, a deep navy band, warm gold buttons, a teal row of tiles and pale blue table heads, as on the meeting site it copies. */
+@theme {
+  --color-navy: #23285a;
+  --color-brand: #2b6cb0;
+  --color-violet: #3f3a8f;
+  --color-sun: #edc96b;
+  --color-sun-dark: #d9b04a;
+  --color-teal: #3dcfa3;
+  --color-sky: #d9ecf5;
+  --color-mist: #f3f5f6;
+  --color-ink: #2f3337;
+  --color-gold: #d4a017;
+  --color-gold-soft: #fdf6e3;
+  --font-sans: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: white;
+  color: var(--color-ink);
+}
