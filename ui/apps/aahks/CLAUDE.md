@@ -15,6 +15,14 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the American Association of Hip and Knee Surgeons.** It will approximate the programme site of the AAHKS Annual Meeting, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
-   *How:* not built yet; this folder holds only the empty workspace.
-   *File:* needed
+2. **This UI is the demo for the American Association of Hip and Knee Surgeons.** It approximates the public meeting site of the AAHKS Annual Meeting, in its 2026 edition (Grapevine, near Dallas, Texas, 5 to 8 November 2026), the most recent one whose programme is public, with its daily schedule as the heart of the site, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+
+3. **Its name says it is a demo.** It is called Pivot 2026 (Demo), with its own plain letter mark; it never uses the society's logo or images as its own, and never copies long passages of the society's own wording.
+
+4. **Its sample programme holds the whole published schedule, with every talk of every scientific session and symposium.** Every row of the society's schedule is kept, from registration to receptions, and the industry symposia are listed apart, as the society lists them. The scientific sessions and symposia are the sessions, each with all its talks; the award papers form their own session. Each paper shows its abstract from the society's final program, as its first 120 words when it runs past 150; a symposium talk, which has no abstract, shows its symposium's description. The topics are the subjects the scientific sessions are named for, and each symposium sits under the topics its title names.
+
+5. **Our version puts each gold box where the site would show it.** The related talks sit on each talk page, below the abstract; the topics to visit, ranked for the attendee's abstract, at the top of the topics page; the best talks of the day at the top of each day's schedule; up to two recommended sessions in each time block of My Schedule; and the talk to come for on each session page, above its talks.
+
+### Where the code sits
+
+6. **This UI's code sits in one folder, site, with its own CLAUDE.md.** The site's CLAUDE.md holds one rule for each of the site's files.
