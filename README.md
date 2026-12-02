@@ -22,7 +22,6 @@ This repo began as a copy of the host app from ConferenceApp. These were added s
 | `data/programmes/ams2027` | AMS's published programme, public fields only |
 | `contracts` | `@repo/host-contracts`: what passes between the host app's parts |
 | `conference-api-contract` | `@repo/contracts`: a copy of the conference API's contract, which the backend uses to build and check its calls |
-| `graph` | The matches graph: one abstract's matches drawn as a page, from the report a tester reads |
 | `tooling` | Shared ESLint and TypeScript settings |
 
 ## Connecting to a conference API
@@ -39,15 +38,6 @@ Then send the programme to the API:
 ```bash
 npm run load --workspace=@repo/host-store -- ams
 npm run sync --workspace=@repo/host-backend
-```
-
-## The matches graph
-
-`graph/` draws one abstract's matches as a single HTML page that opens on a phone, even offline. It stands apart from the host app's code, and reads the report a tester reads: the abstract in the middle, and each match the matching API gave among the tester's talks around it.
-
-```sh
-npm run graph -- <saved-report.json> --out graph.html
-TESTER_TOKEN=... npm run graph -- https://host-app-ams-demo.vercel.app --abstract 498388 --out graph.html
 ```
 
 ## Checks
