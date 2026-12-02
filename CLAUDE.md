@@ -107,7 +107,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ## The matches graph
 
-34. **A tool of its own draws one abstract's matches as a graph, from the report a tester reads.** It stands apart from the host app's three parts and uses none of their code. It shows the abstract in the middle and only the matches the matching API gave among the talks the tester chose, each with what the two talks share and the API's two descriptions, so a society can see the connections without a copy of its programme.
+34. **A tool of its own draws one abstract's matches as a graph, from the report a tester reads.** It stands apart from the host app's three parts and uses none of their code. It draws, in 3D and with no words on the picture, the abstract in the middle and only the matches the matching API gave among the talks the tester chose; tapping a talk zooms into it and opens its abstract, with what the two talks share and the API's two descriptions. It looks clean and professional, since it is shown to professional societies, and lets a society see the connections without a copy of its programme.
 
 # Rules for the whole app (from the global CLAUDE.md, except where the host app's rules about the CLAUDE.md files say otherwise; its rules about the CLAUDE.md files are replaced by the host app's own, above)
 
