@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -10,13 +10,17 @@ import { report } from "./fixture.mjs";
 const command = join(import.meta.dirname, "../graph.mjs");
 const run = (...args) => spawnSync(process.execPath, [command, ...args], { encoding: "utf8" });
 
-test("one command turns a saved report into the graph page", () => {
+test("one command turns a saved report, and the talks' abstracts, into the graph page", () => {
   const dir = mkdtempSync(join(tmpdir(), "graph-"));
   writeFileSync(join(dir, "report.json"), JSON.stringify(report));
-  const result = run(join(dir, "report.json"), "--out", join(dir, "graph.html"));
+  mkdirSync(join(dir, "abstracts"));
+  writeFileSync(join(dir, "abstracts", "101.json"), JSON.stringify({ title: "Lake mud", abstract: "Mud settles in yearly layers." }));
+  const result = run(join(dir, "report.json"), "--abstracts", join(dir, "abstracts"), "--out", join(dir, "graph.html"));
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /2 matches among 4 talks/);
-  assert.match(readFileSync(join(dir, "graph.html"), "utf8"), /class="match-dot/);
+  const page = readFileSync(join(dir, "graph.html"), "utf8");
+  assert.match(page, /<canvas/);
+  assert.match(page, /Mud settles in yearly layers\./);
 });
 
 test("the command says how to use it, and refuses a report it cannot read", () => {

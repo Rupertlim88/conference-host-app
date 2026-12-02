@@ -43,11 +43,11 @@ npm run sync --workspace=@repo/host-backend
 
 ## The matches graph
 
-`graph/` draws one abstract's matches as a single HTML page that opens on a phone, even offline. It stands apart from the host app's code, and reads the report a tester reads: the abstract in the middle, and each match the matching API gave among the tester's talks around it.
+`graph/` draws one abstract's matches as a single 3D page that opens on a phone, even offline. It stands apart from the host app's code and reads the report a tester reads: the abstract sits in the middle, and each match the matching API gave among the tester's talks sits around it. There are no words on the picture. Tapping a talk zooms into it and opens its abstract, with the API's reasons. `--abstracts` names a folder of the talks' published text, one `<id>.json` per talk with its `title` and `abstract`, such as the tester's.
 
 ```sh
-npm run graph -- <saved-report.json> --out graph.html
-TESTER_TOKEN=... npm run graph -- https://host-app-ams-demo.vercel.app --abstract 498388 --out graph.html
+npm run graph -- <saved-report.json> --abstracts <folder> --out graph.html
+TESTER_TOKEN=... npm run graph -- https://host-app-ams-demo.vercel.app --abstract 498388 --abstracts <folder> --out graph.html
 ```
 
 ## Checks

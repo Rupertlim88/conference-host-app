@@ -14,7 +14,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
 ## The user's specification of the matches graph
 
 The matches graph stands apart from the host app's three parts and uses none of their code. It shows a society what
-the matching API found for one abstract, without showing a copy of its programme.
+the matching API found for one abstract, without showing a copy of its programme, and it looks clean and
+professional, since it is shown to professional societies.
 
 ### Reading what the API found
 
@@ -27,24 +28,46 @@ the matching API found for one abstract, without showing a copy of its programme
    connection the matching API listed among them.
    *File:* `report.mjs`
 
+3. **Each talk's title and abstract come from its own file in a folder of the talks' published text.** The folder
+   holds one file per talk, named by its id, with its title and abstract. A talk with no file, or an empty abstract,
+   has no abstract to open; an id that is not a plain talk id is never read as a path; and a file that is not a
+   talk's text is refused, naming it.
+   *How:* code alone; the tester keeps such a folder of the meeting's talks.
+   *File:* `abstracts.mjs`
+
 ### Drawing it
 
-3. **The abstract sits in the middle of the picture, and each match around it, the best nearest.** The matches are
-   spread evenly round the abstract, clockwise from the top in their order, each farther out the lower its score
-   among them, so every match has a place of its own inside the picture.
+4. **The abstract sits in the middle of the picture, and each match around it, the best nearest.** The matches are
+   spread evenly over a sphere round the abstract, along a spiral in their order, each farther out the lower its
+   score among them, so every match has a place of its own in space.
    *How:* code alone.
    *File:* `layout.mjs`
 
-4. **The graph is one page that opens anywhere, with nothing from outside.** It draws the abstract, and a dot and a
-   line for each match, coloured by field, with the line's style saying what the two talks share; each dot leads to
-   the match's details below the picture. It says how many matches there are among how many talks, or that there
-   are none. Text from the report is always shown as text, never as markup, and the page loads nothing from anywhere
-   else, so a phone opens it even offline.
-   *How:* code alone: one HTML page with its drawing inline.
+5. **Dragging turns the picture, and a tap flies into a talk and opens its abstract.** The picture turns slowly by
+   itself until touched, and dragging turns it. A tap on a talk zooms to it, moves it into the part of the screen
+   the panel leaves open, fades the rest, and opens a panel with its title, its field, what it shares with the
+   abstract in words, its score, its abstract and the matching API's two descriptions; a tap on the abstract opens
+   its own abstract with how many matches it has. A tap on empty space, or the close button, zooms back out. Text in
+   the panel is always set as text, never as markup.
+   *How:* code alone, in the browser, drawn on a canvas: the abstract a deep-navy sphere, each match a shaded sphere,
+   navy for the same field and gold for another, joined by curved lines whose style says what the two share, over
+   faint rings that show how near a match sits.
+   *File:* `viewer.mjs`
+
+6. **The graph is one page that opens anywhere, with nothing from outside.** It draws the talks in 3D with no words
+   on the picture, and carries each talk's title, its abstract when the folder of published text has it, and what
+   the matching API said, for the panel a tap opens. Screen readers get the matches as a list that is not shown,
+   saying how many matches there are among how many talks, or that there are none. Text from the report can never
+   break out of the page or become markup, and the page loads nothing from anywhere else, so a phone opens it even
+   offline.
+   *How:* code alone: one HTML page, with its data and its drawing inline.
    *File:* `page.mjs`
 
-5. **One command turns a report into the graph page.** It reads a saved report, or asks the host app for its report
-   on one abstract with the tester's secret token, and writes the page where it is told. While the matching API is
-   still judging, or when the host refuses, it says so and writes nothing.
+### Making the page
+
+7. **One command turns a report into the graph page.** It reads a saved report, or asks the host app for its report
+   on one abstract with the tester's secret token, takes each talk's abstract from the folder of published text when
+   it is given one, and writes the page where it is told. While the matching API is still judging, or when the host
+   refuses, it says so and writes nothing.
    *How:* code alone; the token is a setting, never printed.
    *File:* `graph.mjs`

@@ -2,10 +2,12 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 
+import { abstractsOf } from "./abstracts.mjs";
 import { pageOf, summaryOf } from "./page.mjs";
 import { matchesOf } from "./report.mjs";
 
-const USAGE = "usage: node graph/graph.mjs <report.json | https://host> [--abstract <id>] --out <page.html>";
+const USAGE =
+  "usage: node graph/graph.mjs <report.json | https://host> [--abstract <id>] [--abstracts <folder>] --out <page.html>";
 
 /** The value after a flag, or undefined. */
 const valueOf = (args, flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined);
@@ -24,14 +26,17 @@ async function readReport(source, abstract) {
 
 const args = process.argv.slice(2);
 const out = valueOf(args, "--out");
-const source = args.find((arg, i) => !arg.startsWith("--") && args[i - 1] !== "--out" && args[i - 1] !== "--abstract");
+const FLAGS = ["--out", "--abstract", "--abstracts"];
+const source = args.find((arg, i) => !arg.startsWith("--") && !FLAGS.includes(args[i - 1]));
 if (!source || !out) {
   console.error(USAGE);
   process.exit(2);
 }
 try {
   const graph = matchesOf(await readReport(source, valueOf(args, "--abstract")));
-  writeFileSync(out, pageOf(graph));
+  const folder = valueOf(args, "--abstracts");
+  const ids = [graph.abstract.id, ...graph.matches.map((match) => match.id)];
+  writeFileSync(out, pageOf(graph, folder ? abstractsOf(folder, ids) : {}));
   console.log(`wrote ${out}: ${summaryOf(graph)}`);
 } catch (error) {
   console.error(error.message);

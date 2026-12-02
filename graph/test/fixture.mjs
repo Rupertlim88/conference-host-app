@@ -25,7 +25,7 @@ export const report = {
       shown: ["101", "102"],
       verdicts: [
         connection("102", "Ice cores <dated> by ash & acid", 2, 0.71, "unexpected", ["technique"], "Counts yearly layers.", "Counts yearly layers in ice."),
-        connection("101", "Lake sediments as a yearly record", 1, 0.86, "core", ["intention", "technique"], "Reads a yearly record.", "Reads yearly mud layers."),
+        connection("101", "Lake sediments as a yearly record", 1, 0.86, "core", ["intent", "technique"], "Reads a yearly record.", "Reads yearly mud layers."),
       ],
       notJudged: ["103", "104"],
     },
