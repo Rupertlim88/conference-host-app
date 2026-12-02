@@ -15,7 +15,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the American Meteorological Society (AMS).** It approximates the meeting app AMS attendees will use at the 107th Annual Meeting: the Confex Meeting App, on the web at ams.confex.com/ams/107ANNUAL/meetingapp.cgi and as a phone app. It follows that app's general layout, screens and flow, not its exact design, at phone and computer sizes, with its own name and logo, and its name says it is a demo.
+2. **This UI is the demo for the American Meteorological Society (AMS).** It approximates the meeting app AMS attendees will use at the 107th Annual Meeting: the Confex Meeting App, on the web at ams.confex.com/ams/107ANNUAL/meetingapp.cgi and as a phone app. It follows that app's general layout, screens and flow, not its exact design, at phone and computer sizes, with its own name and logo, and its name says it is a demo. On a phone it can be added to the Home Screen, where it opens as an app, like the phone app it copies.
 
 3. **It carries a sample of the programme of the AMS 107th Annual Meeting (Denver, 10–14 January 2027) as published so far**, refreshed as AMS adds to it: every conference, symposium and event, with all of their sessions, and five abstracts from each, so that the matching API's results can be checked quickly; once a tester sends a test set, it carries exactly the talks the test set names instead (the host app's rule on taking a test set). It shows each talk and poster it carries with its title, presenters, affiliations, session, day, time, room and abstract. Withdrawn entries are left out.
 

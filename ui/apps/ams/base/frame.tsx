@@ -105,11 +105,11 @@ export function TopBar({ signOut }: { signOut: React.ReactNode }) {
             <Menu className="size-6" aria-hidden />
             {t("menu")}
           </SheetTrigger>
-          <SheetContent side="left" className="w-full max-w-none p-0 sm:max-w-none" closeLabel={t("close")}>
+          <SheetContent side="left" className="p-0 data-[side=left]:w-full data-[side=left]:sm:max-w-none" closeLabel={t("close")}>
             <SheetHeader>
               <SheetTitle>{t("menu")}</SheetTitle>
             </SheetHeader>
-            <div className="overflow-y-auto">
+            <div className="min-h-0 flex-1 overflow-y-auto pb-8">
               <NavLinks large onNavigate={() => setOpen(false)} />
             </div>
           </SheetContent>

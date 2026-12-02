@@ -16,9 +16,11 @@ Everything else is a lower level, written by Claude to carry out these specifica
 ### The frame and its buttons
 
 2. **Every attendee page sits in one frame, like the Confex meeting app's, and its banner leads Home.** A skip link; a
-   top bar with sign-out, the time-zone switch, My Schedule, search and, on phones, a menu sheet that closes when a link
-   is picked; a banner with the logo and the meeting's name and city, which leads Home; on computers, a side menu; and the demo's bar that
-   switches between the base and our versions. What the menu and Home offer is the rule on Home and the menu.
+   grey top bar in two rows, as on AMS's phone app: the time-zone switch and Search, then Back (except on Home), My
+   Schedule, sign-out and, on phones, Menu, each an icon over its label, the second row staying at the top as the page
+   scrolls; on phones, a tab on the screen's left edge that also opens the menu, which fills the screen and closes when
+   a link is picked; a banner with the logo and the meeting's name and city, which leads Home; on computers, a side
+   menu; and the demo's bar that switches between the base and our versions. What the menu and Home offer is the rule on Home and the menu.
    *How:* code alone; the attendee layout counts with this file.
    *File:* `frame.tsx`
 
@@ -30,7 +32,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
    Conference and Town Hall Meetings; General Information holds FAQs, Information for Presenters, Policies, Inclusion and
    Accessibility, Green Meetings, Social Media, Slack, Press and How to Clear Cache; Attendee Resources holds
    Registration, Health Resources, Wellness Rooms, Safety Tips, Transportation, and Local Restaurants and Attractions.
-   On computers a group opens in the side menu; its tile opens a page listing its sub-items. Home shows a short welcome
+   On computers a group opens in the side menu; on phones the menu shows the same buttons in large rows, as AMS's
+   phone app does; a group's tile opens a page listing its sub-items. Home shows a short welcome
    in the demo's own words and AMS's ten tiles, from Conferences and Symposia to Attendee Resources; it shows none of
    AMS's own content.
    *How:* code alone: one list of buttons, with lucide icons that stand for AMS's own; the home page and the groups'

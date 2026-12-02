@@ -17,7 +17,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 2. **The app is installable, English only, and shows times in Denver by default.** Every
    page sits in one root, in English, with the connection to the backend around it. The app's title, description and
-   names come from the English text. A phone can install it, with its own name, colours and icon. When an address names
+   names come from the English text. A phone can install it, with its own name, colours and icon; added to an
+   iPhone's Home Screen, it opens full screen, like an app, under its short name and with its own picture icon. When an address names
    a value twice, the first counts, and a NUL character in it is dropped.
    *How:* code alone: Next.js's metadata and manifest, and next-intl's request settings, which give every page the
    English text and Denver's time zone; the root layout and the manifest count with this file.
