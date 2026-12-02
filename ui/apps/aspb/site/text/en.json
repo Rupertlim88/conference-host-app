@@ -1,5 +1,111 @@
 {
-  "demo": {
-    "building": "This demo of Plant Biology, the ASPB annual meeting is being built."
+  "meta": {
+    "title": "Plant Biology 2026 (Demo)",
+    "description": "A demo of the Plant Biology 2026 programme, with our matching added in gold."
+  },
+  "frame": {
+    "logoTop": "Plant",
+    "logoBottom": "Biology",
+    "logoYear": "2026",
+    "demo": "(Demo)",
+    "where": "Ottawa, ON · July 18–22",
+    "home": "Home",
+    "nav": {
+      "agenda": "Agenda",
+      "program": "Program Overview",
+      "speakers": "Speakers",
+      "search": "Search"
+    },
+    "menu": "Menu",
+    "footerAbout": "About this demo",
+    "footerAboutText": "Plant Biology 2026 (Demo) is a mock-up of the programme of Plant Biology 2026, the joint meeting of the American Society of Plant Biologists and the Canadian Society of Plant Biologists. It is not the society's site.",
+    "footerProgram": "Program",
+    "footerSource": "Source",
+    "footerSourceText": "Sessions, speakers and talk titles as the meeting's own pages published them.",
+    "footerSourceLink": "Plant Biology meeting site",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page is not part of the Plant Biology 2026 (Demo) programme.",
+    "backHome": "Back to home"
+  },
+  "home": {
+    "kicker": "July 18–22, 2026 · Ottawa, Ontario, Canada",
+    "title": "Plant Biology 2026",
+    "lead": "The annual meeting of the American Society of Plant Biologists, held jointly with the Canadian Society of Plant Biologists. Browse the plenary and concurrent symposia, their speakers and their talks.",
+    "agendaButton": "View the agenda",
+    "programButton": "Program overview",
+    "glance": "Agenda at a Glance",
+    "dayLine": "{sessions, plural, one {# session} other {# sessions}} · {talks, plural, one {# talk} other {# talks}}",
+    "strands": "The Program",
+    "strandLine": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "agenda": {
+    "title": "Agenda",
+    "crumb": "Agenda",
+    "intro": "Sessions for {day}. Session times were given in the meeting's app; where the public pages gave a time, it is shown.",
+    "days": "Days",
+    "dayTab": "{day}"
+  },
+  "program": {
+    "title": "Program Overview",
+    "crumb": "Program Overview",
+    "intro": "The program is built from plenary symposia, concurrent symposia, outreach and society meetings.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All of the program"
+  },
+  "session": {
+    "crumb": "Session",
+    "chair": "Session chair",
+    "when": "When",
+    "where": "Where",
+    "timeUnknown": "Time not given on the public pages",
+    "roomUnknown": "Room not given on the public pages",
+    "strand": "Part of",
+    "talks": "Talks",
+    "noTalks": "The talks of this session were not published. About the session:",
+    "talkCount": "{count, plural, one {# talk} other {# talks}}",
+    "dayLink": "See the whole day"
+  },
+  "talk": {
+    "crumb": "Talk",
+    "speakers": "Speaker",
+    "session": "Session",
+    "abstract": "Abstract",
+    "noAbstract": "Plant Biology published no abstracts for its talks on the public site: they were available to registrants in the meeting app.",
+    "otherTalks": "Other talks in this session"
+  },
+  "speakers": {
+    "title": "Speakers",
+    "crumb": "Speakers",
+    "intro": "Everyone giving a talk in the published program, with their talks."
+  },
+  "search": {
+    "title": "Search",
+    "crumb": "Search",
+    "label": "Search sessions, talks and speakers",
+    "placeholder": "e.g. auxin, membranes, Monaghan",
+    "button": "Search",
+    "prompt": "Type a word, a topic or a speaker's name to search the program.",
+    "results": "{count, plural, =0 {No results for “{query}”.} one {# result for “{query}”} other {# results for “{query}”}}",
+    "sessions": "Sessions",
+    "talks": "Talks"
+  },
+  "ours": {
+    "switchLabel": "Show our version",
+    "theirs": "Their site",
+    "ours": "Our version",
+    "change": "Our change: {what}",
+    "waiting": "Matches appear here once the conference API is connected.",
+    "related": "related talks",
+    "relatedTitle": "Talks related to this one",
+    "tracks": "symposia to visit",
+    "tracksTitle": "The parts of the program to visit, ranked for your abstract",
+    "day": "best talks today",
+    "dayTitle": "The best talks for you on this day",
+    "block": "sessions for this block",
+    "blockTitle": "Up to two sessions to choose in this block",
+    "session": "the talk to come for",
+    "sessionTitle": "The talk in this session to come for",
+    "showingTheirs": "Showing their site, as the society has it.",
+    "showingOurs": "Showing our version: our changes are outlined in gold."
   }
 }

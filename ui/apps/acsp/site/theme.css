@@ -1,0 +1,34 @@
+/* The demo looks like ACSP's conference agenda, in its own colours and type. */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --color-band: #173f5f;
+  --color-band-deep: #0f2c44;
+  --color-accent: #1b7f86;
+  --color-page: #f4f6f8;
+  --color-line: #dde3e9;
+  --color-ink: #1f2933;
+  --color-muted: #5f6b7a;
+  --color-gold: #e2ac2f;
+  --color-gold-ink: #4a3300;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+/* Each kind of session keeps its own colour. */
+.type-chip {
+  display: inline-block;
+  border-radius: 9999px;
+  padding: 0.05rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: white;
+  background: var(--color-muted);
+}
+.type-papersession { background: #1b7f86; }
+.type-preorganizedsession { background: #6d4c9f; }
+.type-roundtable { background: #c76a1f; }

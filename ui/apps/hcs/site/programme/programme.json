@@ -1,0 +1,63 @@
+{
+ "society": {
+  "name": "The Histochemical Society",
+  "source": "https://www.histochemicalsociety.org/hcs-annual-meeting and https://www.histochemicalsociety.org/past-meetings"
+ },
+ "meetings": [
+  {"id": "m2027", "year": 2027, "name": "HCS and JSHC at ASIP 2027", "host": "ASIP Annual Meeting, with the Japan Society for Histochemistry and Cytochemistry", "dates": "May 1–4, 2027", "start": "2027-05-01", "place": "Flamingo Las Vegas, Las Vegas, Nevada"},
+  {"id": "m2026", "year": 2026, "name": "HCS Annual Meeting 2026 at TERMIS AM", "host": "TERMIS AM", "dates": "November 15–18, 2026", "start": "2026-11-15", "place": "New Orleans, LA"},
+  {"id": "m2022", "year": 2022, "name": "HCS Annual Meeting 2022", "host": "", "dates": "April 4–7, 2022", "start": "2022-04-04", "place": "Pennsylvania Convention Center, Philadelphia, PA"},
+  {"id": "m2021", "year": 2021, "name": "HCS Annual Meeting 2021 (virtual)", "host": "", "dates": "2021", "start": "2021-01-01", "place": "Virtual"},
+  {"id": "m2019", "year": 2019, "name": "HCS Annual Meeting 2019", "host": "", "dates": "April 6–9, 2019", "start": "2019-04-06", "place": "Orlando, FL"},
+  {"id": "m2018", "year": 2018, "name": "HCS Annual Meeting 2018", "host": "", "dates": "April 21–25, 2018", "start": "2018-04-21", "place": "San Diego, CA"}
+ ],
+ "tracks": [
+  {"id": "t1", "name": "Plenary sessions and symposia"},
+  {"id": "t2", "name": "Journal of Histochemistry & Cytochemistry Lectures"},
+  {"id": "t3", "name": "Workshops"}
+ ],
+ "sessions": [
+  {"id": "s01", "meetingId": "m2027", "trackIds": ["t1"], "type": "HCS and JSHC Scientific Program", "title": "Cancer Biology, Histology, and Pathology", "chairs": null, "note": "Additional speakers tba"},
+  {"id": "s02", "meetingId": "m2026", "trackIds": ["t1"], "type": "HCS Plenary Session", "title": "The extracellular matrix: Target and tool in disease and repair.", "chairs": null, "note": "Plus two selected talks from abstracts"},
+  {"id": "s03", "meetingId": "m2022", "trackIds": ["t1"], "type": "Symposium", "title": "Cancer – Instructive Roles of Extracellular Matrix", "chairs": "Liliana Schaefer, PhD", "note": null},
+  {"id": "s04", "meetingId": "m2022", "trackIds": ["t2"], "type": "Lecture", "title": "Journal of Histochemistry & Cytochemistry Lecture", "chairs": "Stephen M. Hewitt MD, PhD", "note": null},
+  {"id": "s05", "meetingId": "m2021", "trackIds": ["t1"], "type": "Symposium", "title": "Geographic Information System (GIS) for Tissues and Tumors: mapping quantitative data into an anatomical context", "chairs": null, "note": null},
+  {"id": "s06", "meetingId": "m2021", "trackIds": ["t2"], "type": "Lecture", "title": "Journal of Histochemistry & Cytochemistry Lecture", "chairs": null, "note": null},
+  {"id": "s07", "meetingId": "m2019", "trackIds": ["t1"], "type": "HCS/ASIP Symposium", "title": "New Tools for Dissecting Disease: Big Data Analytics", "chairs": "Paul Goodwin and Stephen Hewitt, MD, PhD, NCI", "note": null},
+  {"id": "s08", "meetingId": "m2019", "trackIds": ["t2"], "type": "Lecture", "title": "Journal of Histochemistry & Cytochemistry Lecture", "chairs": "Stephen M. Hewitt MD, PhD", "note": null},
+  {"id": "s09", "meetingId": "m2019", "trackIds": ["t3"], "type": "Workshop", "title": "HCS Workshop on Immunohistochemistry", "chairs": "Charles Frevert, PhD and Liliana Schaefer, PhD", "note": null},
+  {"id": "s10", "meetingId": "m2018", "trackIds": ["t1"], "type": "Symposium", "title": "Imaging Biometals in Disease", "chairs": null, "note": null},
+  {"id": "s11", "meetingId": "m2018", "trackIds": ["t2"], "type": "Lecture", "title": "Journal of Histochemistry & Cytochemistry Lecture", "chairs": null, "note": null},
+  {"id": "s12", "meetingId": "m2018", "trackIds": ["t3"], "type": "Workshop", "title": "Specimen Quality Drives Reproducibility", "chairs": null, "note": null}
+ ],
+ "talks": [
+  {"id": "p01", "sessionId": "s01", "title": "Spatial Transcriptomic Analysis of Epithelial–Stromal Interactions in Colorectal Cancer Progression", "authors": ["Takeharu Sakamoto"], "affiliations": ["Department of Cancer Biology, Institute of Biomedical Science, Kansai Medical University"], "abstract": null},
+  {"id": "p02", "sessionId": "s01", "title": "Biological Diversity of Lung Cancer and Its Impact on Therapeutic Response", "authors": ["Yoko Nakanishi"], "affiliations": ["Division of Oncologic Pathology, Department of Pathology and Microbiology, Nihon University School of Medicine"], "abstract": null},
+  {"id": "p03", "sessionId": "s02", "title": "Impact of extracellular matrix in biomedical applications.", "authors": ["Katja Schenke-Layland"], "affiliations": ["University of Tübingen (Germany)"], "abstract": null},
+  {"id": "p04", "sessionId": "s02", "title": "Tissue remodelling during immune resolution and repair: harnessing changes in the extracellular matrix to treat inflammatory diseases.", "authors": ["Kim Midwood"], "affiliations": ["University of Oxford (Oxford, UK)"], "abstract": null},
+  {"id": "p05", "sessionId": "s03", "title": "Rigid Microenvironments and Genetic Change: Correlations and Causation", "authors": ["Dennis E. Discher, PhD"], "affiliations": ["University of Pennsylvania"], "abstract": null},
+  {"id": "p06", "sessionId": "s03", "title": "How Changes in Extracellular Matrix Assembly Contribute to Disease", "authors": ["Jean E. Schwarzbauer, PhD"], "affiliations": ["Princeton University"], "abstract": null},
+  {"id": "p07", "sessionId": "s03", "title": "Role of ECM in Chemotherapy-Induced Metastasis", "authors": ["Madeleine Oudin, PhD"], "affiliations": ["Tufts University"], "abstract": null},
+  {"id": "p08", "sessionId": "s03", "title": "Mitophagy, Angiogenesis, and Extracellular Matrix in the Development and Progression of Breast Cancer", "authors": ["Thomas Neill, PhD"], "affiliations": ["Jefferson University"], "abstract": null},
+  {"id": "p09", "sessionId": "s04", "title": "Mapping kidney and cardiovascular fibrotic disease using spatial and single cell genomics", "authors": ["Rafael Kramann, MD, PhD, FASN"], "affiliations": ["RWTH Aachen University, Germany & Erasmus MC, Rotterdam, NL"], "abstract": null},
+  {"id": "p10", "sessionId": "s05", "title": "Using Telescope as Microscope: Applying Geospatial Analysis within an Anatomical Context", "authors": ["Xun Shi"], "affiliations": ["Dartmouth College"], "abstract": null},
+  {"id": "p11", "sessionId": "s05", "title": "“Google Maps\" for tissue biology - How to find topographic biomarkers?", "authors": ["Denis Schapiro"], "affiliations": ["Harvard Medical School and The Broad Institute of Harvard and MIT"], "abstract": null},
+  {"id": "p12", "sessionId": "s05", "title": "Spatial analysis of multiplex immunohistochemistry data enables systems analysis of hypoxia and improved stratification of lung cancer patient outcomes", "authors": ["Paraq Mallick"], "affiliations": ["Canary Center at Stanford Cancer"], "abstract": null},
+  {"id": "p13", "sessionId": "s05", "title": "Mapping the spatial architecture of human tissues in health and disease with Multiplexed Ion Beam Imaging", "authors": ["Erin F. McCaffrey"], "affiliations": ["Stanford University"], "abstract": null},
+  {"id": "p14", "sessionId": "s06", "title": "Gender Diversity in Innovation Toolkit created by IPO", "authors": ["Mercedes K. Meyer, Ph.D., JD"], "affiliations": ["Faegre Drinker Biddle LLP"], "abstract": null},
+  {"id": "p15", "sessionId": "s07", "title": "Immunocytochemistry: Challenging Paradigms to Illuminate New Discoveries in the Pituitary", "authors": ["Gwen V. Childs, PhD, FAAA"], "affiliations": ["University of Arkansas for Medical Sciences"], "abstract": null},
+  {"id": "p16", "sessionId": "s07", "title": "Deep Learning in Histopathology", "authors": ["Richard M. Levenson, MD"], "affiliations": ["UC Davis Health"], "abstract": null},
+  {"id": "p17", "sessionId": "s07", "title": "Single-cell Transcriptomics", "authors": ["Peter A. Sims, PhD"], "affiliations": ["Columbia University"], "abstract": null},
+  {"id": "p18", "sessionId": "s08", "title": "Multiplex Immunohistochemistry To Explore The Complexity Of Tumor: Immune Interactions", "authors": ["Janis Marie Taube MD, MSc"], "affiliations": ["Director, Division of Dermatopathology, Johns Hopkins University"], "abstract": null},
+  {"id": "p19", "sessionId": "s09", "title": "Ends Means Goals of Multiplex IHC", "authors": ["Stephen Hewitt, MD, PhD"], "affiliations": ["NCI"], "abstract": null},
+  {"id": "p20", "sessionId": "s09", "title": "Multiplex Immunohistochemistry Is More Than Stacking Single-Plex IHC, Developing a Validation Matrix", "authors": ["Fiona Ginty"], "affiliations": ["GE Healthcare"], "abstract": null},
+  {"id": "p21", "sessionId": "s09", "title": "Imaging In Multiplex, Avoiding Conflict", "authors": ["Stephen Lockett"], "affiliations": ["NCI Optical Microscopy Laboratories"], "abstract": null},
+  {"id": "p22", "sessionId": "s10", "title": "Three-dimensional Primary Enteroids as an Experimental System to Study Copper Homeostasis in Intestine", "authors": ["Svetlana Lutsenko"], "affiliations": ["Johns Hopkins University"], "abstract": null},
+  {"id": "p23", "sessionId": "s10", "title": "Moving Metals", "authors": ["Marianne Wessling-Resnick"], "affiliations": ["Harvard T.H. Chan School of Public Health"], "abstract": null},
+  {"id": "p24", "sessionId": "s10", "title": "Heme Trafficking from the Ground-up", "authors": ["Iqbal Hamza"], "affiliations": ["University of Maryland"], "abstract": null},
+  {"id": "p25", "sessionId": "s11", "title": "Targeting FcRn to modulate IgG dynamics", "authors": ["E. Sally Ward"], "affiliations": ["Texas A&M Health Science Center"], "abstract": null},
+  {"id": "p26", "sessionId": "s12", "title": "Long-term Cryopreservation and Batch Processing for Quantitative Histochemistry", "authors": ["Douglas L. Rosene, Ph.D."], "affiliations": ["Boston University School of Medicine"], "abstract": null},
+  {"id": "p27", "sessionId": "s12", "title": "Tissue Preservation, Matching Mechanism to Utility", "authors": ["Stephen M. Hewitt, M.D., Ph.D."], "affiliations": ["National Cancer Institute"], "abstract": null},
+  {"id": "p28", "sessionId": "s12", "title": "The Biophysics of Freezing Tissue", "authors": ["Allison Hubbel, Ph.D."], "affiliations": ["University of Minnesota"], "abstract": null}
+ ]
+}
