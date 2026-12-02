@@ -7,7 +7,7 @@ import { AppShell } from "@/base/frame";
 import { meeting } from "../fixtures";
 import { renderApp } from "../render";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ refresh: () => {} }) }));
 
 const shell = () =>
   renderApp(

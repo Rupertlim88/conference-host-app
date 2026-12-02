@@ -129,12 +129,17 @@ const MENU: (Button | Group)[] = [
   { key: "support", href: "/support", icon: CircleQuestionMark },
 ];
 
-const rowClass = "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-heading hover:bg-primary/5";
+const ROW = {
+  small: "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm text-heading hover:bg-primary/5",
+  large: "flex w-full items-center gap-4 px-6 py-3.5 text-left text-lg font-semibold text-heading hover:bg-primary/5",
+};
 
-/** AMS's menu, used in the side bar and in the phone menu, which closes on a choice. Each group opens and closes to
- *  its sub-items on its own. */
-export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+/** AMS's menu, used in the side bar and, in large rows, in the phone menu, which closes on a choice. Each group opens
+ *  and closes to its sub-items on its own. */
+export function NavLinks({ onNavigate, large = false }: { onNavigate?: () => void; large?: boolean }) {
   const t = useTranslations("menu");
+  const rowClass = ROW[large ? "large" : "small"];
+  const iconClass = large ? "size-7 shrink-0 stroke-[2.25]" : "size-4 shrink-0";
   const [open, setOpen] = useState<ReadonlySet<GroupKey>>(new Set());
   const toggle = (group: GroupKey) =>
     setOpen((now) => {
@@ -149,7 +154,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           const Icon = entry.icon;
           return (
             <Link key={entry.href} href={entry.href} onClick={onNavigate} className={rowClass}>
-              <Icon className="size-4 shrink-0" aria-hidden />
+              <Icon className={iconClass} aria-hidden />
               {t(entry.key)}
             </Link>
           );
@@ -160,9 +165,12 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         return (
           <div key={entry.group}>
             <button type="button" aria-expanded={isOpen} onClick={() => toggle(entry.group)} className={rowClass}>
-              <Icon className="size-4 shrink-0" aria-hidden />
+              <Icon className={iconClass} aria-hidden />
               <span className="flex-1">{title}</span>
-              <ChevronDown className={`size-4 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />
+              <ChevronDown
+                className={`shrink-0 transition-transform ${isOpen ? "rotate-180" : ""} ${large ? "size-7 rounded-full bg-neutral-900 p-1 text-white" : "size-4"}`}
+                aria-hidden
+              />
             </button>
             {isOpen && (
               <ul aria-label={title} className="pb-1 pl-7">
@@ -171,7 +179,7 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                   return (
                     <li key={item.href}>
                       <Link href={item.href} onClick={onNavigate} className={rowClass}>
-                        <ItemIcon className="size-4 shrink-0" aria-hidden />
+                        <ItemIcon className={iconClass} aria-hidden />
                         {t(`${entry.group}.${item.key}`)}
                       </Link>
                     </li>

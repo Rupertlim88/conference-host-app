@@ -16,7 +16,13 @@ export function firstParam(value: string | string[] | undefined): string {
 
 const THEME_COLOUR = "#1f3b70";
 
-export const metadata: Metadata = { title: text.app.name, description: text.app.tagline, applicationName: text.app.name };
+export const metadata: Metadata = {
+  title: text.app.name,
+  description: text.app.tagline,
+  applicationName: text.app.name,
+  // Added to an iPhone's Home Screen, the app opens full screen under its short name; its icon is app/apple-icon.png.
+  appleWebApp: { capable: true, title: text.app.shortName, statusBarStyle: "default" },
+};
 
 export const viewport: Viewport = { themeColor: THEME_COLOUR, width: "device-width", initialScale: 1 };
 
@@ -43,6 +49,9 @@ export function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#ffffff",
     theme_color: THEME_COLOUR,
-    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
+    icons: [
+      { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+      { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   };
 }

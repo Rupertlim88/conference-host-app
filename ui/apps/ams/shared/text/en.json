@@ -9,7 +9,9 @@
     "schedule": "My Schedule",
     "search": "Search",
     "menu": "Menu",
+    "openMenu": "Open menu",
     "close": "Close menu",
+    "back": "Back",
     "organiser": "Organiser console",
     "developer": "Developer console"
   },
