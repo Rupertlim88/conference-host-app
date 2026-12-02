@@ -1,5 +1,6 @@
-import { HomePage } from "@/site/home";
+import { getTranslations } from "next-intl/server";
 
-export default function Page() {
-  return <HomePage />;
+export default async function Home() {
+  const t = await getTranslations("demo");
+  return <main>{t("building")}</main>;
 }
