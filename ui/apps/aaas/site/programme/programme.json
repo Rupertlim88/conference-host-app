@@ -358,7 +358,7 @@
    "day": "2027-02-18",
    "start": "2027-02-18T17:00:00-06:00",
    "end": "2027-02-18T18:30:00-06:00",
-   "room": "undefined",
+   "room": "",
    "people": [
     {
      "name": "Marina Picciotto",
@@ -378,7 +378,7 @@
    "day": "2027-02-18",
    "start": "2027-02-18T19:00:00-06:00",
    "end": "2027-02-18T21:00:00-06:00",
-   "room": "undefined",
+   "room": "",
    "people": [],
    "description": "Join us for the Welcome to Chicago Reception after the opening plenary session to catch up with colleagues, make new friends, and create valuable connections."
   },
@@ -1020,7 +1020,7 @@
    "day": "2027-02-19",
    "start": "2027-02-19T13:00:00-06:00",
    "end": "2027-02-19T14:00:00-06:00",
-   "room": "undefined",
+   "room": "",
    "people": [
     {
      "name": "David Malakoff",
@@ -2767,7 +2767,7 @@
    "day": "2027-02-20",
    "start": "2027-02-20T17:00:00-06:00",
    "end": "2027-02-20T18:30:00-06:00",
-   "room": "undefined",
+   "room": "",
    "people": [],
    "description": "A preview of the reimagined AAAS Annual Meeting, premiering in 2028."
   },
@@ -2782,7 +2782,7 @@
    "day": "2027-02-20",
    "start": "2027-02-20T18:30:00-06:00",
    "end": "2027-02-20T20:30:00-06:00",
-   "room": "undefined",
+   "room": "",
    "people": [],
    "description": "Gather to cheers with each other as we close the 2027 Annual Meeting!"
   }

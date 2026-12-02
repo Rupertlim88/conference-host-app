@@ -96,3 +96,11 @@ test("people lists every speaker once, in order of family name, with what they p
   const licata = all.find((p) => p.name === "Vince LiCata");
   assert.ok(licata && licata.entries.some((e) => e.href === "/talk/36492"));
 });
+
+test("no room, title, name or text reads as a missing value", () => {
+  const texts = [
+    ...sessions.flatMap((s) => [s.title, s.room, s.description ?? "", ...s.people.flatMap((p) => [p.name, p.affiliation])]),
+    ...talks.flatMap((t) => [t.title, t.abstract ?? "", ...t.authors.flatMap((a) => [a.name, a.affiliation])]),
+  ];
+  for (const text of texts) assert.doesNotMatch(text, /\b(undefined|null|NaN)\b/);
+});
