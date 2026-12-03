@@ -36,6 +36,13 @@ Everything else is a lower level, written by Claude to carry out these specifica
    guest without asking again.
    *File:* `server.ts`
 
+13. **On the demo, every page of this UI gives way to the matches graph.** Unless the setting that shows the UI is
+    on, every address but the graph and the backend's requests is sent to the graph before anything is read: every
+    page, the sign-in page, the icons and the app's manifest. The setting is off unless it is set, so the demo
+    address shows only the graph.
+    *How:* code alone: the web framework's proxy hands every request to one check of its address.
+    *File:* `graph-only.ts`
+
 ### The look
 
 5. **The look is the demo's own, never AMS's: its own colours and type, with a colour for each kind of session.**

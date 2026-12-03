@@ -20,7 +20,6 @@ const SIGNED_IN_ROUTES = [
   "/organiser/sessions/77102",
   "/organiser/send",
   "/developer",
-  "/graph",
 ];
 
 test.describe("signed out", () => {
@@ -35,6 +34,13 @@ test.describe("signed out", () => {
       await page.goto(route);
       await expect(page, route).toHaveURL(/\/sign-in$/);
     }
+  });
+
+  test("the matches graph shows its own sign-in page, in its own look", async ({ page }) => {
+    await page.goto("/graph");
+    await expect(page).toHaveURL(/\/graph$/);
+    await expect(page.getByRole("heading", { name: "Sign in to see the matches graph" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
   });
 });
 

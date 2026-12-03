@@ -154,6 +154,7 @@ test("a Next.js entry file and a command-line script count with the file they ha
     "ui/ams/app/global-error.tsx": "",
     "ui/ams/app/icon.svg": "<svg/>",
     "ui/ams/app/apple-icon.png": "",
+    "ui/ams/proxy.ts": "export function proxy(request) { return graphOnly(request); }\n",
     "backend/src/cli/sync.ts": "",
     "data/store/src/migrate-cli.ts": "",
     "ui/ams/app/stray.tsx": "// Stray.\n",

@@ -34,12 +34,13 @@ function isTest(path) {
   return /(^|\/)(tests?|__tests__|e2e)\//.test(path) || /\.(test|spec|e2e)\.[cm]?[jt]sx?$/.test(posix.basename(path));
 }
 
-/** An entry point that only hands over to one file: Next.js's own files in a UI's app folder, and command-line
- *  scripts. It counts with the file it hands over to, as a test does. */
+/** An entry point that only hands over to one file: Next.js's own files in a UI's app folder and its proxy, and
+ *  command-line scripts. It counts with the file it hands over to, as a test does. */
 function isEntryPoint(path) {
   return (
     /(^|\/)app\/(.+\/)?(page|layout|loading|error|global-error|not-found|route|manifest)\.[jt]sx?$/.test(path) ||
     /(^|\/)app\/(.+\/)?(icon|apple-icon|favicon)\.(svg|png|ico)$/.test(path) ||
+    /^ui\/(apps\/)?[^/]+\/proxy\.[jt]s$/.test(path) ||
     /(^|\/)cli\/[^/]+\.[cm]?ts$/.test(path) ||
     /-cli\.[cm]?ts$/.test(path)
   );

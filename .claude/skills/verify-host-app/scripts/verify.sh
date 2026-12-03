@@ -149,7 +149,8 @@ launch() {
   (cd "$ROOT" && npm run build --workspace="$SOCIETY") >"$RUN/build-$SOCIETY.log" 2>&1 ||
     { tail -30 "$RUN/build-$SOCIETY.log"; fail "build failed"; }
 
-  start_group "$APP_PID" "$RUN/app-$SOCIETY.log" "$APP_DIR" "$ROOT/node_modules/.bin/next" start --port "$PORT"
+  # The demo hides the UI behind the matches graph; the skill drives the UI, so it shows it.
+  start_group "$APP_PID" "$RUN/app-$SOCIETY.log" "$APP_DIR" env HOST_SHOW_UI=true "$ROOT/node_modules/.bin/next" start --port "$PORT"
   wait_for "http://localhost:$PORT/sign-in" 200 || { tail -20 "$RUN/app-$SOCIETY.log"; fail "$SOCIETY did not answer on port $PORT"; }
   echo "READY $SOCIETY http://localhost:$PORT (process group $(cat "$APP_PID"))"
 }
