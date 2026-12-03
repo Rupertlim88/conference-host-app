@@ -63,7 +63,7 @@ try {
   for (const step of look.steps) {
     if ("click" in step) await byRole(step.click).click();
     else if ("expect" in step) await byRole(step.expect).waitFor({ state: "visible", timeout: 10_000 });
-    else if ("fill" in step) await page.getByLabel(step.fill.label).fill(step.fill.text);
+    else if ("fill" in step) await page.getByLabel(step.fill.label, { exact: true }).fill(step.fill.text);
     else await page.keyboard.press(step.press);
     await page.waitForLoadState("networkidle");
   }

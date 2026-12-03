@@ -2,7 +2,7 @@
 # Launches, checks, or stops one host app and the local conference API. Usage is in ../SKILL.md.
 set -euo pipefail
 
-USAGE="usage: verify.sh <launch|doctor|stop> ams"
+USAGE="usage: verify.sh <launch|doctor|judge|stop> ams"
 ACTION=${1:?$USAGE}
 SOCIETY=${2:?$USAGE}
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -18,6 +18,9 @@ APP_PID="$RUN/app-$SOCIETY.pid"
 API_PID="$RUN/conference-api.pid"
 API_PORT=8787
 KEY_FILE="$RUN/$SOCIETY-conference-api.key"
+# The local conference API serves HTTPS only, with a certificate this script makes; the app and the checks trust only it.
+TLS_CERT="$RUN/conference-api-tls.crt"
+TLS_KEY="$RUN/conference-api-tls.key"
 mkdir -p "$RUN" "$EVIDENCE"
 
 fail() { echo "FAIL: $*"; exit 1; }
@@ -36,6 +39,7 @@ alive() { [ -f "$1" ] && kill -0 "-$(cat "$1")" 2>/dev/null; }
 listener() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1; }
 owned() { local pid; pid=$(listener "$2"); [ -n "$pid" ] && alive "$1" && [ "$(ps -o pgid= -p "$pid" | tr -d ' ')" = "$(cat "$1")" ]; }
 http_code() { curl -s -o /dev/null -w '%{http_code}' "$@" || true; }
+api_code() { http_code --cacert "$TLS_CERT" "$@"; }
 
 # Starts a command in its own process group, so stop can end it and its children together.
 start_group() {
@@ -56,7 +60,16 @@ wait_for() {
   return 1
 }
 
-api_wanted() { [[ "$CONFERENCE_API_URL" =~ ^http://(127\.0\.0\.1|localhost):$API_PORT/?$ ]]; }
+api_wanted() { [[ "$CONFERENCE_API_URL" =~ ^https://(127\.0\.0\.1|localhost):$API_PORT/?$ ]]; }
+
+# A fresh self-signed certificate for the local API, as the API's own start makes in its container.
+make_tls() {
+  (umask 077 && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 2 -subj /CN=localhost \
+    -addext "subjectAltName=IP:127.0.0.1,DNS:localhost" -keyout "$TLS_KEY" -out "$TLS_CERT" 2>/dev/null) ||
+    fail "cannot make the conference API's certificate; is openssl installed?"
+}
+# Node trusts the local API's certificate only when this script started the API; otherwise nothing changes.
+trust_api() { if api_wanted && [ -f "$TLS_CERT" ]; then export NODE_EXTRA_CA_CERTS="$TLS_CERT"; fi; }
 
 # The local conference API's settings. Its databases live on API_DATABASE_URL's server (it needs pgcrypto), or on the host database's server when that is unset, as in CI.
 api_env() {
@@ -96,7 +109,7 @@ prepare_api() {
 api_key() { [ -f "$KEY_FILE" ] && cat "$KEY_FILE" || echo "$CONFERENCE_API_KEY"; }
 
 api_answers() {
-  [ "$(http_code -X POST "$CONFERENCE_API_URL/v1/conferences/$(field conference)/matches:search" \
+  [ "$(api_code -X POST "$CONFERENCE_API_URL/v1/conferences/$(field conference)/matches:search" \
     -H "authorization: Bearer $(api_key)" -H 'content-type: application/json' \
     -d "{\"likeTalks\":[\"$(field sampleTalk)\"]}")" = "200" ]
 }
@@ -118,12 +131,14 @@ launch() {
     prepare_api
     if [ -z "$(listener "$API_PORT")" ]; then
       echo "starting the conference API on port $API_PORT"
-      PORT="$API_PORT" MATCHING_ENGINE=placeholder APP_MODE=test \
+      make_tls
+      PORT="$API_PORT" MATCHING_ENGINE=placeholder APP_MODE=test TLS_CERT_FILE="$TLS_CERT" TLS_KEY_FILE="$TLS_KEY" \
         start_group "$API_PID" "$RUN/conference-api.log" "$API_REPO" npm run start --workspace=@repo/conference-api-backend
-      for _ in $(seq 1 60); do [ "$(http_code "http://127.0.0.1:$API_PORT/")" != "000" ] && break; sleep 0.5; done
-      [ "$(http_code "http://127.0.0.1:$API_PORT/")" != "000" ] || { tail -20 "$RUN/conference-api.log"; fail "the conference API did not start"; }
+      for _ in $(seq 1 60); do [ "$(api_code "https://127.0.0.1:$API_PORT/")" != "000" ] && break; sleep 0.5; done
+      [ "$(api_code "https://127.0.0.1:$API_PORT/")" != "000" ] || { tail -20 "$RUN/conference-api.log"; fail "the conference API did not start"; }
     fi
   fi
+  trust_api
   export CONFERENCE_API_KEY="$(api_key)"
 
   echo "sending the programme to the conference API"
@@ -141,6 +156,7 @@ launch() {
 
 doctor() {
   load_env
+  trust_api
   owned "$APP_PID" "$PORT" && ok "$SOCIETY listens on $PORT, started by this skill" ||
     fail "nothing this skill started listens on $PORT. Run: verify.sh launch $SOCIETY"
   curl -s "http://localhost:$PORT/sign-in" | grep -q "$NAME" && ok "the sign-in page names $NAME" ||
@@ -159,19 +175,29 @@ doctor() {
   fi
 }
 
+# The local API judges a restriction only when asked, so a search made after launch waits until this answers it.
+judge() {
+  load_env
+  api_wanted || fail "CONFERENCE_API_URL is not the local conference API"
+  need_api_repo
+  api_env
+  api_cli seed-matches "$(field conference)" placeholder
+}
+
 stop() {
   if alive "$APP_PID"; then kill -TERM "-$(cat "$APP_PID")" && echo "stopped $SOCIETY"; fi
   rm -f "$APP_PID" "$RUN/$SOCIETY-state.json"
   local other
   for other in "$RUN"/app-*.pid; do alive "$other" && { echo "kept the conference API: $(basename "$other" .pid) still runs"; return; }; done
   if alive "$API_PID"; then kill -TERM "-$(cat "$API_PID")" && echo "stopped the conference API"; fi
-  rm -f "$API_PID" "$KEY_FILE"
+  rm -f "$API_PID" "$KEY_FILE" "$TLS_CERT" "$TLS_KEY"
   echo "evidence kept in .verify/evidence/$SOCIETY"
 }
 
 case "$ACTION" in
   launch) launch ;;
   doctor) doctor ;;
+  judge) judge ;;
   stop) stop ;;
   *) fail "$USAGE" ;;
 esac
