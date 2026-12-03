@@ -7,13 +7,14 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import type { ConferenceApi, RestrictedAnswer } from "../src/matching-api";
 import { appRouter } from "../src/server";
 import { createCallerFactory, type Context } from "../src/gate";
+import { graphConferences } from "../src/graph-conferences";
 import { rows } from "./programme";
 
 const url = process.env.HOST_BACKEND_TEST_DATABASE_URL;
 const api = (answer: RestrictedAnswer): ConferenceApi => ({
   restricted: async () => answer,
   verdicts: async () => ({ status: "unavailable" }),
-  fromText: async () => ({ status: "unavailable" }),
+  wholeConference: async () => ({ status: "unavailable" }),
   writeTalks: async () => {
     throw new Error("not used");
   },
@@ -36,6 +37,7 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
       testSets: createTestSets(db, "ams"),
       api: api({ status: "unavailable" }),
       settings: { apiAddress: null, keySet: false },
+      conferences: graphConferences({ society: "ams", store, api: api({ status: "unavailable" }), url: null, keys: {}, pubmed: { papers: async () => new Map() } }),
       viewer,
       ...ctx,
     });
@@ -63,8 +65,9 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
     await expect(anon.graph.fromText({ text: "Ozone after storms." })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
 
     const c = caller({});
-    expect(await c.graph.view({})).toMatchObject({ status: "unavailable", abstract: { id: expect.any(String) } });
-    expect(await c.graph.fromText({ text: "Ozone after storms." })).toEqual({ status: "unavailable" });
+    expect(await c.graph.view({})).toMatchObject({ status: "unavailable", conferences: [{ id: "ams-2027" }, { id: "aaas-2027" }], abstract: { id: expect.any(String) } });
+    expect(await c.graph.fromText({ text: "Ozone after storms." })).toEqual({ status: "unknown" });
+    await expect(c.graph.fromText({ conference: "isscr-2027", text: "Ozone after storms." })).rejects.toMatchObject({ code: "NOT_FOUND" });
     await expect(c.graph.fromText({ text: "   " })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 

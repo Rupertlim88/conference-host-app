@@ -31,6 +31,7 @@ To run against a conference API on your own computer, set these in the app's `.e
 
 - `CONFERENCE_API_URL`: the API's address.
 - `CONFERENCE_API_KEY`: a key for the conference `ams-2027` from that local API's `issue-key` command.
+- `CONFERENCE_API_KEY_AAAS_2027` (optional): a key for the conference `aaas-2027`, which the matches graph uses for AAAS's papers. Without it, AAAS is still listed in the graph and its matches show as unavailable.
 
 The hosted app gets its key only from the conference API's key workflow, which hands it straight to Vercel ([HOSTING.md](HOSTING.md), section 5).
 
@@ -45,10 +46,10 @@ npm run sync --workspace=@repo/host-backend
 
 The AMS app serves the matches graph at `/graph`, behind sign-in. The demo's bar links to it. The page draws one abstract's matches in 3D: the abstract is a pale-gold star in the middle, and each match the matching API gave sits around it, blue for the same field and amber for another. Choosing a match frames it beside the abstract and shows its abstract and why the two meet, in the API's words.
 
-The header chooses what the graph shows:
+The header chooses the conference and what the graph shows. The conferences are AMS's, the meeting the demo holds, and AAAS's: the 100 Science Advances papers of 9 and 16 October 2026, which the backend reads from PubMed by id and keeps for a day. The backend asks the matching API about each conference with that conference's own key.
 
-- **From the test set**: one of the abstracts the tester's test set tests, the demo's fixed abstract first. The backend asks the matching API for its verdicts among the other talks the demo holds.
-- **Paste an abstract**: a title, which may be left out, and the abstract's text. The backend sends them to the matching API, which matches them against the talks the demo has sent it. The text is never stored or logged.
+- **From the test set** (AMS only): one of the abstracts the tester's test set tests, the demo's fixed abstract first. The backend asks the matching API for its matches in the whole conference.
+- **Paste an abstract** (any conference): a title, which may be left out, and the abstract of one of the conference's papers. The backend finds which paper it is, by its title, then by its abstract, then by sharing at least two thirds of its words. It then asks the matching API for that paper's matches in the whole conference. A text that is none of the conference's papers is said to be so. The text is never stored, logged or sent anywhere.
 
 While the API is still judging, the page shows how long it has waited and asks again every 30 seconds. The page holds no data of its own: it asks the backend's `graph.view` and `graph.fromText` requests, on the address that serves it. The fonts come from Google Fonts, with the device's own fonts behind them.
 

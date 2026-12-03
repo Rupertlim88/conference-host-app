@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { GraphInputSchema, GraphViewSchema, PastedAbstractSchema, PastedAnswerSchema } from "../src/index";
 
-const fromTestSet = {
+const match = {
   id: "498390",
   title: "Radar echoes of hail",
   text: "We track hail with radar.",
@@ -11,17 +11,12 @@ const fromTestSet = {
   shared: ["technique"],
   why: { abstractSide: "Both read radar echoes.", talkSide: "It reads the same echoes." },
 };
-const fromPasted = {
-  id: "498391",
-  title: "Lightning and ozone",
-  text: "Ozone after storms.",
-  kind: "core",
-  score: 0.6,
-  shared: [],
-  why: { reason: "Both measure ozone after storms.", sharedMethods: ["ozonesondes"] },
-};
-const graph = { abstract: { id: "498388", title: "Hail in Colorado", text: "Hail." }, talks: 12, matches: [fromTestSet] };
+const graph = { abstract: { id: "498388", title: "Hail in Colorado", text: "Hail." }, talks: 12, matches: [match] };
 const askers = [{ id: "498388", title: "Hail in Colorado" }];
+const conferences = [
+  { id: "ams-2027", name: "AMS 2027 Annual Meeting" },
+  { id: "aaas-2027", name: "AAAS: Science Advances, October 2026" },
+];
 
 describe("asking for the graph of an abstract of the test set", () => {
   test("names the abstract, or none for the demo's fixed abstract", () => {
@@ -30,30 +25,42 @@ describe("asking for the graph of an abstract of the test set", () => {
     expect(GraphInputSchema.safeParse({ abstract: "../etc" }).success).toBe(false);
   });
 
-  test("is answered with the graph and the abstracts to choose from", () => {
-    expect(GraphViewSchema.parse({ status: "ready", askers, graph })).toEqual({ status: "ready", askers, graph });
+  test("is answered with the conferences the graph can show, the abstracts to choose from and the graph", () => {
+    const view = { status: "ready", conferences, askers, graph };
+    expect(GraphViewSchema.parse(view)).toEqual(view);
+    expect(GraphViewSchema.safeParse({ status: "ready", askers, graph }).success).toBe(false);
+    expect(GraphViewSchema.safeParse({ status: "ready", conferences: [], askers, graph }).success).toBe(false);
   });
 
   test("or with the matching API still judging, or unable to answer, naming the abstract", () => {
     for (const status of ["judging", "unavailable"]) {
-      expect(GraphViewSchema.safeParse({ status, askers, abstract: askers[0] }).success).toBe(true);
+      expect(GraphViewSchema.safeParse({ status, conferences, askers, abstract: askers[0] }).success).toBe(true);
     }
   });
 
   test("or with no abstract at all, when the demo holds none", () => {
-    expect(GraphViewSchema.safeParse({ status: "empty" }).success).toBe(true);
+    expect(GraphViewSchema.safeParse({ status: "empty", conferences }).success).toBe(true);
   });
 
-  test("a match from the test set says what it shares and why, from each talk's side", () => {
-    const shared = { ...graph, matches: [{ ...fromTestSet, shared: ["aim"] }] };
-    expect(GraphViewSchema.safeParse({ status: "ready", askers, graph: shared }).success).toBe(false);
+  test("a conference is named by the conference API's id", () => {
+    const bad = [{ id: "AMS 2027", name: "AMS" }];
+    expect(GraphViewSchema.safeParse({ status: "empty", conferences: bad }).success).toBe(false);
+  });
+
+  test("a match says what it shares and why, from each talk's side", () => {
+    const shared = { ...graph, matches: [{ ...match, shared: ["aim"] }] };
+    expect(GraphViewSchema.safeParse({ status: "ready", conferences, askers, graph: shared }).success).toBe(false);
+    const reason = { ...graph, matches: [{ ...match, why: { reason: "Both measure ozone.", sharedMethods: [] } }] };
+    expect(GraphViewSchema.safeParse({ status: "ready", conferences, askers, graph: reason }).success).toBe(false);
   });
 });
 
-describe("pasting an abstract", () => {
-  test("sends a text, with a title that may be left out", () => {
+describe("pasting a paper's abstract", () => {
+  test("sends a text, with a title and a conference that may each be left out", () => {
     expect(PastedAbstractSchema.parse({ text: "Ozone after storms." })).toEqual({ text: "Ozone after storms." });
-    expect(PastedAbstractSchema.safeParse({ title: "Ozone", text: "Ozone after storms." }).success).toBe(true);
+    const full = { conference: "aaas-2027", title: "Ozone", text: "Ozone after storms." };
+    expect(PastedAbstractSchema.parse(full)).toEqual(full);
+    expect(PastedAbstractSchema.safeParse({ conference: "../aaas", text: "Ozone." }).success).toBe(false);
   });
 
   test("within the conference API's limits: no blank text, at most 10,000 characters, a title of at most 500", () => {
@@ -63,15 +70,17 @@ describe("pasting an abstract", () => {
     expect(PastedAbstractSchema.safeParse({ text: "Ozone.", extra: 1 }).success).toBe(false);
   });
 
-  test("is answered with the graph, its abstract unnamed and untitled when no title was given", () => {
-    const pasted = { abstract: { id: null, title: null, text: "Ozone after storms." }, talks: 12, matches: [fromPasted] };
-    expect(PastedAnswerSchema.parse({ status: "ready", graph: pasted })).toEqual({ status: "ready", graph: pasted });
+  test("is answered with the graph of the paper found, named and titled", () => {
+    expect(PastedAnswerSchema.parse({ status: "ready", graph })).toEqual({ status: "ready", graph });
+    const unnamed = { ...graph, abstract: { id: null, title: null, text: "Hail." } };
+    expect(PastedAnswerSchema.safeParse({ status: "ready", graph: unnamed }).success).toBe(false);
   });
 
-  test("or with the API still judging, unable to answer, or saying what the text lacks", () => {
-    expect(PastedAnswerSchema.safeParse({ status: "judging" }).success).toBe(true);
+  test("or with the API still judging the paper found, unable to answer, or the text none of the conference's papers", () => {
+    expect(PastedAnswerSchema.safeParse({ status: "judging", abstract: askers[0] }).success).toBe(true);
+    expect(PastedAnswerSchema.safeParse({ status: "judging" }).success).toBe(false);
     expect(PastedAnswerSchema.safeParse({ status: "unavailable" }).success).toBe(true);
-    expect(PastedAnswerSchema.safeParse({ status: "lacking", whatIsMissing: "No method is named." }).success).toBe(true);
-    expect(PastedAnswerSchema.safeParse({ status: "lacking" }).success).toBe(false);
+    expect(PastedAnswerSchema.safeParse({ status: "unknown" }).success).toBe(true);
+    expect(PastedAnswerSchema.safeParse({ status: "lacking", whatIsMissing: "No method is named." }).success).toBe(false);
   });
 });

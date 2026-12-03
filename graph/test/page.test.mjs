@@ -6,10 +6,10 @@ import { graphPage } from "../page.mjs";
 const html = graphPage();
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
-test("a header bar holds the title, the public-data badge, the control that chooses what the graph shows, and the legend", () => {
+test("a header bar holds the title, the public-data badge, the conference list, the control that chooses what the graph shows, and the legend", () => {
   assert.match(html, /<header[\s\S]*Matches graph[\s\S]*Public data only[\s\S]*<\/header>/);
-  assert.match(html, /<header[\s\S]*From the test set[\s\S]*Paste an abstract[\s\S]*<select id="asker"[\s\S]*<\/header>/);
-  for (const key of ["The abstract", "Same field", "Different field", "Same aim", "Same technique", "Both", "Match"]) {
+  assert.match(html, /<header[\s\S]*<select id="conference" aria-label="Conference" hidden>[\s\S]*From the test set[\s\S]*Paste an abstract[\s\S]*<select id="asker"[\s\S]*<\/header>/);
+  for (const key of ["The abstract", "Same field", "Different field", "Same aim", "Same technique", "Both"]) {
     assert.match(html, new RegExp(`</i>${key}<`));
   }
 });

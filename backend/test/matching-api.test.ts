@@ -234,80 +234,57 @@ describe("conferenceApi.verdicts", () => {
   });
 });
 
-describe("conferenceApi.fromText", () => {
-  const textMatch = (talk: string, rank = 1) => ({
-    talk,
-    kind: "unexpected",
-    rank,
-    score: 0.8,
-    reason: `Why ${talk} matches the text.`,
-    sharedMethods: ["radar"],
-    programmeVersion: VERSION,
-  });
-  const answered = (matches: object[]) => JSON.stringify({ judging: false, enoughInformation: true, whatIsMissing: null, matches });
+describe("conferenceApi.wholeConference", () => {
+  const listed = (talk: string, rank: number) => connection(talk, { type: "conference" }, rank);
 
-  test("sends matches:fromText with the key, the title and the text, asking for every match, and returns the matches in the API's order", async () => {
-    const { url, seen } = await serve(() => ({ status: 200, body: answered([textMatch("T2"), textMatch("T3", 2)]) }));
-    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
-    expect(await api.fromText({ title: "Hail", text: "We track hail with radar." })).toEqual({
-      status: "answered",
-      matches: [textMatch("T2"), textMatch("T3", 2)],
-    });
+  test("asks matches:search, with the conference's own address and key, for every match in the whole conference, and returns each connection as the API gave it", async () => {
+    const answers = [listed("P2", 1), listed("P3", 2)].map((c) => ({ ...c, talks: ["P1", c.talks[1]!] }));
+    const { url, seen } = await serve(() => ({ status: 200, body: page(answers) }));
+    const api = conferenceApi({ url, key: "a".repeat(16), conference: "aaas-2027" });
+    expect(await api.wholeConference("P1")).toEqual({ status: "ok", connections: answers, judging: [] });
     expect(seen).toEqual([
       {
-        url: "/v1/conferences/ams-2027/matches:fromText",
-        auth: `Bearer ${"k".repeat(16)}`,
-        body: { title: "Hail", text: "We track hail with radar.", top: 1000 },
+        url: "/v1/conferences/aaas-2027/matches:search",
+        auth: `Bearer ${"a".repeat(16)}`,
+        body: { likeTalks: ["P1"], restrictions: [{ type: "conference" }], top: 1000, pageSize: 1000 },
       },
     ]);
   });
 
-  test("a text with no title is sent without one", async () => {
-    const { url, seen } = await serve(() => ({ status: 200, body: answered([]) }));
-    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
-    expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "answered", matches: [] });
-    expect(seen[0]!.body).toEqual({ text: "We track hail.", top: 1000 });
+  test("says when the API is still judging the talk", async () => {
+    const stillJudged = judging({ type: "conference" });
+    const { url } = await serve(() => ({ status: 200, body: page([], { judging: [stillJudged] }) }));
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "aaas-2027" });
+    expect(await api.wholeConference("T1")).toEqual({ status: "ok", connections: [], judging: [stillJudged] });
   });
 
-  test("says when the API is still judging the text", async () => {
-    const { url } = await serve(() => ({ status: 200, body: JSON.stringify({ judging: true }) }));
-    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
-    expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "judging" });
+  test("reads every page, in order", async () => {
+    const { url, seen } = await serve(() =>
+      seen.length === 1 ? { status: 200, body: page([listed("T2", 1)], { nextPageToken: TOKEN }) } : { status: 200, body: page([listed("T3", 2)]) },
+    );
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "aaas-2027" });
+    expect(await api.wholeConference("T1")).toEqual({ status: "ok", connections: [listed("T2", 1), listed("T3", 2)], judging: [] });
+    expect(seen[1]!.body).toEqual({ likeTalks: ["T1"], restrictions: [{ type: "conference" }], top: 1000, pageSize: 1000, pageToken: TOKEN });
   });
 
-  test("passes on what the API says the text lacks", async () => {
-    const thin = { judging: false, enoughInformation: false, whatIsMissing: "No method is named.", matches: [] };
-    const { url } = await serve(() => ({ status: 200, body: JSON.stringify(thin) }));
-    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
-    expect(await api.fromText({ text: "Hail." })).toEqual({ status: "lacking", whatIsMissing: "No method is named." });
-  });
-
-  test("a refusal, an answer that breaks the contract, a slow answer or an unreachable API leaves the matches unavailable", async () => {
+  test("a failed page, a bad answer, a slow search or an unreachable API makes the matches unavailable", async () => {
     for (const answer of [
-      { status: 429, body: "{}" },
-      { status: 200, body: JSON.stringify({ judging: false, enoughInformation: true, whatIsMissing: "x", matches: [] }) },
-      { status: 200, body: "not json" },
-      { status: 200, body: answered([]), delayMs: 300 },
+      { status: 401, body: "{}" },
+      { status: 200, body: JSON.stringify({ abstracts: [{ talk: "T2" }] }) },
+      { status: 200, body: page([]), delayMs: 300 },
     ]) {
       const { url } = await serve(() => answer);
-      const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027", timeoutMs: 100 });
-      expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "unavailable" });
+      const api = conferenceApi({ url, key: "k".repeat(16), conference: "aaas-2027", timeoutMs: 100 });
+      expect(await api.wholeConference("T1")).toEqual({ status: "unavailable" });
       await new Promise<void>((r) => server!.close(() => r()));
       server = null;
     }
-    const api = conferenceApi({ url: "http://127.0.0.1:9", key: "k".repeat(16), conference: "ams-2027" });
-    expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "unavailable" });
+    const api = conferenceApi({ url: "http://127.0.0.1:9", key: "k".repeat(16), conference: "aaas-2027" });
+    expect(await api.wholeConference("T1")).toEqual({ status: "unavailable" });
   });
 
-  test("a text that breaks the contract is never sent", async () => {
-    const { url, seen } = await serve(() => ({ status: 200, body: answered([]) }));
-    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
-    expect(await api.fromText({ text: "   " })).toEqual({ status: "unavailable" });
-    expect(seen).toEqual([]);
-  });
-
-  test("with no API address set, a text's matches are unavailable", async () => {
-    expect(await unconfiguredApi.fromText({ text: "We track hail." })).toEqual({ status: "unavailable" });
+  test("with no API address or key set, the matches are unavailable", async () => {
+    expect(await unconfiguredApi.wholeConference("T1")).toEqual({ status: "unavailable" });
   });
 });
 

@@ -18,9 +18,17 @@ describe("readConfig", () => {
       authUrl: "http://localhost:3001",
       google: null,
       api: null,
+      otherKeys: {},
       cronSecret: null,
       testerToken: null,
     });
+  });
+  test("the key for each other conference the graph can show is in a setting of its own, at least 16 characters, and needs the API's address", () => {
+    const api = { CONFERENCE_API_URL: "https://api.example.org", CONFERENCE_API_KEY: "k".repeat(16) };
+    expect(readConfig({ ...base, ...api, CONFERENCE_API_KEY_AAAS_2027: "a".repeat(16) }).otherKeys).toEqual({ CONFERENCE_API_KEY_AAAS_2027: "a".repeat(16) });
+    expect(readConfig({ ...base, ...api, CONFERENCE_API_KEY_AAAS_2027: "" }).otherKeys).toEqual({});
+    expect(() => readConfig({ ...base, ...api, CONFERENCE_API_KEY_AAAS_2027: "short" })).toThrow(/CONFERENCE_API_KEY_AAAS_2027/);
+    expect(() => readConfig({ ...base, CONFERENCE_API_KEY_AAAS_2027: "a".repeat(16) })).toThrow(/CONFERENCE_API_URL: required when CONFERENCE_API_KEY_AAAS_2027 is set/);
   });
   test("refuses an unknown society and a short secret", () => {
     expect(() => readConfig({ ...base, HOST_SOCIETY: "agu" })).toThrow(/HOST_SOCIETY/);

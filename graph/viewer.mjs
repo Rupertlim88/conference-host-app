@@ -89,7 +89,6 @@ export function viewer() {
   let waitingText = null;
 
   const rgba = ([r, g, b], a) => `rgba(${r},${g},${b},${a})`;
-  const nameOf = (abstract) => abstract.title ?? (abstract.id === null ? "Your abstract" : `Talk ${abstract.id}`);
 
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -139,8 +138,8 @@ export function viewer() {
 
   function showAbstract() {
     panel.replaceChildren();
-    add(panel, "p", graph.abstract.id === null ? "Your abstract" : "The abstract", "eyebrow");
-    add(panel, "h2", nameOf(graph.abstract));
+    add(panel, "p", "The abstract", "eyebrow");
+    add(panel, "h2", graph.abstract.title);
     add(panel, "p", summaryOf(graph), "muted");
     add(panel, "p", graph.abstract.text || "No abstract given for this talk.", "abstract");
     matchButtons("Its matches", null);
@@ -153,19 +152,10 @@ export function viewer() {
     add(panel, "h2", match.title);
     add(panel, "p", match.text || "No abstract given for this talk.", "abstract");
     add(panel, "h3", "Why these two meet");
-    if (match.why.reason !== undefined) {
-      add(panel, "p", match.why.reason, "route");
-      if (match.why.sharedMethods.length > 0) {
-        add(panel, "p", "Methods they share", "route-label");
-        const methods = add(panel, "ul", undefined, "methods");
-        for (const method of match.why.sharedMethods) add(methods, "li", method);
-      }
-    } else {
-      add(panel, "p", "From the abstract's side", "route-label");
-      add(panel, "p", match.why.abstractSide, "route");
-      add(panel, "p", "From this talk's side", "route-label");
-      add(panel, "p", match.why.talkSide, "route");
-    }
+    add(panel, "p", "From the abstract's side", "route-label");
+    add(panel, "p", match.why.abstractSide, "route");
+    add(panel, "p", "From this talk's side", "route-label");
+    add(panel, "p", match.why.talkSide, "route");
     const back = add(panel, "button", "Back to the abstract", "back");
     back.type = "button";
     back.addEventListener("click", () => choose(null));
@@ -192,14 +182,12 @@ export function viewer() {
 
   /** Draws a graph in place of whatever was shown, starting from its abstract. */
   function show(next) {
-    alone(nameOf(next.abstract), { pulse: false });
+    alone(next.abstract.title, { pulse: false });
     const { nodes } = placeAround(next.matches);
     graph = { ...next, matches: next.matches.map((match, i) => ({ ...match, x: nodes[i].x, y: nodes[i].y, z: nodes[i].z })) };
     centreTalk = { ...graph.abstract, x: 0, y: 0, z: 0, centre: true };
     talks = [centreTalk, ...graph.matches];
-    // A pasted abstract's matches name no shared aim or technique, so its links are plain.
-    document.body.dataset.links = graph.abstract.id === null ? "plain" : "shared";
-    spoken.textContent = `${nameOf(next.abstract)}: ${summaryOf(next)}.`;
+    spoken.textContent = `${next.abstract.title}: ${summaryOf(next)}.`;
     for (const match of next.matches) add(spokenList, "li", match.title);
     choose(null);
   }
@@ -210,7 +198,7 @@ export function viewer() {
     panel.replaceChildren();
     add(panel, "p", "Asking the matching API", "eyebrow");
     add(panel, "h2", title);
-    add(panel, "p", "The matching API is judging this abstract against the talks the demo holds. The graph asks again every 30 seconds.", "muted");
+    add(panel, "p", "The matching API is judging this abstract against the rest of its conference. The graph asks again every 30 seconds.", "muted");
     const shown = add(panel, "p", "Waiting 0:00", "waiting");
     shown.setAttribute("aria-hidden", "true");
     counts.textContent = "judging · 0:00";

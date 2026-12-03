@@ -35,7 +35,7 @@ const writes: string[] = [];
 const api: ConferenceApi = {
   restricted: async () => ({ status: "unavailable" }),
   verdicts: async () => ({ status: "unavailable" }),
-  fromText: async () => ({ status: "unavailable" }),
+  wholeConference: async () => ({ status: "unavailable" }),
   writeTalks: async (req) => {
     writes.push(...req.talks.map((t) => t.id));
     return { programmeVersion: "pv_router", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: null };
@@ -55,6 +55,7 @@ describe.skipIf(!url)("organiser and developer procedures", { timeout: 60_000 },
     testSets: createTestSets(db, "ams"),
     api,
     settings,
+    conferences: [],
     viewer,
     ...over,
   });

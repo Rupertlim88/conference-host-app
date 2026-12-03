@@ -25,7 +25,7 @@ const asked: unknown[] = [];
 const apiAnswering = (answer: RestrictedAnswer): ConferenceApi => ({
   restricted: async (talkId, restrictions, top) => (asked.push([talkId, restrictions, top]), answer),
   verdicts: async () => ({ status: "unavailable" }),
-  fromText: async () => ({ status: "unavailable" }),
+  wholeConference: async () => ({ status: "unavailable" }),
   writeTalks: async () => {
     throw new Error("not used");
   },

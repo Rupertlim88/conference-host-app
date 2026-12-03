@@ -38,7 +38,9 @@ test("passes on each answer the host can give, once its form is checked", async 
     { status: "judging" },
     { status: "unavailable" },
     { status: "empty" },
-    { status: "lacking", whatIsMissing: "No method is named." },
+    { status: "unknown" },
+    { status: "empty", conferences: [{ id: "ams-2027", name: "AMS 2027 Annual Meeting" }] },
+    { status: "judging", abstract: { id: "P2", title: "Neanderthal woodworking" } },
     { status: "judging", askers: ready.askers, abstract: ready.askers[0] },
   ]) {
     assert.deepEqual(await askHost("graph.view", {}, { fetcher: host(200, { result: { data } }) }), data);
@@ -56,6 +58,9 @@ test("a lapsed sign-in, a refusal, an unreachable host or an answer that is not 
   assert.deepEqual(await askHost("graph.view", {}, { fetcher: host(200, { result: { data: { status: "drawn" } } }) }), unreadable);
   const broken = { ...ready, graph: { ...graph, matches: [{ id: "T2" }] } };
   assert.deepEqual(await askHost("graph.view", {}, { fetcher: host(200, { result: { data: broken } }) }), unreadable);
+  for (const data of [{ status: "lacking", whatIsMissing: "No method." }, { status: "empty", conferences: [{ id: 1 }] }, { status: "empty", conferences: "ams-2027" }]) {
+    assert.deepEqual(await askHost("graph.view", {}, { fetcher: host(200, { result: { data } }) }), unreadable);
+  }
 
   const offline = async () => {
     throw new TypeError("Failed to fetch");

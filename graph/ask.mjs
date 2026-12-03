@@ -3,8 +3,9 @@
 // Every function here also runs in the browser, inlined in the page, so each uses only its arguments, the browser's
 // own names and the other functions here.
 
-/** Whether an answer from the host app has a form the graph can use: one of the answers the host can give, and, when
- *  it is a graph, an abstract with its matches, each with what the picture and the panel need. */
+/** Whether an answer from the host app has a form the graph can use: one of the answers the host can give, any
+ *  conferences it names each with an id and a name, and, when it is a graph, an abstract with its matches, each with
+ *  what the picture and the panel need. */
 export function isAnswer(data) {
   const text = (value) => typeof value === "string";
   const isMatch = (m) =>
@@ -23,20 +24,22 @@ export function isAnswer(data) {
     typeof g === "object" &&
     g.abstract !== null &&
     typeof g.abstract === "object" &&
+    text(g.abstract.title) &&
     text(g.abstract.text) &&
     Number.isInteger(g.talks) &&
     Array.isArray(g.matches) &&
     g.matches.every(isMatch);
+  const isConference = (c) => c !== null && typeof c === "object" && text(c.id) && text(c.name);
   if (data === null || typeof data !== "object") return false;
+  if (data.conferences !== undefined && !(Array.isArray(data.conferences) && data.conferences.every(isConference))) return false;
   switch (data.status) {
     case "ready":
       return isGraph(data.graph) && (data.askers === undefined || Array.isArray(data.askers));
     case "judging":
     case "unavailable":
     case "empty":
+    case "unknown":
       return true;
-    case "lacking":
-      return text(data.whatIsMissing);
     default:
       return false;
   }

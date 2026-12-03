@@ -18,6 +18,7 @@ const config: HostConfig = {
   testerToken: null,
   google: null,
   api: null,
+  otherKeys: {},
 };
 
 // The demo is open: anyone with a Google account may sign in (the host app's rule that it is always on).

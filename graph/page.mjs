@@ -8,7 +8,7 @@ import { clock, frame, pick, project, sharing, summaryOf, viewer } from "./viewe
 /** The functions the page runs in the browser, each inlined as written. */
 const INLINE = [placeAround, project, pick, sharing, summaryOf, clock, frame, viewer, isAnswer, askHost, untilJudged, abstractInAddress, cleanText, start];
 
-/** The page: a header with the control that chooses what the graph shows, the 3D scene with no words on the picture,
+/** The page: a header with the conference list and the control that chooses what the graph shows, the 3D scene with no words on the picture,
  *  and a side panel for whatever is chosen. It holds no data: once open, it asks the host app that serves it. */
 export function graphPage() {
   return `<!doctype html>
@@ -29,6 +29,7 @@ body { display: flex; flex-direction: column; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border); }
 header h1 { margin: 0; font-size: 15px; font-weight: 600; }
 .badge { padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; color: var(--muted); }
+.modes[hidden] { display: none; }
 .modes { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
 .modes button { border: 0; border-radius: 0; padding: 4px 10px; font-size: 12px; color: var(--muted); }
 .modes button + button { border-left: 1px solid var(--border); }
@@ -41,9 +42,7 @@ select[hidden] { display: none; }
 .legend i { display: inline-block; }
 .legend .dot { width: 9px; height: 9px; border-radius: 50%; }
 .legend .line { width: 18px; border-top: 2px solid var(--muted); }
-.legend .dashed { border-top-style: dashed; } .legend .thick { border-top-width: 4px; } .legend .thin { border-top-width: 1px; }
-.legend .plain-link, body[data-links="plain"] .legend .shared-link { display: none; }
-body[data-links="plain"] .legend .plain-link { display: inline-flex; }
+.legend .dashed { border-top-style: dashed; } .legend .thick { border-top-width: 4px; }
 main { flex: 1; display: flex; min-height: 0; }
 #scene { position: relative; flex: 1; min-width: 0; }
 #graph { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
@@ -57,7 +56,6 @@ main { flex: 1; display: flex; min-height: 0; }
 .abstract { white-space: pre-line; color: var(--text); }
 .route-label { margin-top: 10px !important; font-size: 11px; color: var(--muted); }
 .route { padding-left: 10px; border-left: 2px solid var(--border); color: var(--text); }
-.methods { margin: 0; padding-left: 18px; }
 .waiting { font-size: 20px; color: var(--star); }
 button { font: inherit; color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
 button:hover { border-color: var(--accent); }
@@ -81,10 +79,11 @@ button:hover { border-color: var(--accent); }
 <header>
 <h1>Matches graph</h1>
 <span class="badge">Public data only</span>
+<select id="conference" aria-label="Conference" hidden></select>
 <div class="modes" role="group" aria-label="What the graph shows"><button type="button" id="mode-test-set" aria-pressed="true">From the test set</button><button type="button" id="mode-paste" aria-pressed="false">Paste an abstract</button></div>
 <select id="asker" aria-label="Abstract of the test set"></select>
 <p class="subject" id="subject"></p>
-<div class="legend"><span><i class="dot star"></i>The abstract</span><span><i class="dot core"></i>Same field</span><span><i class="dot unexpected"></i>Different field</span><span class="shared-link"><i class="line"></i>Same aim</span><span class="shared-link"><i class="line dashed"></i>Same technique</span><span class="shared-link"><i class="line thick"></i>Both</span><span class="plain-link"><i class="line thin"></i>Match</span></div>
+<div class="legend"><span><i class="dot star"></i>The abstract</span><span><i class="dot core"></i>Same field</span><span><i class="dot unexpected"></i>Different field</span><span><i class="line"></i>Same aim</span><span><i class="line dashed"></i>Same technique</span><span><i class="line thick"></i>Both</span></div>
 </header>
 <main>
 <div id="scene"><canvas id="graph" aria-label="The abstract and its matches, in 3D"></canvas><div id="counts" aria-hidden="true"></div></div>

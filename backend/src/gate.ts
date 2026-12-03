@@ -5,6 +5,7 @@ import { initTRPC, TRPCError } from "@trpc/server";
 import type { BetterAuthOptions } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 
+import type { GraphConference } from "./graph-conferences";
 import type { ConferenceApi } from "./matching-api";
 import type { HostConfig } from "./server";
 
@@ -46,6 +47,8 @@ export interface Context {
   testSets: Pick<TestSets, "latest">;
   api: ConferenceApi;
   settings: ApiSettings;
+  /** The conferences the matches graph can show, the meeting's first. */
+  conferences: GraphConference[];
   viewer: (Viewer & { id: string }) | null;
 }
 
