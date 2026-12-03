@@ -52,7 +52,7 @@ The header chooses what the graph shows:
 
 While the API is still judging, the page shows how long it has waited and asks again every 30 seconds. The page holds no data of its own: it asks the backend's `graph.view` and `graph.fromText` requests, on the address that serves it. The fonts come from Google Fonts, with the device's own fonts behind them.
 
-The graph's code lives in `graph/` and uses none of the host app's code; `npm run boundaries` fails if it does. Its browser tests need Chromium: set `CHROMIUM_PATH` when Playwright's own copy is not installed.
+The graph's code lives in `graph/` and uses none of the host app's code; `npm run boundaries` fails if it does. The app serves the page as one built string, `graph/page.built.mjs`, because its bundler renames the code the page inlines. After changing the graph, run `npm run graph-page`; the graph's tests fail while the built page is out of date. Its browser tests need Chromium: set `CHROMIUM_PATH` when Playwright's own copy is not installed.
 
 ## Checks
 

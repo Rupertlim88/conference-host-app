@@ -13,8 +13,7 @@ const SECURITY_HEADERS = [
 const nextConfig = {
   // The backend and store are raw TypeScript workspace packages.
   transpilePackages: ["@repo/host-backend", "@repo/host-store", "@repo/host-contracts", "@repo/contracts"],
-  // The graph's page inlines its own functions' source, so Node loads it as written rather than bundled.
-  serverExternalPackages: ["postgres", "@repo/matches-graph"],
+  serverExternalPackages: ["postgres"],
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

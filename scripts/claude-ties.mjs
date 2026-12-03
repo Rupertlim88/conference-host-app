@@ -64,6 +64,7 @@ function notCounted(path) {
     name === "HOSTING.md" ||
     SETUP.test(name) ||
     NOT_COUNTED_FOLDERS.test(path) ||
+    /\.built\.mjs$/.test(name) ||
     /(^|\/)i18n\/request\.ts$/.test(path) ||
     isTest(path) ||
     isEntryPoint(path)

@@ -52,3 +52,8 @@ test("the page loads nothing from elsewhere but its fonts, from Google Fonts, wi
 test("screen readers get a summary and the matches as a list, which is not shown on screen", () => {
   assert.match(html, /<div class="sr-only" aria-live="polite"><p id="spoken"><\/p><ol id="spoken-matches"><\/ol><\/div>/);
 });
+
+test("the page the AMS UI serves is this page as built, so a change here is built before it is served", async () => {
+  const { graphPageHtml } = await import("../page.built.mjs");
+  assert.equal(graphPageHtml, html, "the built page is out of date: run npm run graph-page");
+});

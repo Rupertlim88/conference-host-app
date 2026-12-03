@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./page.mjs" },
+  "exports": { ".": "./page.built.mjs" },
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },

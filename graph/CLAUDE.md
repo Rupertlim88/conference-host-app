@@ -80,6 +80,6 @@ is shown to professional societies, in the look the user chose.
    digits, and flat controls whose keyboard focus shows a blue outline. It carries no data of its own: everything it
    shows comes from the host app. Screen readers get the matches as a list that is not shown, saying how many matches
    there are among how many talks, or that there are none, and are told when the matching API is judging.
-   *How:* code alone: one HTML page with its drawing inline, which the AMS UI serves at its own address to signed-in
-   guests.
+   *How:* code alone: one HTML page with its drawing inline, built by a tool into one string, which the AMS UI serves
+   at its own address to signed-in guests.
    *File:* `page.mjs`
