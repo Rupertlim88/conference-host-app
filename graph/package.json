@@ -1,0 +1,13 @@
+{
+  "name": "@repo/matches-graph",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./page.built.mjs" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}

@@ -23,13 +23,18 @@ async function resetProgramme(page: Page) {
 
 const status = (page: Page) => page.getByRole("definition").first();
 
-test("the demo bar leads to both consoles", async ({ page }) => {
+test("the demo bar leads to both consoles and the matches graph", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("complementary", { name: "Demo" }).getByRole("link", { name: "Organiser console" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Papers" })).toBeVisible();
   await page.goto("/");
   await page.getByRole("complementary", { name: "Demo" }).getByRole("link", { name: "Developer console" }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Developer console" })).toBeVisible();
+  await page.goto("/");
+  await page.getByRole("complementary", { name: "Demo" }).getByRole("link", { name: "Matches graph" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Matches graph" })).toBeVisible();
+  // Its inlined drawing runs after the build: it asks the backend and fills the panel.
+  await expect(page.locator("#panel")).not.toBeEmpty();
 });
 
 test("papers are searched and filtered with a plain form", async ({ page }) => {

@@ -1,4 +1,4 @@
-import { amsTables, connect, createDemoSettings, createOrganiserStore, createGuestData, createProgramme, createSyncLog, loadRows, type Db } from "@repo/host-store";
+import { amsTables, connect, createDemoSettings, createOrganiserStore, createGuestData, createProgramme, createSyncLog, createTestSets, loadRows, type Db } from "@repo/host-store";
 import { migrateStore } from "@repo/host-store/migrate";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
@@ -35,6 +35,7 @@ const writes: string[] = [];
 const api: ConferenceApi = {
   restricted: async () => ({ status: "unavailable" }),
   verdicts: async () => ({ status: "unavailable" }),
+  fromText: async () => ({ status: "unavailable" }),
   writeTalks: async (req) => {
     writes.push(...req.talks.map((t) => t.id));
     return { programmeVersion: "pv_router", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: null };
@@ -51,6 +52,7 @@ describe.skipIf(!url)("organiser and developer procedures", { timeout: 60_000 },
     organiser: createOrganiserStore(db, "ams"),
     log: createSyncLog(db, "ams"),
     demo: createDemoSettings(db, "ams"),
+    testSets: createTestSets(db, "ams"),
     api,
     settings,
     viewer,

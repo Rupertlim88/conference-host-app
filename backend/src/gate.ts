@@ -1,6 +1,6 @@
 // Every request passes one gate: only a signed-in guest gets in, and errors never show their insides.
 import type { Viewer } from "@repo/host-contracts";
-import { authTables, type Db, type DemoSettings, type GuestData, type OrganiserStore, type ProgrammeStore, type SyncLog } from "@repo/host-store";
+import { authTables, type Db, type DemoSettings, type GuestData, type OrganiserStore, type ProgrammeStore, type SyncLog, type TestSets } from "@repo/host-store";
 import { initTRPC, TRPCError } from "@trpc/server";
 import type { BetterAuthOptions } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -43,6 +43,7 @@ export interface Context {
   organiser: OrganiserStore;
   log: SyncLog;
   demo: DemoSettings;
+  testSets: Pick<TestSets, "latest">;
   api: ConferenceApi;
   settings: ApiSettings;
   viewer: (Viewer & { id: string }) | null;

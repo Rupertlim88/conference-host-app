@@ -19,6 +19,6 @@ The host app's AMS version. It approximates the Confex Meeting App that AMS atte
 | `CRON_SECRET` | optional locally: the secret Vercel's daily cron sends to `/api/keep-alive`; without it, the route answers 401 |
 | `TESTER_TOKEN` | optional: the secret, at least 32 characters, that the tester sends to `/api/programme-map`, `/api/test-set` and `/api/recommendations`; without it, those answer 503. `HOSTING.md` describes the three requests |
 
-The organiser console is at `/organiser` and the developer console at `/developer`. Any signed-in guest can use both. To put the app online, follow `HOSTING.md`.
+The organiser console is at `/organiser`, the developer console at `/developer` and the matches graph at `/graph`. Any signed-in guest can use all three. To put the app online, follow `HOSTING.md`.
 
 End-to-end tests: `npm run e2e --workspace=ams`. They sign in through Better Auth's test helper, never through Google.

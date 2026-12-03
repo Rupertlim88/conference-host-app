@@ -1,69 +1,59 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { pageOf } from "../page.mjs";
-import { matchesOf } from "../report.mjs";
-import { report } from "./fixture.mjs";
+import { graphPage } from "../page.mjs";
 
-const abstracts = {
-  100: { title: "Tree rings as a yearly climate record", text: "Rings grow once a year." },
-  101: { title: "Lake sediments as a yearly record", text: "Mud settles in yearly layers." },
-};
-const html = pageOf(matchesOf(report), abstracts);
-const data = JSON.parse(html.match(/<script type="application\/json" id="graph-data">([\s\S]*?)<\/script>/)[1]);
+const html = graphPage();
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
-test("a header bar holds the title, the public-data badge and the legend of fields and links", () => {
+test("a header bar holds the title, the public-data badge, the control that chooses what the graph shows, and the legend", () => {
   assert.match(html, /<header[\s\S]*Matches graph[\s\S]*Public data only[\s\S]*<\/header>/);
-  for (const key of ["Same field", "Different field", "Same aim", "Same technique", "Both"]) assert.match(html, new RegExp(key));
+  assert.match(html, /<header[\s\S]*From the test set[\s\S]*Paste an abstract[\s\S]*<select id="asker"[\s\S]*<\/header>/);
+  for (const key of ["The abstract", "Same field", "Different field", "Same aim", "Same technique", "Both", "Match"]) {
+    assert.match(html, new RegExp(`</i>${key}<`));
+  }
 });
 
-test("the 3D scene is drawn on a canvas with no labels, and live counts sit in its corner", () => {
-  assert.match(html, /<canvas/);
+test("the 3D scene is drawn on a canvas with no labels, live counts sit in its corner, and a side panel holds the details", () => {
+  assert.match(html, /<canvas id="graph"/);
   assert.doesNotMatch(html, /<svg|<text/);
   assert.match(html, /id="counts"/);
+  assert.match(html, /<aside id="panel" aria-live="polite"/);
 });
 
-test("a side panel holds the details of whatever is clicked", () => {
-  assert.match(html, /<aside id="panel"/);
-  assert.match(html, /Why these two meet/);
+test("the page carries no data of its own: it asks the host app that serves it, on its own address", () => {
+  assert.doesNotMatch(html, /<script type=/);
+  assert.match(script, /\/api\/trpc\//);
+  assert.doesNotMatch(script, /https?:\/\//);
 });
 
-test("each talk carries what its panel shows: its title, its abstract, and what the API said", () => {
-  assert.equal(data.abstract.text, "Rings grow once a year.");
-  assert.equal(data.talks, 4);
-  assert.equal(data.matches.length, 2);
-  assert.deepEqual(
-    { id: data.matches[0].id, text: data.matches[0].text, kind: data.matches[0].kind, otherSide: data.matches[0].otherSide },
-    { id: "101", text: "Mud settles in yearly layers.", kind: "core", otherSide: "Reads yearly mud layers." },
-  );
-  assert.equal(data.matches[1].text, null);
-  for (const m of data.matches) assert.ok(Number.isFinite(m.x + m.y + m.z));
+test("its drawing is inline, and every function it calls is there, so it runs with nothing from a module", () => {
+  for (const name of ["placeAround", "project", "pick", "sharing", "summaryOf", "clock", "frame", "viewer", "isAnswer", "askHost", "untilJudged", "abstractInAddress", "cleanText", "start"]) {
+    assert.match(script, new RegExp(`function ${name}\\(`), name);
+  }
+  assert.doesNotThrow(() => new Function(script));
+  assert.match(script, /start\(viewer\(\)\);\s*$/);
 });
 
-test("text from the report can never break out of the page or become markup", () => {
-  const sneaky = structuredClone(report);
-  sneaky.places[0].verdicts[0].titles[1] = "</script><script>alert(1)</script>";
-  const page = pageOf(matchesOf(sneaky), {});
-  assert.doesNotMatch(page, /<\/script><script>alert/);
-  assert.doesNotMatch(page, /innerHTML/);
-  assert.match(page, /textContent/);
+test("text is only ever set as text, never as markup", () => {
+  assert.doesNotMatch(html, /innerHTML|insertAdjacentHTML|document\.write/);
+  assert.match(script, /textContent/);
 });
 
-test("the page loads nothing from outside but its fonts, from Google Fonts, with the device's own fonts behind them", () => {
+test("the page loads nothing from elsewhere but its fonts, from Google Fonts, with the device's own fonts behind them", () => {
   const outside = [...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map((m) => new URL(m[1]).host);
   assert.ok(outside.length > 0);
   for (const host of outside) assert.ok(["fonts.googleapis.com", "fonts.gstatic.com"].includes(host), host);
-  assert.doesNotMatch(html, /fetch\(|@import/);
+  assert.doesNotMatch(html, /<script src=|@import/);
   assert.match(html, /"IBM Plex Sans", system-ui/);
   assert.match(html, /"IBM Plex Mono", ui-monospace/);
 });
 
-test("screen readers get the matches as a list, which is not shown on screen", () => {
-  assert.match(html, /class="sr-only"[\s\S]*2 matches among 4 talks/);
-  assert.equal((html.match(/<li>/g) ?? []).length, 2);
+test("screen readers get a summary and the matches as a list, which is not shown on screen", () => {
+  assert.match(html, /<div class="sr-only" aria-live="polite"><p id="spoken"><\/p><ol id="spoken-matches"><\/ol><\/div>/);
 });
 
-test("an abstract with no matches says so", () => {
-  const none = pageOf(matchesOf({ ...report, places: [{ ...report.places[0], verdicts: [] }] }), {});
-  assert.match(none, /No matches among 4 talks/);
+test("the page the AMS UI serves is this page as built, so a change here is built before it is served", async () => {
+  const { graphPageHtml } = await import("../page.built.mjs");
+  assert.equal(graphPageHtml, html, "the built page is out of date: run npm run graph-page");
 });

@@ -61,6 +61,10 @@ export function VersionSwitch({ current }: { current: VersionId }) {
       <Link href="/developer" className="text-primary underline">
         {nav("developer")}
       </Link>
+      {/* The graph is a page of its own, not one of the app's, so the browser loads it whole. */}
+      <a href="/graph" className="text-primary underline">
+        {nav("graph")}
+      </a>
     </aside>
   );
 }

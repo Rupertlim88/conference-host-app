@@ -16,6 +16,7 @@
     "@base-ui/react": "^1.7.0",
     "@repo/host-backend": "*",
     "@repo/host-contracts": "*",
+    "@repo/matches-graph": "*",
     "@tanstack/react-query": "^5.102.4",
     "@trpc/client": "^11.18.0",
     "@trpc/react-query": "^11.18.0",

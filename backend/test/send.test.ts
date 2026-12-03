@@ -93,6 +93,7 @@ describe("syncProgramme", () => {
     const api: ConferenceApi = {
       restricted: async () => ({ status: "unavailable" }),
       verdicts: async () => ({ status: "unavailable" }),
+      fromText: async () => ({ status: "unavailable" }),
     check: async () => ({ outcome: { kind: "not-set" }, ms: 0 }),
       writeTalks: async (req, signal) => {
         expect(signal).toBe(stop);
@@ -114,6 +115,7 @@ describe("syncProgramme", () => {
     const api: ConferenceApi = {
       restricted: async () => ({ status: "unavailable" }),
       verdicts: async () => ({ status: "unavailable" }),
+      fromText: async () => ({ status: "unavailable" }),
       check: async () => ({ outcome: { kind: "not-set" }, ms: 0 }),
       writeTalks: async (req) => {
         sent.push(req);

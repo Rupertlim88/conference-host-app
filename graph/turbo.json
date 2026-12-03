@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tags": ["graph"],
+  "tasks": {
+    "test": {
+      "passThroughEnv": ["CHROMIUM_PATH"]
+    }
+  }
+}

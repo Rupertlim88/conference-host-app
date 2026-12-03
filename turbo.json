@@ -89,7 +89,8 @@
             "host-contract",
             "host-store",
             "contract",
-            "tooling"
+            "tooling",
+            "graph"
           ]
         }
       },
@@ -107,6 +108,11 @@
           "allow": [
             "tooling"
           ]
+        }
+      },
+      "graph": {
+        "dependencies": {
+          "allow": []
         }
       }
     }

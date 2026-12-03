@@ -36,7 +36,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 4. **A button on the screen, and pressing Control on its own, switch between the base and our versions.** The bar
    names the version shown; the button goes to the next one. Pressing and releasing Control with no other key does the
    same. The choice is kept on the guest's device for a year, and the page reloads its data. The same bar, which is the
-   demo's own and not AMS's, links the organiser console and the developer console. On phones the bar is a band
+   demo's own and not AMS's, links the organiser console, the developer console and the matches graph. On phones the bar is a band
    across the bottom of the screen, where AMS's phone app shows its sponsors, and it leaves out the Control key, which
    phones lack.
    *How:* code alone: a client component that writes the choice to a cookie and refreshes the page.

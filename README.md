@@ -22,7 +22,7 @@ This repo began as a copy of the host app from ConferenceApp. These were added s
 | `data/programmes/ams2027` | AMS's published programme, public fields only |
 | `contracts` | `@repo/host-contracts`: what passes between the host app's parts |
 | `conference-api-contract` | `@repo/contracts`: a copy of the conference API's contract, which the backend uses to build and check its calls |
-| `graph` | The matches graph: one abstract's matches drawn as a page, from the report a tester reads |
+| `graph` | `@repo/matches-graph`: the matches graph, one abstract's matches drawn as a 3D page |
 | `tooling` | Shared ESLint and TypeScript settings |
 
 ## Connecting to a conference API
@@ -43,12 +43,16 @@ npm run sync --workspace=@repo/host-backend
 
 ## The matches graph
 
-`graph/` draws one abstract's matches as a single 3D page. It stands apart from the host app's code and reads the report a tester reads: the abstract sits in the middle as a pale-gold star, and each match the matching API gave among the tester's talks sits around it, blue for the same field and amber for another. The page has a dark theme, a header with a "Public data only" badge and a legend, live counts in the corner, and a side panel. Choosing a match frames it beside the abstract and shows its abstract, why the two meet, and the other matches as buttons. The fonts come from Google Fonts, with the device's own fonts behind them when offline. `--abstracts` names a folder of the talks' published text, one `<id>.json` per talk with its `title` and `abstract`, such as the tester's.
+The AMS app serves the matches graph at `/graph`, behind sign-in. The demo's bar links to it. The page draws one abstract's matches in 3D: the abstract is a pale-gold star in the middle, and each match the matching API gave sits around it, blue for the same field and amber for another. Choosing a match frames it beside the abstract and shows its abstract and why the two meet, in the API's words.
 
-```sh
-npm run graph -- <saved-report.json> --abstracts <folder> --out graph.html
-TESTER_TOKEN=... npm run graph -- https://host-app-ams-demo.vercel.app --abstract 498388 --abstracts <folder> --out graph.html
-```
+The header chooses what the graph shows:
+
+- **From the test set**: one of the abstracts the tester's test set tests, the demo's fixed abstract first. The backend asks the matching API for its verdicts among the other talks the demo holds.
+- **Paste an abstract**: a title, which may be left out, and the abstract's text. The backend sends them to the matching API, which matches them against the talks the demo has sent it. The text is never stored or logged.
+
+While the API is still judging, the page shows how long it has waited and asks again every 30 seconds. The page holds no data of its own: it asks the backend's `graph.view` and `graph.fromText` requests, on the address that serves it. The fonts come from Google Fonts, with the device's own fonts behind them.
+
+The graph's code lives in `graph/` and uses none of the host app's code; `npm run boundaries` fails if it does. The app serves the page as one built string, `graph/page.built.mjs`, because its bundler renames the code the page inlines. After changing the graph, run `npm run graph-page`; the graph's tests fail while the built page is out of date. Its browser tests need Chromium: set `CHROMIUM_PATH` when Playwright's own copy is not installed.
 
 ## Checks
 

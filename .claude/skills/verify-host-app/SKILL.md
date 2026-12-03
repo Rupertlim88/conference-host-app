@@ -5,7 +5,7 @@ description: Launch the host app's AMS app (Isobar Meetings), with its organiser
 
 # Verify the host app
 
-The host app has one attendee app, for AMS, with an organiser console at `/organiser` and a developer console at `/developer`. It runs as a production build on this machine, read the local Postgres through `@repo/host-backend`, and get related talks from the conference API at `CONFERENCE_API_URL`. Locally that is the real conference API, from its own repository, on port 8787, serving placeholder matches. Launch finds that repository at `CONFERENCE_API_REPO`, or beside this one as `../Conference-Matching-API`; run `npm ci` there once.
+The host app has one attendee app, for AMS, with an organiser console at `/organiser`, a developer console at `/developer` and the matches graph at `/graph`. It runs as a production build on this machine, read the local Postgres through `@repo/host-backend`, and get related talks from the conference API at `CONFERENCE_API_URL`. Locally that is the real conference API, from its own repository, on port 8787, serving placeholder matches. Launch finds that repository at `CONFERENCE_API_REPO`, or beside this one as `../Conference-Matching-API`; run `npm ci` there once.
 
 | Society | App | Folder | Address |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ All commands below run from the repository root. `S` stands for `ams`.
 ## Before the first launch
 
 - Postgres must be running, and the database named in the app's `HOST_DATABASE_URL` must exist. It may be empty. On Rupert's Mac the cluster is `~/pgsql/data` on port 54329: start it with `~/pgsql/bin/pg_ctl -D ~/pgsql/data -l ~/pgsql/data/server.log -o "-p 54329" start`.
-- The app needs `ui/apps/S/.env.local`, which git ignores. The app's `README.md` lists its settings. For the local conference API set `CONFERENCE_API_URL=http://127.0.0.1:8787`; launch issues the key, so `CONFERENCE_API_KEY` there is ignored. The conference API needs Postgres with `pgcrypto`. On Rupert's Mac that is a second cluster: start it with `/opt/homebrew/opt/postgresql@18/bin/pg_ctl -D ~/pgsql-api/data -l ~/pgsql-api/server.log -o "-p 54330" start` and set `API_DATABASE_URL=postgres://rupertlim@localhost:54330/postgres`. Without `API_DATABASE_URL` the API's databases go on the host database's server, as in the database tests.
+- The app needs `ui/apps/S/.env.local`, which git ignores. The app's `README.md` lists its settings. For the local conference API set `CONFERENCE_API_URL=https://127.0.0.1:8787`; launch issues the key, so `CONFERENCE_API_KEY` there is ignored. The conference API serves HTTPS only: launch makes it a self-signed certificate in `.verify/run/` and has the app and the checks trust that certificate alone. The conference API needs Postgres with `pgcrypto` and `pgvector` (on Debian or Ubuntu, `apt-get install postgresql-16-pgvector`). On Rupert's Mac that is a second cluster: start it with `/opt/homebrew/opt/postgresql@18/bin/pg_ctl -D ~/pgsql-api/data -l ~/pgsql-api/server.log -o "-p 54330" start` and set `API_DATABASE_URL=postgres://rupertlim@localhost:54330/postgres`. Without `API_DATABASE_URL` the API's databases go on the host database's server, as in the database tests.
 
 ## Launch
 
@@ -24,7 +24,7 @@ All commands below run from the repository root. `S` stands for `ams`.
 .claude/skills/verify-host-app/scripts/verify.sh launch S
 ```
 
-Launch migrates the database and loads the society's programme. When `CONFERENCE_API_URL` points at port 8787, it prepares the conference API (control database, the `host-demo` partner, both conferences, a key for the society's conference that lasts a day, kept in `.verify/run/<society>-conference-api.key`) and starts it if nothing listens there. It then sends the programme, seeds placeholder matches, builds the app and starts it with that key. Every step is safe to repeat. The app is ready when the script prints `READY S http://localhost:PORT`. A first launch takes about a minute, later ones about 20 seconds.
+Launch migrates the database and loads the society's programme. When `CONFERENCE_API_URL` points at `https://127.0.0.1:8787`, it prepares the conference API (control database, the `host-demo` partner, both conferences, a key for the society's conference that lasts a day, kept in `.verify/run/<society>-conference-api.key`) and starts it if nothing listens there. It then sends the programme, seeds placeholder matches, builds the app and starts it with that key. Every step is safe to repeat. The app is ready when the script prints `READY S http://localhost:PORT`. A first launch takes about a minute, later ones about 20 seconds.
 
 Launch refuses to start when another process holds the app's port. It never drives an app it did not start.
 
@@ -49,7 +49,7 @@ npx tsx .claude/skills/verify-host-app/scripts/look.mts S <route> <name> [option
 | `--computer` | Use a 1280×900 window. The default is a 390×844 phone. |
 | `--signed-out` | Open the route without signing in. |
 | `--click role=name` | Click the first element with that ARIA role and accessible name. |
-| `--fill label=text` | Type the text into the field with that label. |
+| `--fill label=text` | Type the text into the field whose label is exactly that text. |
 | `--press key` | Press a key, such as `Escape`. |
 | `--expect role=name` | Wait up to 10 seconds for that element. If it never appears, the look fails with exit code 1. |
 
@@ -71,6 +71,14 @@ A proof follows these rules:
 - Prove a change that saves something from a second page. A star shows on `/schedule`, and a note shows on `/notes`.
 - Read the `.aria.txt` before you claim what a page shows, and look at the `.png` when layout matters.
 - Report the look commands you ran with the files they saved.
+
+## Judge
+
+```sh
+.claude/skills/verify-host-app/scripts/verify.sh judge S
+```
+
+The local conference API judges a restriction the first time a search asks for it, and nothing local does the judging after launch. So a search for a set of talks not judged yet, such as the matches graph's, answers "judging" until judge stores placeholder matches for it. Open the page, run judge, then let the page ask again.
 
 ## Stop
 

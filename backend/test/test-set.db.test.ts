@@ -26,6 +26,7 @@ function taking(sent: TalksWriteRequest[]): ConferenceApi {
   return {
     restricted: async () => ({ status: "unavailable" }),
     verdicts: async () => ({ status: "unavailable" }),
+    fromText: async () => ({ status: "unavailable" }),
     check: async () => ({ outcome: { kind: "not-set" }, ms: 0 }),
     writeTalks: async (req) => {
       sent.push(req);

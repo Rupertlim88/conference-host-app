@@ -13,6 +13,7 @@ const url = process.env.HOST_BACKEND_TEST_DATABASE_URL;
 const api = (answer: RestrictedAnswer): ConferenceApi => ({
   restricted: async () => answer,
   verdicts: async () => ({ status: "unavailable" }),
+  fromText: async () => ({ status: "unavailable" }),
   writeTalks: async () => {
     throw new Error("not used");
   },
@@ -32,6 +33,7 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
       organiser: createOrganiserStore(db, "ams"),
       log: createSyncLog(db, "ams"),
       demo: createDemoSettings(db, "ams"),
+      testSets: createTestSets(db, "ams"),
       api: api({ status: "unavailable" }),
       settings: { apiAddress: null, keySet: false },
       viewer,
@@ -53,6 +55,17 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
     expect(await anon.viewer.get()).toBeNull();
     await expect(anon.meeting.get()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
     await expect(anon.talks.get({ id: "T1" })).rejects.toBeInstanceOf(TRPCError);
+  });
+
+  test("the matches graph's two requests need a signed-in guest, and pass the matching API's answer on in their form", async () => {
+    const anon = caller({ viewer: null });
+    await expect(anon.graph.view({})).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anon.graph.fromText({ text: "Ozone after storms." })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+
+    const c = caller({});
+    expect(await c.graph.view({})).toMatchObject({ status: "unavailable", abstract: { id: expect.any(String) } });
+    expect(await c.graph.fromText({ text: "Ozone after storms." })).toEqual({ status: "unavailable" });
+    await expect(c.graph.fromText({ text: "   " })).rejects.toMatchObject({ code: "BAD_REQUEST" });
   });
 
   test("programme reads", async () => {

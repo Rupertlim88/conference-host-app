@@ -624,6 +624,7 @@ and `backend/verification/pinned-tools.json`. Do not edit by hand: change the ma
 | @repo/host-store | tsx | ^4.23.13 | 4.23.13 | dev |
 | @repo/host-store | typescript | ~5.9.3 | 5.9.3 | dev |
 | @repo/host-store | vitest | ^4.1.11 | 4.1.11 | dev |
+| @repo/matches-graph | @playwright/test | ^1.62.1 | 1.62.1 | dev |
 | @repo/contracts | zod | ^4.6.7 | 4.6.7 | runtime |
 | @repo/contracts | @types/node | 26.3.0 | 26.3.0 | dev |
 | @repo/contracts | eslint | 10.9.1 | 10.9.1 | dev |

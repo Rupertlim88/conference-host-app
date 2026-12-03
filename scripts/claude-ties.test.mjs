@@ -170,7 +170,7 @@ test("an index file that only gathers its folder's code is not counted; one with
   assert.deepEqual(r.untiedFiles, ["part/sub/index.ts"]);
 });
 
-test("files that only set up the tools, overviews, docs, tools and the copy of the conference API's contract are not counted", () => {
+test("files that only set up the tools, files a tool builds, overviews, docs, tools and the copy of the conference API's contract are not counted", () => {
   const r = check(repo({
     "CLAUDE.md": "# Global\n",
     "package.json": "{}", "package-lock.json": "{}", "turbo.json": "{}", "tsconfig.json": "{}", ".gitignore": "",
@@ -182,6 +182,7 @@ test("files that only set up the tools, overviews, docs, tools and the copy of t
     "docs/plan.md": "# Plan\n", "scripts/deps.mjs": "", "tooling/eslint-config/base.js": "", ".claude/skills/x/SKILL.md": "",
     "backend/verification/run.mjs": "", "backend/verification/pinned-tools.json": "{}",
     "conference-api-contract/src/index.ts": "", ".github/workflows/ci.yml": "",
+    "graph/page.built.mjs": "// Built by a tool.\nexport const page = \"\";\n",
     "part/runner.ts": "// Runs.\n",
   }));
   assert.deepEqual(r.untiedFiles, ["part/runner.ts"]);

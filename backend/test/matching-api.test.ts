@@ -2,7 +2,7 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, test } from "vitest";
 
-import { ApiRefusedError, conferenceApi, connectionStatus, RequestNotSent } from "../src/matching-api";
+import { ApiRefusedError, conferenceApi, connectionStatus, RequestNotSent, unconfiguredApi } from "../src/matching-api";
 
 interface Seen {
   url: string;
@@ -231,6 +231,83 @@ describe("conferenceApi.verdicts", () => {
       await new Promise<void>((r) => server!.close(() => r()));
       server = null;
     }
+  });
+});
+
+describe("conferenceApi.fromText", () => {
+  const textMatch = (talk: string, rank = 1) => ({
+    talk,
+    kind: "unexpected",
+    rank,
+    score: 0.8,
+    reason: `Why ${talk} matches the text.`,
+    sharedMethods: ["radar"],
+    programmeVersion: VERSION,
+  });
+  const answered = (matches: object[]) => JSON.stringify({ judging: false, enoughInformation: true, whatIsMissing: null, matches });
+
+  test("sends matches:fromText with the key, the title and the text, asking for every match, and returns the matches in the API's order", async () => {
+    const { url, seen } = await serve(() => ({ status: 200, body: answered([textMatch("T2"), textMatch("T3", 2)]) }));
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
+    expect(await api.fromText({ title: "Hail", text: "We track hail with radar." })).toEqual({
+      status: "answered",
+      matches: [textMatch("T2"), textMatch("T3", 2)],
+    });
+    expect(seen).toEqual([
+      {
+        url: "/v1/conferences/ams-2027/matches:fromText",
+        auth: `Bearer ${"k".repeat(16)}`,
+        body: { title: "Hail", text: "We track hail with radar.", top: 1000 },
+      },
+    ]);
+  });
+
+  test("a text with no title is sent without one", async () => {
+    const { url, seen } = await serve(() => ({ status: 200, body: answered([]) }));
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
+    expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "answered", matches: [] });
+    expect(seen[0]!.body).toEqual({ text: "We track hail.", top: 1000 });
+  });
+
+  test("says when the API is still judging the text", async () => {
+    const { url } = await serve(() => ({ status: 200, body: JSON.stringify({ judging: true }) }));
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
+    expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "judging" });
+  });
+
+  test("passes on what the API says the text lacks", async () => {
+    const thin = { judging: false, enoughInformation: false, whatIsMissing: "No method is named.", matches: [] };
+    const { url } = await serve(() => ({ status: 200, body: JSON.stringify(thin) }));
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
+    expect(await api.fromText({ text: "Hail." })).toEqual({ status: "lacking", whatIsMissing: "No method is named." });
+  });
+
+  test("a refusal, an answer that breaks the contract, a slow answer or an unreachable API leaves the matches unavailable", async () => {
+    for (const answer of [
+      { status: 429, body: "{}" },
+      { status: 200, body: JSON.stringify({ judging: false, enoughInformation: true, whatIsMissing: "x", matches: [] }) },
+      { status: 200, body: "not json" },
+      { status: 200, body: answered([]), delayMs: 300 },
+    ]) {
+      const { url } = await serve(() => answer);
+      const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027", timeoutMs: 100 });
+      expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "unavailable" });
+      await new Promise<void>((r) => server!.close(() => r()));
+      server = null;
+    }
+    const api = conferenceApi({ url: "http://127.0.0.1:9", key: "k".repeat(16), conference: "ams-2027" });
+    expect(await api.fromText({ text: "We track hail." })).toEqual({ status: "unavailable" });
+  });
+
+  test("a text that breaks the contract is never sent", async () => {
+    const { url, seen } = await serve(() => ({ status: 200, body: answered([]) }));
+    const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
+    expect(await api.fromText({ text: "   " })).toEqual({ status: "unavailable" });
+    expect(seen).toEqual([]);
+  });
+
+  test("with no API address set, a text's matches are unavailable", async () => {
+    expect(await unconfiguredApi.fromText({ text: "We track hail." })).toEqual({ status: "unavailable" });
   });
 });
 

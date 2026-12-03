@@ -21,8 +21,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
    at all, as do Google's client id and secret; the key has at least 16 characters, the sign-in secret at least 32, and
    the keep-alive's secret, when set, at least 16, and the tester's token, when set, at least 32. From the settings it
    builds one backend: the store, the matching API for the meeting's conference (or none, when no address is set),
-   sign-in, the keep-alive, the tester's requests, and one router joining the attendee app's and the consoles'
-   requests. A page's caller answers as the guest the page has already looked up, without looking them up again.
+   sign-in, the keep-alive, the tester's requests, and one router joining the attendee app's, the consoles' and the
+   matches graph's requests. A page's caller answers as the guest the page has already looked up, without looking them up again.
    The developer console is told only the API's address, without any query
    or credentials, and whether a key is set: never the key. An unexpected error in a request from the browser is logged
    on the server. On Vercel, each request stays awake until the database connections it used have closed.
@@ -32,10 +32,10 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 3. **Every request passes one gate: only a signed-in guest gets in, and errors never show their insides.** Anyone with
    a Google account may sign in, through Better Auth, choosing their account each time, when Google is set up. Every
-   request for the programme or the consoles is refused without a signed-in guest, with "Sign in to see the
+   request for the programme, the consoles or the matches graph is refused without a signed-in guest, with "Sign in to see the
    programme."; only the question of who is signed in is open to everyone. An unexpected error tells the browser only
    "Something went wrong", with no stack, unless the app runs in development mode. The gate also fixes what every
-   request carries: the store, the organiser's store, the run log, the demo's settings, the matching API, the API's
+   request carries: the store, the organiser's store, the run log, the demo's settings, the latest test set, the matching API, the API's
    settings without the key,
    and the signed-in guest.
    *How:* code alone: Better Auth reads the session from the request's cookies; every request but "who is signed in" is
@@ -126,15 +126,19 @@ Everything else is a lower level, written by Claude to carry out these specifica
      allows, and asks for as many matches as it names, so that every match among them is listed; it reads every page,
      keeps each connection as the API gave it, and keeps whether those talks are still being judged; when one fails,
      the verdicts are unavailable.
+   - **Matches for a text.** A pasted abstract is sent as the conference API's matches from a text, with its title
+     when it has one, asking for every match; the answer is that the API is still judging the text, what the text
+     lacks, or its matches, in the API's order. A failure, a refusal or an answer that does not fit the contract
+     leaves the text's matches unavailable.
    - **Time limits.** A matches search waits 3 seconds in all, across its pages, a search of named talks 10 seconds
-     for each thousand talks, a connection test 5 seconds, a talks write a minute, and a write also stops when its
-     send's deadline passes.
+     for each thousand talks, a text 20 seconds, a connection test 5 seconds, a talks write a minute, and a write also
+     stops when its send's deadline passes.
    - **Answers.** Every answer is checked against the contract. A refused write reports its status, its problem title
      and its first five errors.
    - **The connection test** sends one matches search for one match of a talk, writes nothing, keeps no body, and
      reports one of: ok, key refused, no programme at the API, an unexpected answer, unreachable, or not set; an
      answer that the talk is still being judged is ok.
-   - **With no address set,** every matches search is unavailable, a send is refused with what to set, and the test
+   - **With no address set,** every matches search and every text's matches are unavailable, a send is refused with what to set, and the test
      says "not set".
    *How:* code alone: `fetch` with an abort signal; zod schemas from the host app's copy of the conference API's
    contract check each request before it is sent and each answer as it arrives.
@@ -213,9 +217,27 @@ Everything else is a lower level, written by Claude to carry out these specifica
     app's contract.
     *File:* `recommendations.ts`
 
+### The matches graph
+
+15. **The matches graph shows the matching API's matches for an abstract of the test set, or for an abstract pasted in, as the host app's talks.**
+   - **An abstract of the test set.** The abstracts to choose from are the latest test set's abstracts tested, or,
+     before a test set arrives, the demo's fixed abstract; an abstract not among them gives the first, which is the
+     demo's fixed abstract. The matching API is asked for its verdicts on the abstract among every other talk a send
+     carries, which are the talks the test set holds, as the report's related talks are, and only its matches are
+     drawn.
+   - **An abstract pasted in.** Its title and text go to the matching API's matches from a text, and only the matches
+     with a talk a send carries are drawn. The text is sent only to the matching API, and is never stored or logged.
+   - **Each match** carries its talk's title and abstract, as a send carries them, and what the API said, in the
+     API's order, best first; a talk the API lists twice keeps its first listing.
+   - **Answers.** While the API is still judging, the answer says so, and when it cannot answer, the answer says that;
+     for a pasted abstract the API finds too thin, the answer passes on what the API says it lacks.
+   *How:* code alone: two tRPC requests behind the gate, a query for an abstract of the test set and a mutation,
+   whose body carries the text, for a pasted abstract.
+   *File:* `graph.ts`
+
 ### Staying on
 
-15. **The keep-alive stops the hosted database pausing, and only the scheduled call with the secret can use it.** A
+16. **The keep-alive stops the hosted database pausing, and only the scheduled call with the secret can use it.** A
     request without the secret, or with the wrong one, or when no secret is set, is refused and touches nothing. A
     failure answers only "The database read failed", and the error is logged on the server.
     *How:* code alone: Vercel's daily cron calls it with the secret; the secret is compared in constant time; it runs
