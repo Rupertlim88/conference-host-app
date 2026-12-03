@@ -1,0 +1,46 @@
+/* The demo looks like SIGCHI's programme app, in its own colours and type. */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --color-rail: #252a3e;
+  --color-rail-active: #343a56;
+  --color-rail-text: #dfe2ee;
+  --color-accent: #3b7ddd;
+  --color-page: #f3f4f8;
+  --color-line: #e1e4ec;
+  --color-ink: #262a33;
+  --color-muted: #6b7183;
+  --color-keynote: #8a4fbf;
+  --color-panel: #d9772b;
+  --color-workshop: #1f9a83;
+  --color-meetup: #3b7ddd;
+  --color-gold: #e2ac2f;
+  --color-gold-ink: #4a3300;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+/* Each session type keeps its own colour, as SIGCHI's app marks types. */
+.type-chip {
+  display: inline-block;
+  border-radius: 0.25rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: white;
+  background: var(--color-muted);
+}
+.type-keynotes { background: var(--color-keynote); }
+.type-panels { background: var(--color-panel); }
+.type-workshops { background: var(--color-workshop); }
+.type-meetups { background: var(--color-meetup); }
+.edge-keynotes { border-left-color: var(--color-keynote); }
+.edge-panels { border-left-color: var(--color-panel); }
+.edge-workshops { border-left-color: var(--color-workshop); }
+.edge-meetups { border-left-color: var(--color-meetup); }
