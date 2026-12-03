@@ -13,16 +13,16 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ## The user's specification of the matches graph
 
-The matches graph draws the matching API's matches for one abstract: an abstract of the tester's test set, or one
-pasted in. It is one page, which the AMS UI serves behind its sign-in; in the browser it asks the host app's backend
+The matches graph draws the matching API's matches for one abstract, for any conference it can show: an abstract of
+the tester's test set, or a paper's abstract pasted in. It is one page, which the AMS UI serves behind its sign-in; in the browser it asks the host app's backend
 for the matches, as the UI does, and it uses none of the host app's code. It looks clean and professional, since it
 is shown to professional societies, in the look the user chose.
 
 ### Asking the host app
 
 2. **The page asks the host app for the matches, and asks again while the matching API judges.** For an abstract of
-   the test set, it asks for the graph of that abstract; for a pasted abstract, it sends the title and text in the
-   body of the request, never in its address. While the matching API is still judging, it asks again with the same
+   the test set, it asks for the graph of that abstract; for a pasted abstract, it sends the conference, the title
+   and the text in the body of the request, never in its address. While the matching API is still judging, it asks again with the same
    request every 30 seconds, as the conference API's contract asks, and stops once the person has moved on to
    something else. Each answer is checked for its form before it is used; a lapsed sign-in, a refusal or an answer
    that is not one is reported as such, never drawn.
@@ -42,9 +42,8 @@ is shown to professional societies, in the look the user chose.
    itself until touched, and dragging turns it. Choosing a match, on the picture or among the panel's buttons, turns
    and zooms the camera to frame it beside the abstract, fades every other talk to a tenth, and fills the panel with
    its field, what it shares with the abstract in words, its score, its title, its abstract, why the two meet in the
-   matching API's words, and the other matches as buttons. For an abstract of the test set, why the two meet is the
-   API's two descriptions, one from each talk's side; for a pasted abstract, it is the API's reason and the methods
-   the two share, and the trail is plain, since the API names no shared aim or technique. Choosing the abstract, or
+   matching API's words, and the other matches as buttons. Why the two meet is the API's two descriptions,
+   one from each talk's side. Choosing the abstract, or
    empty space, goes back to the abstract, with its own abstract and its matches as buttons. Live counts in the corner
    say how many matches, talks and matches in another field there are, and which match is in view. While the matching
    API is judging, the abstract waits alone at the centre, pulsing, and the panel says the API is judging it and for
@@ -57,13 +56,15 @@ is shown to professional societies, in the look the user chose.
 
 ### Choosing what it shows
 
-5. **The header chooses what the graph shows: an abstract of the test set, or an abstract pasted in.** A segmented
-   control switches between the two. From the test set, a list offers the test set's abstracts tested, the demo's
-   fixed abstract first, and choosing one draws its matches. Pasting, the panel holds a form for a title, which may
-   be left out, and an abstract, within the conference API's limits, with any control character, such as one copied
-   from a PDF, made a space; sending it shows the waiting state, counting the time since it was sent, until the
-   matches are drawn, or shows what the matching API says the text lacks, or that it could not answer, with a way to
-   try again. An abstract of the test set that the API is still judging waits the same way. The page opens on the
+5. **The header chooses what the graph shows: the conference, and an abstract of the test set or a paper's abstract pasted in.**
+   A list chooses the conference among those the host app says the graph can show, the equipped UI's first; the
+   equipped UI's offers both ways, and any other only pasting. A segmented control switches between the two. From
+   the test set, a list offers the test set's abstracts tested, the demo's fixed abstract first, and choosing one
+   draws its matches. Pasting, the panel holds a form for a title, which may be left out, and an abstract, within the
+   conference API's limits, with any control character, such as one copied from a PDF, made a space; sending it with
+   the chosen conference shows the waiting state, counting the time since it was sent, until the matches are drawn,
+   or shows that the text is none of the conference's papers, with a way to edit it, or that the API could not
+   answer, with a way to try again. An abstract of the test set that the API is still judging waits the same way. The page opens on the
    demo's fixed abstract, or on the abstract its address names, and the address follows the abstract chosen.
    *How:* code alone, in the browser: it asks the host app (the graph's rule on asking the host app) and hands each
    graph, wait and message to the picture.
@@ -72,8 +73,8 @@ is shown to professional societies, in the look the user chose.
 ### The page
 
 6. **The graph is one page, which loads nothing from elsewhere but its fonts, and asks only the host app that serves it.**
-   A header bar holds the title, a "Public data only" badge, the control that chooses what the graph shows, the
-   abstract's title and a legend of the fields and the links. The 3D scene fills the rest of the window, with live
+   A header bar holds the title, a "Public data only" badge, the conference list, the control that chooses what the
+   graph shows, the abstract's title and a legend of the fields and the links. The 3D scene fills the rest of the window, with live
    counts in its corner and no labels on the picture, and a side panel 300 pixels wide on the right holds the details
    of whatever is chosen; on screens narrower than 700 pixels the panel moves underneath the scene. It has one dark
    theme, IBM Plex Sans and Mono from Google Fonts with the device's own fonts behind them, numbers in fixed-width

@@ -121,7 +121,7 @@ function scripted(
     writeTalks: async () => {
       throw new Error("the report never writes");
     },
-    fromText: async () => ({ status: "unavailable" }),
+    wholeConference: async () => ({ status: "unavailable" }),
     check: async () => ({ outcome: { kind: "not-set" }, ms: 0 }),
     ...over,
   };

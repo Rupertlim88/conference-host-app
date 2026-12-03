@@ -1,21 +1,17 @@
 // The host app talks to a matching API only in the form of the conference API's contract.
 import {
-  MatchesFromTextRequestSchema,
-  MatchesFromTextResponseSchema,
   MatchesSearchRequestSchema,
   MatchesSearchResponseSchema,
   ProblemSchema,
   TalksWriteRequestSchema,
   TalksWriteResponseSchema,
   type Connection,
-  type MatchesFromTextRequest,
   type MatchesSearchResponse,
   type Restriction,
   type RestrictionRequest,
   type RestrictionType,
   type TalksWriteRequest,
   type TalksWriteResponse,
-  type TextMatch,
 } from "@repo/contracts/public";
 import type { ConnectionStatus, Society } from "@repo/host-contracts";
 
@@ -42,16 +38,6 @@ export type RestrictedAnswer = { status: "ok"; matches: Match[]; judging: Judgin
 /** The connections a search lists, as the API gave them, in its order, and the restrictions it is still judging. */
 export type ConnectionsAnswer = { status: "ok"; connections: Connection[]; judging: Judging[] } | { status: "unavailable" };
 
-/** The matches for a text: still being judged, what the text lacks, or its matches in the API's order. */
-export type TextAnswer =
-  | { status: "answered"; matches: TextMatch[] }
-  | { status: "judging" }
-  | { status: "lacking"; whatIsMissing: string }
-  | { status: "unavailable" };
-
-/** A text to match: its words, and a title that may be left out. */
-export type Text = Pick<MatchesFromTextRequest, "title" | "text">;
-
 /** A kind of restriction that groups the programme: every kind but the talks a search names. */
 export type StandardKind = Exclude<RestrictionType, "talks">;
 
@@ -66,8 +52,9 @@ export interface ConferenceApi {
    *  matches, as it gave them, and whether it is still judging them: every page of one search for each thousand
    *  talks. */
   verdicts(talkId: string, talks: string[]): Promise<ConnectionsAnswer>;
-  /** Every match the matching API finds for a text, or that it is still judging the text, or what the text lacks. */
-  fromText(text: Text): Promise<TextAnswer>;
+  /** Every connection the matching API lists for a talk in the whole conference, as it gave them, and whether it is
+   *  still judging the talk: every page of one search. */
+  wholeConference(talkId: string): Promise<ConnectionsAnswer>;
   /** Writes talks; stops when `signal` aborts or the API takes longer than a minute. */
   writeTalks(req: TalksWriteRequest, signal?: AbortSignal): Promise<TalksWriteResponse>;
   /** One matches:search for a talk, to test the address and the key. Writes nothing, and keeps no body. */
@@ -131,7 +118,7 @@ function asMatch(connection: Connection): Match {
 export const unconfiguredApi: ConferenceApi = {
   restricted: async () => ({ status: "unavailable" }),
   verdicts: async () => ({ status: "unavailable" }),
-  fromText: async () => ({ status: "unavailable" }),
+  wholeConference: async () => ({ status: "unavailable" }),
   writeTalks: async () => {
     throw new ApiNotSet();
   },
@@ -210,20 +197,7 @@ export function conferenceApi(opts: {
     },
 
     // Asking for the most matches the contract allows lists every match.
-    async fromText({ title, text }) {
-      try {
-        const body = checked(MatchesFromTextRequestSchema, { ...(title ? { title } : {}), text, top: 1000 });
-        const res = await post("matches:fromText", body, AbortSignal.timeout(opts.timeoutMs ?? 20_000));
-        if (!res.ok) return { status: "unavailable" };
-        const answer = MatchesFromTextResponseSchema.safeParse(await res.json());
-        if (!answer.success) return { status: "unavailable" };
-        if (answer.data.judging) return { status: "judging" };
-        if (!answer.data.enoughInformation) return { status: "lacking", whatIsMissing: answer.data.whatIsMissing ?? "" };
-        return { status: "answered", matches: answer.data.matches };
-      } catch {
-        return { status: "unavailable" };
-      }
-    },
+    wholeConference: (talkId) => everySearch(talkId, [{ restrictions: [{ type: "conference" }], top: 1000 }], opts.timeoutMs ?? 10_000),
 
     async check(talkId) {
       const started = performance.now();

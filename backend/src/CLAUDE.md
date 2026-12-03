@@ -19,9 +19,11 @@ Everything else is a lower level, written by Claude to carry out these specifica
    at once, and every wrong one is named in a single error. A blank optional setting counts as unset. Web addresses
    must be encrypted (https) unless they stay on this machine. The matching API's address and key come together or not
    at all, as do Google's client id and secret; the key has at least 16 characters, the sign-in secret at least 32, and
-   the keep-alive's secret, when set, at least 16, and the tester's token, when set, at least 32. From the settings it
-   builds one backend: the store, the matching API for the meeting's conference (or none, when no address is set),
-   sign-in, the keep-alive, the tester's requests, and one router joining the attendee app's, the consoles' and the
+   the keep-alive's secret, when set, at least 16, and the tester's token, when set, at least 32. The key for each
+   other conference the matches graph can show sits in a setting of its own, has at least 16 characters, and needs the
+   matching API's address. From the settings it builds one backend: the store, the matching API for the meeting's
+   conference (or none, when no address is set), the matches graph's conferences, sign-in, the keep-alive, the
+   tester's requests, and one router joining the attendee app's, the consoles' and the
    matches graph's requests. A page's caller answers as the guest the page has already looked up, without looking them up again.
    The developer console is told only the API's address, without any query
    or credentials, and whether a key is set: never the key. An unexpected error in a request from the browser is logged
@@ -36,7 +38,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
    programme."; only the question of who is signed in is open to everyone. An unexpected error tells the browser only
    "Something went wrong", with no stack, unless the app runs in development mode. The gate also fixes what every
    request carries: the store, the organiser's store, the run log, the demo's settings, the latest test set, the matching API, the API's
-   settings without the key,
+   settings without the key, the matches graph's conferences,
    and the signed-in guest.
    *How:* code alone: Better Auth reads the session from the request's cookies; every request but "who is signed in" is
    built on one tRPC middleware that refuses a request with no guest; tRPC's error formatter strips internal errors.
@@ -112,7 +114,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
 ### The matching API
 
 9. **The host app talks to a matching API only in the form of the conference API's contract.** Any API can be plugged
-   in by its address and key. It is called at `/v1/conferences/<conference>/`, with the conference `ams-2027`, and the key as a bearer token.
+   in by its address and key. It is called at `/v1/conferences/<conference>/`, with the conference it is made for, the meeting's `ams-2027` or
+   another the matches graph shows, and that conference's key as a bearer token.
    - **Requests.** Every request is checked against the conference API's contract before it is sent, and one that
      fails is never sent.
    - **Matches by restriction.** A matches search names the kinds of restriction to list the matches under, asking
@@ -126,20 +129,19 @@ Everything else is a lower level, written by Claude to carry out these specifica
      allows, and asks for as many matches as it names, so that every match among them is listed; it reads every page,
      keeps each connection as the API gave it, and keeps whether those talks are still being judged; when one fails,
      the verdicts are unavailable.
-   - **Matches for a text.** A pasted abstract is sent as the conference API's matches from a text, with its title
-     when it has one, asking for every match; the answer is that the API is still judging the text, what the text
-     lacks, or its matches, in the API's order. A failure, a refusal or an answer that does not fit the contract
-     leaves the text's matches unavailable.
+   - **Matches in the whole conference.** A search for a talk's matches in the whole conference asks for every one,
+     at most a thousand, reads every page, keeps each connection as the API gave it, and keeps whether the API is
+     still judging it; when one page fails, the matches are unavailable.
    - **Time limits.** A matches search waits 3 seconds in all, across its pages, a search of named talks 10 seconds
-     for each thousand talks, a text 20 seconds, a connection test 5 seconds, a talks write a minute, and a write also
+     for each thousand talks, a search of the whole conference 10 seconds, a connection test 5 seconds, a talks write a minute, and a write also
      stops when its send's deadline passes.
    - **Answers.** Every answer is checked against the contract. A refused write reports its status, its problem title
      and its first five errors.
    - **The connection test** sends one matches search for one match of a talk, writes nothing, keeps no body, and
      reports one of: ok, key refused, no programme at the API, an unexpected answer, unreachable, or not set; an
      answer that the talk is still being judged is ok.
-   - **With no address set,** every matches search and every text's matches are unavailable, a send is refused with what to set, and the test
-     says "not set".
+   - **With no address or key set,** every matches search is unavailable, a send is refused with what to set, and
+     the test says "not set".
    *How:* code alone: `fetch` with an abort signal; zod schemas from the host app's copy of the conference API's
    contract check each request before it is sent and each answer as it arrives.
    *File:* `matching-api.ts`
@@ -219,21 +221,41 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### The matches graph
 
-15. **The matches graph shows the matching API's matches for an abstract of the test set, or for an abstract pasted in, as the host app's talks.**
+15. **The matches graph shows the matching API's matches for an abstract of the test set, or for a pasted paper of any conference it can show, as that conference's papers.**
    - **An abstract of the test set.** The abstracts to choose from are the latest test set's abstracts tested, or,
      before a test set arrives, the demo's fixed abstract; an abstract not among them gives the first, which is the
-     demo's fixed abstract. The matching API is asked for its verdicts on the abstract among every other talk a send
-     carries, which are the talks the test set holds, as the report's related talks are, and only its matches are
-     drawn.
-   - **An abstract pasted in.** Its title and text go to the matching API's matches from a text, and only the matches
-     with a talk a send carries are drawn. The text is sent only to the matching API, and is never stored or logged.
-   - **Each match** carries its talk's title and abstract, as a send carries them, and what the API said, in the
-     API's order, best first; a talk the API lists twice keeps its first listing.
-   - **Answers.** While the API is still judging, the answer says so, and when it cannot answer, the answer says that;
-     for a pasted abstract the API finds too thin, the answer passes on what the API says it lacks.
+     demo's fixed abstract. The matching API is asked for the abstract's matches in the meeting's whole conference.
+     The answer also names the conferences the graph can show.
+   - **A paper pasted in.** It is found among the chosen conference's papers: the one whose title is the pasted
+     title, or else the one whose abstract holds the pasted text or is held in it, or else the one sharing most of
+     its words with it, when they share at least two thirds; ignoring case, accents, spaces and punctuation. The
+     matching API is asked for that paper's matches in the whole conference, with the conference's own key. A text
+     that is none of the conference's papers, or a conference the graph cannot show, is answered as such, and the API
+     is not asked. The text is never stored, logged or sent anywhere.
+   - **Each match** carries its paper's title and abstract, as the conference's papers give them, and what the API
+     said, in the API's order, best first; a match with a paper the conference's papers do not give is left out, and
+     a paper the API lists twice keeps its first listing.
+   - **Answers.** While the API is still judging, the answer says so, and when it cannot answer, the answer says that.
    *How:* code alone: two tRPC requests behind the gate, a query for an abstract of the test set and a mutation,
-   whose body carries the text, for a pasted abstract.
+   whose body carries the text, for a pasted paper.
    *File:* `graph.ts`
+
+17. **The matches graph can show the meeting's conference and AAAS's, each with its own papers and key.** The
+    meeting's papers are the talks a send carries, asked about with the matching API's key. AAAS's are the 100 Science
+    Advances papers of its 9 and 16 October 2026 issues, which the conference API holds as the conference
+    `aaas-2027`, each by its PubMed id, read from PubMed and asked about with AAAS's own key; without that key, AAAS
+    is still listed, and its matches are unavailable.
+    *How:* code alone: one list of the conferences other than the meeting's, each with its id, name, key setting and
+    papers' PubMed ids, and the meeting's added first.
+    *File:* `graph-conferences.ts`
+
+18. **Papers are read from PubMed by their ids, with the text the conference API was given.** A paper's title is all
+    the text of its title, trimmed, and its abstract each part of its abstract, trimmed, with the part's label and ":"
+    in front when it has one, joined by one space; a paper with no abstract is left out. What is read is kept for a
+    day, and a failed read is never kept, so the next request tries again.
+    *How:* code alone: one `fetch` to PubMed's efetch for up to 200 ids at a time, its XML read for each article's
+    id, title and abstract, with XML's escapes undone.
+    *File:* `pubmed.ts`
 
 ### Staying on
 

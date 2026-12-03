@@ -19,14 +19,20 @@ import { attendeeRoutes } from "./attendee-router";
 import { developerRouter, organiserRouter } from "./console-router";
 import { authOptions, createCallerFactory, router, viewerFrom, type Context } from "./gate";
 import { graphRouter } from "./graph";
+import { graphConferences, OTHER_CONFERENCES } from "./graph-conferences";
 import { keepAlive } from "./keep-alive";
 import { CONFERENCE_IDS, conferenceApi, unconfiguredApi, type ConferenceApi } from "./matching-api";
 import { answerProgrammeMap } from "./programme-map";
+import { createPubmed } from "./pubmed";
 import { answerRecommendations } from "./recommendations";
 import { takeTestSet } from "./test-set";
 import { testerOnly } from "./tester-token";
 
 const optional = z.preprocess((v) => (v === "" ? undefined : v), z.string().optional());
+const optionalKey = z.preprocess((v) => (v === "" ? undefined : v), z.string().min(16).optional());
+
+/** The settings that hold the other conferences' keys, one for each conference the graph can show beside the meeting's. */
+const OTHER_KEY_SETTINGS = OTHER_CONFERENCES.map((c) => c.keySetting);
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 /** A web address that is encrypted unless it stays on this machine. */
@@ -48,7 +54,8 @@ const EnvSchema = z
     GOOGLE_CLIENT_ID: optional,
     GOOGLE_CLIENT_SECRET: optional,
     CONFERENCE_API_URL: optionalAddress,
-    CONFERENCE_API_KEY: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(16).optional()),
+    CONFERENCE_API_KEY: optionalKey,
+    ...Object.fromEntries(OTHER_KEY_SETTINGS.map((name) => [name, optionalKey])),
     CRON_SECRET: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(16).optional()),
     TESTER_TOKEN: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(32).optional()),
   });
@@ -62,9 +69,11 @@ const PAIRS = [
 
 function unpaired(env: Record<string, string | undefined>): string[] {
   const set = (name: string) => Boolean(env[name]);
-  return PAIRS.flatMap(([a, b]) =>
+  const pairs = PAIRS.flatMap(([a, b]) =>
     set(a) === set(b) ? [] : [set(a) ? `${b}: required when ${a} is set` : `${a}: required when ${b} is set`],
   );
+  const keysWithoutAddress = OTHER_KEY_SETTINGS.filter((name) => set(name) && !set("CONFERENCE_API_URL"));
+  return [...pairs, ...keysWithoutAddress.map((name) => `CONFERENCE_API_URL: required when ${name} is set`)];
 }
 
 export interface HostConfig {
@@ -74,6 +83,8 @@ export interface HostConfig {
   authUrl: string;
   google: { clientId: string; clientSecret: string } | null;
   api: { url: string; key: string } | null;
+  /** The other conferences' keys for the matches graph, by setting name. */
+  otherKeys: Record<string, string>;
   /** The secret Vercel's cron sends to the keep-alive route. */
   cronSecret: string | null;
   /** The secret every tester request carries; with none, the tester's requests are switched off. */
@@ -99,6 +110,10 @@ export function readConfig(env: Record<string, string | undefined>): HostConfig 
         ? { clientId: e.GOOGLE_CLIENT_ID, clientSecret: e.GOOGLE_CLIENT_SECRET }
         : null,
     api: e.CONFERENCE_API_URL && e.CONFERENCE_API_KEY ? { url: e.CONFERENCE_API_URL, key: e.CONFERENCE_API_KEY } : null,
+    otherKeys: Object.fromEntries(OTHER_KEY_SETTINGS.flatMap((name) => {
+      const key = (e as Record<string, unknown>)[name];
+      return typeof key === "string" ? [[name, key]] : [];
+    })),
     cronSecret: e.CRON_SECRET ?? null,
     testerToken: e.TESTER_TOKEN ?? null,
   };
@@ -141,6 +156,14 @@ function build(env: Record<string, string | undefined>) {
   const viewer = (headers: Headers) => viewerFrom(auth, headers);
   const whole = createWholeProgramme(db, config.society);
   const testSets = createTestSets(db, config.society);
+  const conferences = graphConferences({
+    society: config.society,
+    store,
+    api,
+    url: config.api?.url ?? null,
+    keys: config.otherKeys,
+    pubmed: createPubmed(),
+  });
   /** A tester's request, handled only with the secret token. */
   const tester = (req: Request, handle: () => Promise<Response>) => testerOnly(req, config.testerToken, handle);
 
@@ -154,13 +177,13 @@ function build(env: Record<string, string | undefined>) {
     handleRecommendations: (req: Request) => tester(req, () => answerRecommendations(req, { store, testSets, log, api })),
     /** The router for server components, as the person behind these headers. */
     /** The router as a guest the page has already looked up, so a page looks its guest up only once. */
-    callerFor: (guest: Context["viewer"]): HostCaller => createHostCaller({ store, organiser, log, demo, testSets, api, settings, viewer: guest }),
+    callerFor: (guest: Context["viewer"]): HostCaller => createHostCaller({ store, organiser, log, demo, testSets, api, settings, conferences, viewer: guest }),
     handleTrpc: (req: Request) =>
       fetchRequestHandler({
         endpoint: "/api/trpc",
         req,
         router: appRouter,
-        createContext: async () => ({ store, organiser, log, demo, testSets, api, settings, viewer: await viewer(req.headers) }),
+        createContext: async () => ({ store, organiser, log, demo, testSets, api, settings, conferences, viewer: await viewer(req.headers) }),
         onError({ path, error }) {
           if (error.code === "INTERNAL_SERVER_ERROR") console.error(`tRPC error on ${path ?? "?"}:`, error);
         },

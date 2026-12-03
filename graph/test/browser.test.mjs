@@ -13,6 +13,10 @@ const askers = [
   { id: "T1", title: "Hail over Colorado" },
   { id: "T2", title: "Lake-effect snow" },
 ];
+const conferences = [
+  { id: "ams-2027", name: "AMS 2027 Annual Meeting" },
+  { id: "aaas-2027", name: "AAAS: Science Advances" },
+];
 const graphOf = (id) => ({
   abstract: { id, title: askers.find((a) => a.id === id).title, text: `The abstract of ${id}.` },
   talks: 12,
@@ -60,7 +64,7 @@ after(async () => {
 beforeEach(async () => {
   seen = [];
   answers = {
-    "graph.view": [(input) => ({ status: "ready", askers, graph: graphOf(JSON.parse(input).abstract ?? "T1") })],
+    "graph.view": [(input) => ({ status: "ready", conferences, askers, graph: graphOf(JSON.parse(input).abstract ?? "T1") })],
   };
   page?.context().close();
   const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
@@ -85,6 +89,8 @@ test("opens on the demo's fixed abstract with its matches, offers the test set's
   await until(async () => (await panelText()).includes("2 matches among 12 talks"), "the abstract's summary");
   assert.match(await panelText(), /The abstract[\s\S]*Hail over Colorado[\s\S]*The abstract of T1\.[\s\S]*Its matches[\s\S]*Talk T3[\s\S]*Talk T4/);
   assert.deepEqual(await page.locator("#asker option").allTextContents(), ["Hail over Colorado", "Lake-effect snow"]);
+  assert.deepEqual(await page.locator("#conference option").allTextContents(), ["AMS 2027 Annual Meeting", "AAAS: Science Advances"]);
+  assert.equal(await page.locator("#conference").inputValue(), "ams-2027");
   assert.equal(await page.locator("#subject").textContent(), "Hail over Colorado");
   assert.match(await page.locator("#counts").textContent(), /2 matches · 12 talks · 1 different field/);
   assert.equal(new URL(page.url()).search, "?abstract=T1");
@@ -111,18 +117,19 @@ test("choosing another abstract of the test set draws its matches, and the addre
   assert.deepEqual(seen.at(-1), { request: "graph.view", method: "GET", address: `/api/trpc/graph.view?input=${encodeURIComponent('{"abstract":"T2"}')}`, body: "" });
 });
 
-test("a pasted abstract is sent in the request's body, waits while the API judges, asks again 30 seconds later, then draws its matches", async () => {
-  const pastedMatch = { ...match("T6"), shared: [], why: { reason: "Both measure ozone after storms.", sharedMethods: ["ozonesondes", "lidar"] } };
+test("a pasted paper of the meeting is sent with its conference in the request's body, waits while the API judges it, asks again 30 seconds later, then draws its matches", async () => {
+  const found = { id: "T6", title: "Ozone after storms" };
   answers["graph.fromText"] = [
-    { status: "judging" },
-    { status: "ready", graph: { abstract: { id: null, title: "Ozone after storms", text: "Ozone rises after storms." }, talks: 12, matches: [pastedMatch] } },
+    { status: "judging", abstract: found },
+    { status: "ready", graph: { abstract: { ...found, text: "Ozone rises after storms." }, talks: 12, matches: [match("T7", { why: why("T6", "T7") })] } },
   ];
   await page.goto(`${base}/graph`);
   await until(async () => (await panelText()).includes("Its matches"), "the first graph");
   await page.getByRole("button", { name: "Paste an abstract" }).click();
   assert.equal(await page.getByRole("button", { name: "Paste an abstract" }).getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator("#asker").isVisible(), false);
-  await page.getByLabel("Title (optional)", { exact: true }).fill("Ozone after storms");
+  assert.match(await panelText(), /one of AMS 2027 Annual Meeting's papers/);
+  await page.getByLabel("Title (optional)", { exact: true }).fill("ozone after storms");
   await page.getByLabel("Abstract", { exact: true }).fill("Ozone\frises after storms.");
   await page.getByRole("button", { name: "Find matches" }).click();
 
@@ -131,27 +138,57 @@ test("a pasted abstract is sent in the request's body, waits while the API judge
   assert.match(await panelText(), /Ozone after storms[\s\S]*Waiting 0:0[45]/);
   assert.match(await page.locator("#counts").textContent(), /judging · 0:0[45]/);
   const sent = seen.filter((s) => s.request === "graph.fromText");
-  assert.deepEqual(sent, [{ request: "graph.fromText", method: "POST", address: "/api/trpc/graph.fromText", body: JSON.stringify({ title: "Ozone after storms", text: "Ozone rises after storms." }) }]);
+  assert.deepEqual(sent, [
+    { request: "graph.fromText", method: "POST", address: "/api/trpc/graph.fromText", body: JSON.stringify({ conference: "ams-2027", title: "ozone after storms", text: "Ozone rises after storms." }) },
+  ]);
 
   await page.clock.runFor(26_000);
-  await until(async () => (await panelText()).includes("Your abstract"), "the pasted abstract's graph");
+  await until(async () => (await panelText()).includes("1 match among 12 talks"), "the pasted paper's graph");
   assert.equal(seen.filter((s) => s.request === "graph.fromText").length, 2);
-  assert.match(await panelText(), /Ozone after storms[\s\S]*1 match among 12 talks/);
-  assert.equal(await page.evaluate(() => document.body.dataset.links), "plain");
-  await page.getByRole("button", { name: /Talk T6/ }).click();
-  assert.match(await panelText(), /Same field · score 80[\s\S]*Why these two meet[\s\S]*Both measure ozone after storms\.[\s\S]*Methods they share[\s\S]*ozonesondes[\s\S]*lidar/);
+  assert.match(await panelText(), /The abstract[\s\S]*Ozone after storms[\s\S]*Ozone rises after storms\./);
+  await page.getByRole("button", { name: /Talk T7/ }).click();
+  assert.match(await panelText(), /Why these two meet[\s\S]*Why T7 matters to T6\.[\s\S]*Why T6 matters to T7\./);
 });
 
-test("when the API says a pasted text is too thin, it says what is missing, and the text comes back to edit", async () => {
-  answers["graph.fromText"] = [{ status: "lacking", whatIsMissing: "The text names no method." }];
+test("another conference offers only pasting, sends its own id with the text, and draws its paper's matches; the meeting's brings the test set back", async () => {
+  answers["graph.fromText"] = [
+    { status: "ready", graph: { abstract: { id: "P2", title: "Neanderthal woodworking", text: "Wooden tools." }, talks: 99, matches: [match("P3", { why: why("P2", "P3") })] } },
+  ];
+  await page.goto(`${base}/graph`);
+  await until(async () => (await panelText()).includes("Its matches"), "the first graph");
+  await page.locator("#conference").selectOption("aaas-2027");
+  assert.equal(await page.getByRole("button", { name: "From the test set" }).isVisible(), false);
+  assert.equal(await page.locator("#asker").isVisible(), false);
+  assert.match(await panelText(), /Paste an abstract[\s\S]*one of AAAS: Science Advances's papers/);
+  await page.getByLabel("Abstract", { exact: true }).fill("Wooden tools.");
+  await page.getByRole("button", { name: "Find matches" }).click();
+  await until(async () => (await panelText()).includes("1 match among 99 talks"), "the AAAS paper's graph");
+  assert.match(await panelText(), /Neanderthal woodworking/);
+  assert.deepEqual(seen.filter((s) => s.request === "graph.fromText").map((s) => JSON.parse(s.body)), [{ conference: "aaas-2027", text: "Wooden tools." }]);
+
+  await page.locator("#conference").selectOption("ams-2027");
+  await until(async () => (await panelText()).includes("Hail over Colorado"), "the test set's abstract");
+  assert.equal(await page.getByRole("button", { name: "From the test set" }).isVisible(), true);
+  assert.equal(await page.locator("#asker").isVisible(), true);
+});
+
+test("a text that is none of the conference's papers is said to be so, and the text comes back to edit", async () => {
+  answers["graph.fromText"] = [{ status: "unknown" }];
   await page.goto(`${base}/graph`);
   await page.getByRole("button", { name: "Paste an abstract" }).click();
   await page.getByLabel("Abstract", { exact: true }).fill("Storms.");
   await page.getByRole("button", { name: "Find matches" }).click();
-  await until(async () => (await panelText()).includes("needs more to go on"), "what the text lacks");
-  assert.match(await panelText(), /The text names no method\./);
+  await until(async () => (await panelText()).includes("not one of"), "the unknown text");
+  assert.match(await panelText(), /AMS 2027 Annual Meeting/);
   await page.getByRole("button", { name: "Edit the abstract" }).click();
   assert.equal(await page.getByLabel("Abstract", { exact: true }).inputValue(), "Storms.");
+});
+
+test("with only one conference to show, the conference list is hidden", async () => {
+  answers["graph.view"] = [{ status: "ready", conferences: conferences.slice(0, 1), askers, graph: graphOf("T1") }];
+  await page.goto(`${base}/graph`);
+  await until(async () => (await panelText()).includes("Its matches"), "the graph");
+  assert.equal(await page.locator("#conference").isVisible(), false);
 });
 
 test("an abstract the API is still judging waits, then is drawn once judged", async () => {
