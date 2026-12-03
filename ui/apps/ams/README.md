@@ -17,6 +17,7 @@ The host app's AMS version. It approximates the Confex Meeting App that AMS atte
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in; without them the sign-in page says it is not set up |
 | `CONFERENCE_API_URL`, `CONFERENCE_API_KEY` | the conference API's address, and a key from its `issue-key` command |
 | `CONFERENCE_API_KEY_AAAS_2027` | optional: a key for the conference `aaas-2027`, for the matches graph's AAAS papers |
+| `HOST_SHOW_UI` | optional: `true` shows this UI; unset, as on the demo, every page sends the visitor to the matches graph |
 | `CRON_SECRET` | optional locally: the secret Vercel's daily cron sends to `/api/keep-alive`; without it, the route answers 401 |
 | `TESTER_TOKEN` | optional: the secret, at least 32 characters, that the tester sends to `/api/programme-map`, `/api/test-set` and `/api/recommendations`; without it, those answer 503. `HOSTING.md` describes the three requests |
 

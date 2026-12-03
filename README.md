@@ -44,7 +44,7 @@ npm run sync --workspace=@repo/host-backend
 
 ## The matches graph
 
-The AMS app serves the matches graph at `/graph`, behind sign-in. The demo's bar links to it. The page draws one abstract's matches in 3D: the abstract is a pale-gold star in the middle, and each match the matching API gave sits around it, blue for the same field and amber for another. Choosing a match frames it beside the abstract and shows its abstract and why the two meet, in the API's words.
+The demo address opens straight to the matches graph, at `/graph`, and shows nothing of any UI: every other page of the AMS app, its sign-in included, sends the visitor to the graph. A visitor who has not signed in gets the graph's own sign-in page, in the graph's look. To see the AMS UI, on your own computer or in checks, set `HOST_SHOW_UI=true`; the verify skill and the end-to-end tests set it themselves. The page draws one abstract's matches in 3D: the abstract is a pale-gold star in the middle, and each match the matching API gave sits around it, blue for the same field and amber for another. Choosing a match frames it beside the abstract and shows its abstract and why the two meet, in the API's words.
 
 The header chooses the conference and what the graph shows. The conferences are AMS's, the meeting the demo holds, and AAAS's: the 100 Science Advances papers of 9 and 16 October 2026, which the backend reads from PubMed by id and keeps for a day. The backend asks the matching API about each conference with that conference's own key.
 

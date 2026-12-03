@@ -14,7 +14,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 ## The user's specification of the matches graph
 
 The matches graph draws the matching API's matches for one abstract, for any conference it can show: an abstract of
-the tester's test set, or a paper's abstract pasted in. It is one page, which the AMS UI serves behind its sign-in; in the browser it asks the host app's backend
+the tester's test set, or a paper's abstract pasted in. It is one page, with a sign-in page of its own, which the host app serves at the demo address; in the browser it asks the host app's backend
 for the matches, as the UI does, and it uses none of the host app's code. It looks clean and professional, since it
 is shown to professional societies, in the look the user chose.
 
@@ -84,3 +84,11 @@ is shown to professional societies, in the look the user chose.
    *How:* code alone: one HTML page with its drawing inline, built by a tool into one string, which the AMS UI serves
    at its own address to signed-in guests.
    *File:* `page.mjs`
+
+7. **A visitor who has not signed in gets the graph's own sign-in page, in the graph's look.** It shows the
+   graph's title and "Public data only" badge, says that anyone with a Google account may sign in, and offers
+   Google sign-in, which comes back to the graph. A sign-in that did not finish, or one that cannot start, is said
+   in words. Like the graph, it loads nothing from elsewhere but its fonts, and shows nothing of any UI.
+   *How:* code alone: one HTML page, built by a tool into one string beside the graph's; in the browser, it asks the
+   host app's sign-in to start Google sign-in and goes where the answer says.
+   *File:* `sign-in.mjs`

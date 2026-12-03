@@ -17,5 +17,6 @@ export default defineConfig({
   ],
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
-    : { command: "npm run start", url: baseURL, reuseExistingServer: !process.env.CI, timeout: 90_000 },
+    : // The tests drive the UI, which the demo hides unless this setting shows it.
+      { command: "npm run start", env: { HOST_SHOW_UI: "true" }, url: baseURL, reuseExistingServer: !process.env.CI, timeout: 90_000 },
 });

@@ -112,6 +112,7 @@ It builds the UI, starts it on the port, follows every link from its home page, 
 
 ## Gotchas
 
+- The demo hides the UI: unless `HOST_SHOW_UI=true`, every page sends the visitor to `/graph`. Launch sets it, so looks drive the UI; the demo address online shows only the graph.
 - The app uses the conference API on port 8787 and the one host database. The key lasts a day: after that, related talks show as unavailable until the next launch.
 - `verify.sh launch` builds the app. After editing app code, stop and launch again before you drive it.
 - Talk numbers repeat in AMS (several talks are numbered J1.2), and many entries have no number. Open talks by id, such as `/talks/493803`, not by number.
