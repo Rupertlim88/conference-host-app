@@ -5,6 +5,7 @@ import { TRPCError } from "@trpc/server";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 import type { ConferenceApi, RestrictedAnswer } from "../src/matching-api";
+import { unconfiguredApi } from "../src/matching-api";
 import { appRouter } from "../src/server";
 import { createCallerFactory, type Context } from "../src/gate";
 import { graphConferences } from "../src/graph-conferences";
@@ -37,7 +38,7 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
       testSets: createTestSets(db, "ams"),
       api: api({ status: "unavailable" }),
       settings: { apiAddress: null, keySet: false },
-      conferences: graphConferences({ society: "ams", store, api: api({ status: "unavailable" }), url: null, keys: {}, pubmed: { papers: async () => new Map() } }),
+      conferences: graphConferences({ society: "ams", store, api: api({ status: "unavailable" }), url: null, keys: {}, pubmed: { papers: async () => new Map() }, saved: () => unconfiguredApi }),
       viewer,
       ...ctx,
     });

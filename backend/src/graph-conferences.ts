@@ -2,7 +2,7 @@
 import type { TalkInput } from "@repo/contracts";
 import type { Society } from "@repo/host-contracts";
 
-import { CONFERENCE_IDS, conferenceApi, unconfiguredApi, type ConferenceApi } from "./matching-api";
+import { CONFERENCE_IDS, conferenceApi, type ConferenceApi } from "./matching-api";
 import type { Paper, Pubmed } from "./pubmed";
 import { toPartnerTalk, type SyncTalk } from "./send";
 
@@ -48,6 +48,8 @@ export function graphConferences(opts: {
   /** The other conferences' keys, by setting name. */
   keys: Record<string, string>;
   pubmed: Pubmed;
+  /** The matching API that answers from the answers given earlier for a conference, used without its key. */
+  saved: (conference: string) => ConferenceApi;
 }): GraphConference[] {
   const meeting: GraphConference = {
     id: CONFERENCE_IDS[opts.society],
@@ -60,7 +62,7 @@ export function graphConferences(opts: {
     return {
       id,
       name,
-      api: opts.url && key ? conferenceApi({ url: opts.url, key, conference: id }) : unconfiguredApi,
+      api: opts.url && key ? conferenceApi({ url: opts.url, key, conference: id }) : opts.saved(id),
       papers: () => opts.pubmed.papers([...pubmedIds]),
     };
   });

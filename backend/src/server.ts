@@ -20,6 +20,7 @@ import { developerRouter, organiserRouter } from "./console-router";
 import { authOptions, createCallerFactory, router, viewerFrom, type Context } from "./gate";
 import { graphRouter } from "./graph";
 import { graphConferences, OTHER_CONFERENCES } from "./graph-conferences";
+import { savedApiFor } from "./saved-api";
 import { keepAlive } from "./keep-alive";
 import { CONFERENCE_IDS, conferenceApi, unconfiguredApi, type ConferenceApi } from "./matching-api";
 import { answerProgrammeMap } from "./programme-map";
@@ -163,6 +164,7 @@ function build(env: Record<string, string | undefined>) {
     url: config.api?.url ?? null,
     keys: config.otherKeys,
     pubmed: createPubmed(),
+    saved: savedApiFor,
   });
   /** A tester's request, handled only with the secret token. */
   const tester = (req: Request, handle: () => Promise<Response>) => testerOnly(req, config.testerToken, handle);
