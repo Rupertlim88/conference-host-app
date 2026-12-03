@@ -15,16 +15,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the Society of Petroleum Engineers (SPE).** It approximates the 2026 technical programme of SPE's Annual Technical Conference and Exhibition (ATCE; Houston, 21–23 October 2026) on the conference's own website, as the UI rules on demo UIs ask: a front end only, with every page wired, every session showing its papers or its description, and our improvements outlined in gold. It follows that site's layout: a white header with a navy menu bar, the technical programme by day with each session's number, time, location and stream, the streams it filters by, a page for each session with its description, chairs and papers, a page for each paper, the authors, a search and My Schedule, at phone and computer sizes. The 2027 programme is not yet public, so it copies the 2026 edition.
-
-3. **Its name, PetroProgram 2026 (Demo), says it is a demo, and it never copies SPE's own look or words.** Its logo is a plain text mark in its own colours, close to ATCE's navy, blue and amber. It never shows SPE's logo or images, and its words are its own.
-
-4. **SPE keeps paper abstracts in OnePetro, so each paper's page shows its number, title, authors and place, and points to OnePetro.** SPE says its abstract pages may be linked to; the demo links to OnePetro and shows the session's description beside the paper, and never shows abstract text it has not got.
-
-5. **It carries every session of the 2026 technical programme, with a few papers each.** Each session keeps its number, title, stream, time, location, description and chairs, and its first three papers, or two in an ePoster session, with their SPE paper numbers and author lines as ATCE prints them. A session with no papers, such as a panel or special session, shows its description.
-
-6. **Our version puts the five gold boxes where they fit ATCE's site.** The papers related to a paper sit on each paper's page; the streams ranked for the attendee's abstract sit at the top of Streams; the day's best papers for the attendee sit at the top of each day of the technical programme; two picks for each time block sit in My Schedule, which in our version shows every time block of each day; and the paper to come for sits on each session's page, above its papers.
-
-### This UI's further CLAUDE.md files
-
-7. **This UI's code sits in one folder, site, with its own CLAUDE.md.** That CLAUDE.md holds one rule for each of the site folder's files. The files the web framework needs in its own folders each hand over to one site file and count with it.
+2. **This UI is the demo for the Society of Petroleum Engineers.** It will approximate the programme site of ATCE, the SPE Annual Technical Conference and Exhibition, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+   *How:* not built yet; this folder holds only the empty workspace.
+   *File:* needed
