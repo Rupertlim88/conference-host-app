@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { pick, project, sharing } from "../viewer.mjs";
+import { frame, pick, project, sharing } from "../viewer.mjs";
 
 const view = { yaw: 0, pitch: 0, distance: 1000, target: { x: 0, y: 0, z: 0 }, width: 400, height: 800 };
 
@@ -40,3 +40,18 @@ test("each match says in words what the two talks share, as the API's contract n
   assert.equal(sharing(["intent", "technique"]), "Same aim and same technique");
 });
 
+
+test("choosing a match frames it and the abstract together, farther back the farther apart they are", () => {
+  const near = frame({ x: 0, y: 0, z: 0 }, { x: 100, y: 0, z: 0 });
+  const far = frame({ x: 0, y: 0, z: 0 }, { x: 400, y: 0, z: 0 });
+  assert.deepEqual(near.target, { x: 50, y: 0, z: 0 });
+  assert.ok(far.distance > near.distance);
+});
+
+test("choosing a match turns the camera so the match is seen beside the abstract, not behind it", () => {
+  for (const node of [{ x: 300, y: 40, z: 0 }, { x: 0, y: 0, z: 300 }, { x: -200, y: 0, z: -250 }]) {
+    const { yaw } = frame({ x: 0, y: 0, z: 0 }, node);
+    const p = project(node, { ...view, yaw, pitch: 0, target: { x: 0, y: 0, z: 0 } });
+    assert.ok(Math.abs(p.depth - view.distance) < 1e-6, `depth ${p.depth}`);
+  }
+});

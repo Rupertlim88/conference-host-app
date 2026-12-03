@@ -15,7 +15,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 The matches graph stands apart from the host app's three parts and uses none of their code. It shows a society what
 the matching API found for one abstract, without showing a copy of its programme, and it looks clean and
-professional, since it is shown to professional societies.
+professional, since it is shown to professional societies, in the look the user chose.
 
 ### Reading what the API found
 
@@ -44,22 +44,28 @@ professional, since it is shown to professional societies.
    *File:* `layout.mjs`
 
 5. **Dragging turns the picture, and a tap flies into a talk and opens its abstract.** The picture turns slowly by
-   itself until touched, and dragging turns it. A tap on a talk zooms to it, moves it into the part of the screen
-   the panel leaves open, fades the rest, and opens a panel with its title, its field, what it shares with the
-   abstract in words, its score, its abstract and the matching API's two descriptions; a tap on the abstract opens
-   its own abstract with how many matches it has. A tap on empty space, or the close button, zooms back out. Text in
-   the panel is always set as text, never as markup.
-   *How:* code alone, in the browser, drawn on a canvas: the abstract a deep-navy sphere, each match a shaded sphere,
-   navy for the same field and gold for another, joined by curved lines whose style says what the two share, over
-   faint rings that show how near a match sits.
+   itself until touched, and dragging turns it. Choosing a match, on the picture or among the panel's buttons, turns
+   and zooms the camera to frame it beside the abstract, fades every other talk to a tenth, and fills the panel with
+   its field, what it shares with the abstract in words, its score, its title, its abstract, why the two meet in the
+   matching API's two descriptions, and the other matches as buttons. Choosing the abstract, or empty space, goes
+   back to the abstract, with its own abstract and its matches as buttons. Live counts in the corner say how many
+   matches, talks and matches in another field there are, and which match is in view. Text in the panel is always
+   set as text, never as markup.
+   *How:* code alone, in the browser, drawn on a canvas: the abstract a pale-gold star, each match a glowing node,
+   blue for the same field and amber for another, on a glowing trail with small particles moving along it, the
+   trail's style saying what the two share.
    *File:* `viewer.mjs`
 
-6. **The graph is one page that opens anywhere, with nothing from outside.** It draws the talks in 3D with no words
-   on the picture, and carries each talk's title, its abstract when the folder of published text has it, and what
-   the matching API said, for the panel a tap opens. Screen readers get the matches as a list that is not shown,
-   saying how many matches there are among how many talks, or that there are none. Text from the report can never
-   break out of the page or become markup, and the page loads nothing from anywhere else, so a phone opens it even
-   offline.
+6. **The graph is one page that opens anywhere, with nothing from outside but its fonts.** A header bar holds the
+   title, a "Public data only" badge, the abstract's title and a legend of the fields and the links. The 3D scene
+   fills the rest of the window, with live counts in its corner and no labels on the picture, and a side panel 300
+   pixels wide on the right holds the details of whatever is chosen; on screens narrower than 700 pixels the panel
+   moves underneath the scene. It has one dark theme, IBM Plex Sans and Mono from Google Fonts with the device's own
+   fonts behind them, numbers in fixed-width digits, and flat controls whose keyboard focus shows a blue outline. It
+   carries each talk's title, its abstract when the folder of published text has it, and what the matching API said.
+   Screen readers get the matches as a list that is not shown, saying how many matches there are among how many
+   talks, or that there are none. Text from the report can never break out of the page or become markup, and the
+   page loads nothing from anywhere else but its fonts.
    *How:* code alone: one HTML page, with its data and its drawing inline.
    *File:* `page.mjs`
 
