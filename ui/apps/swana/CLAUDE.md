@@ -15,16 +15,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the Solid Waste Association of North America (SWANA).** It approximates the RCon agenda pages SWANA publishes on its own site for RCon, its conference for solid waste and resource management, which replaced WASTECON, as the UI rules on demo UIs ask: a front end only, with every page wired, at phone and computer sizes, and our improvements outlined in gold.
-
-3. **Its name says it is a demo.** It is called WasteCon Navigator (Demo), with a text mark of its own; it never shows SWANA's or RCon's logo, images or long passages of SWANA's text.
-
-4. **It carries RCon 2025, the latest edition whose sessions are public on pages this demo can read.** Columbus, Ohio, 12 to 15 November 2025: every concurrent session, the four general sessions and the poster presentations, with their speakers and descriptions; tours, training courses, meetings, receptions and the Rapid Insights theatre are left out. RCon 2026's sessions sit in a separate agenda service and join once it can be read.
-
-5. **Each talk shows its abstract.** SWANA's session and poster descriptions are public, so each talk's page shows its description, cut to its first 120 words where longer.
-
-6. **The gold boxes go where each kind of match fits SWANA's site best.** Related sessions on each talk's page; the areas of focus to visit, ranked for the attendee's abstract, on the areas of focus page; the best sessions for the attendee on each day's sessions; up to two picks for each time slot on My Schedule; and the talk to come for on each session's page.
-
-### This UI's further CLAUDE.md files
-
-7. **This UI's code sits in one folder, site, with its own CLAUDE.md.** The site's CLAUDE.md holds one rule for each of its files: the sample programme, the text, the look, the frame, each kind of page and our version. The files the web framework needs in its own folders hand over to one of those files and count with it.
+2. **This UI is the demo for the Solid Waste Association of North America.** It will approximate the programme site of RCon, SWANA's annual conference, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
+   *How:* not built yet; this folder holds only the empty workspace.
+   *File:* needed
