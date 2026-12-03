@@ -43,7 +43,7 @@ npm run sync --workspace=@repo/host-backend
 
 ## The matches graph
 
-`graph/` draws one abstract's matches as a single 3D page that opens on a phone, even offline. It stands apart from the host app's code and reads the report a tester reads: the abstract sits in the middle, and each match the matching API gave among the tester's talks sits around it. There are no words on the picture. Tapping a talk zooms into it and opens its abstract, with the API's reasons. `--abstracts` names a folder of the talks' published text, one `<id>.json` per talk with its `title` and `abstract`, such as the tester's.
+`graph/` draws one abstract's matches as a single 3D page. It stands apart from the host app's code and reads the report a tester reads: the abstract sits in the middle as a pale-gold star, and each match the matching API gave among the tester's talks sits around it, blue for the same field and amber for another. The page has a dark theme, a header with a "Public data only" badge and a legend, live counts in the corner, and a side panel. Choosing a match frames it beside the abstract and shows its abstract, why the two meet, and the other matches as buttons. The fonts come from Google Fonts, with the device's own fonts behind them when offline. `--abstracts` names a folder of the talks' published text, one `<id>.json` per talk with its `title` and `abstract`, such as the tester's.
 
 ```sh
 npm run graph -- <saved-report.json> --abstracts <folder> --out graph.html
