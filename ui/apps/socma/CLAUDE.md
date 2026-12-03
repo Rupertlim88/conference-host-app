@@ -15,6 +15,16 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ### What this UI is
 
-2. **This UI is the demo for the Society of Chemical Manufacturers & Affiliates.** It will approximate the programme site of SOCMA's annual meeting, as the UI rules on demo UIs ask: a front end only, with every page wired and abstracts in every session, and our improvements outlined in gold.
-   *How:* not built yet; this folder holds only the empty workspace.
-   *File:* needed
+2. **This UI is the demo for the Society of Chemical Manufacturers & Affiliates (SOCMA).** It approximates the meeting pages SOCMA publishes for its Summit & Annual Meeting, its yearly meeting for the specialty and fine chemical industry, as the UI rules on demo UIs ask: a front end only, with every page wired, at phone and computer sizes, and our improvements outlined in gold.
+
+3. **Its name says it is a demo.** It is called ChemSummit Guide (Demo), with a text mark of its own; it never shows SOCMA's logo, images or long passages of SOCMA's text.
+
+4. **It carries the 2026 SOCMA Summit & Annual Meeting, the latest edition with a public session programme.** Atlanta, 11 to 13 November 2026: every item of the schedule at a glance, with each session's talk, speakers and description; the SOCMA Show, a trade show whose public schedule lists no sessions with descriptions, is not copied.
+
+5. **Session descriptions stand in for abstracts.** SOCMA publishes no research abstracts, so each session's description, as SOCMA published it, is its talk's abstract; meals, breaks, registration and board meetings are listed without details, as SOCMA lists them.
+
+6. **The gold boxes go where each kind of match fits SOCMA's site best.** Related sessions on each talk's page; the tracks to follow, ranked for the attendee's abstract, on the tracks page; the best sessions for the attendee under each day of the schedule at a glance; up to two picks for each time slot on My Schedule; and the talk to come for on each session's page.
+
+### This UI's further CLAUDE.md files
+
+7. **This UI's code sits in one folder, site, with its own CLAUDE.md.** The site's CLAUDE.md holds one rule for each of its files: the sample programme, the text, the look, the frame, each kind of page and our version. The files the web framework needs in its own folders hand over to one of those files and count with it.

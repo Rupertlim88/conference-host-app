@@ -1,0 +1,42 @@
+/* The look: the ANA meeting site's colours and type, in the demo's own shades. */
+@import "tailwindcss";
+
+:root {
+  --coral: #ec4040;
+  --sunset: #f39130;
+  --blush: #f3a3a3;
+  --night: #161616;
+  --ink: #222222;
+  --muted: #5e5e5e;
+  --line: #dddddd;
+  --paper: #f6f6f6;
+  --gold: #b08a1e;
+}
+
+@theme inline {
+  --font-sans: "Montserrat", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --color-coral: var(--coral);
+  --color-sunset: var(--sunset);
+  --color-blush: var(--blush);
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-gold: var(--gold);
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  a {
+    @apply text-coral hover:underline;
+  }
+  h1 {
+    @apply text-3xl font-normal text-ink;
+  }
+  h2 {
+    @apply text-xl font-semibold text-ink;
+  }
+}
