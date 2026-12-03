@@ -1,5 +1,96 @@
 {
-  "demo": {
-    "building": "This demo of the APHA Annual Meeting & Expo is being built."
+  "meta": {
+    "title": "PubHealth Planner 2026 (Demo)",
+    "description": "A demo of a programme planner for the APHA 2026 Annual Meeting and Expo, built from its public programme."
+  },
+  "frame": {
+    "appName": "PubHealth Planner 2026 (Demo)",
+    "meeting": "APHA 2026 Annual Meeting and Expo",
+    "where": "San Antonio, TX · November 1–4, 2026",
+    "view": "View:",
+    "oursNotice": "Our version: each change we make to the site is outlined in gold.",
+    "menu": "Menu",
+    "footer": "PubHealth Planner is a demo built from the public programme of the APHA 2026 Annual Meeting and Expo. It is not APHA's site and is not run by APHA. It holds a sample of the programme: twelve whole programs, with a few presentations from each session.",
+    "source": "See APHA's own online programme"
+  },
+  "nav": {
+    "home": "Home",
+    "days": "Browse by Day",
+    "programs": "Browse by Program",
+    "search": "Search",
+    "people": "Presenters",
+    "mySchedule": "My Schedule"
+  },
+  "version": {
+    "theirs": "Their site",
+    "ours": "Our version"
+  },
+  "ours": {
+    "related": "Our change: related talks",
+    "programs": "Our change: programs ranked for your abstract",
+    "day": "Our change: the day's best talks for you",
+    "timeBlock": "Our change: two picks for this time block",
+    "session": "Our change: the talk to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "home": {
+    "title": "Welcome to the {meeting}",
+    "intro": "Browse {sessions} sessions and {talks} presentations from {programs} of APHA's programs, by day or by program. Open a session to see its presentations, and a presentation to read its abstract. Save sessions to build your own schedule.",
+    "byDay": "Browse by day",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "schedule": {
+    "title": "Browse by Day",
+    "intro": "Pick a day to see its sessions, grouped by the time they start.",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "row": "{start} – {end} · {type} · {room}",
+    "startsAt": "Starting at {time}"
+  },
+  "programs": {
+    "title": "Browse by Program",
+    "intro": "APHA's sections, caucuses and forums each plan their own sessions. Pick a program to see its sessions by day.",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All programs"
+  },
+  "session": {
+    "when": "When",
+    "time": "{day}, {start} – {end}",
+    "where": "Room",
+    "programs": "Program",
+    "talks": "Presentations",
+    "sample": "This demo lists the first few presentations of each session."
+  },
+  "talk": {
+    "back": "Back to the session: {session}",
+    "when": "{day}, {time} · {room}",
+    "abstract": "Abstract",
+    "noAbstract": "No abstract text is published for this presentation."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the programme",
+    "placeholder": "A word from a title, or a presenter's name",
+    "submit": "Search",
+    "hint": "Type a word from a session or presentation title, or a presenter's name.",
+    "count": "{sessions, plural, one {# session} other {# sessions}} and {talks, plural, one {# presentation} other {# presentations}} found.",
+    "sessions": "Sessions",
+    "talks": "Presentations"
+  },
+  "people": {
+    "title": "Presenters",
+    "intro": "{count, plural, one {# person is} other {# people are}} named on the presentations in this demo. Pick a letter of their surname."
+  },
+  "mySchedule": {
+    "title": "My Schedule",
+    "empty": "You have not saved any sessions yet. Open a session and choose Add to My Schedule.",
+    "count": "{count, plural, one {# session saved} other {# sessions saved}} in this browser.",
+    "add": "Add to My Schedule",
+    "remove": "Remove from My Schedule",
+    "row": "{start} – {end} · {room}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address in the demo.",
+    "home": "Go to the home page"
   }
 }
