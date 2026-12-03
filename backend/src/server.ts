@@ -18,6 +18,7 @@ import { z } from "zod";
 import { attendeeRoutes } from "./attendee-router";
 import { developerRouter, organiserRouter } from "./console-router";
 import { authOptions, createCallerFactory, router, viewerFrom, type Context } from "./gate";
+import { graphRouter } from "./graph";
 import { keepAlive } from "./keep-alive";
 import { CONFERENCE_IDS, conferenceApi, unconfiguredApi, type ConferenceApi } from "./matching-api";
 import { answerProgrammeMap } from "./programme-map";
@@ -109,7 +110,7 @@ export function safeApiAddress(url: string): string {
   return `${u.origin}${u.pathname}`;
 }
 
-export const appRouter = router({ organiser: organiserRouter, developer: developerRouter, ...attendeeRoutes });
+export const appRouter = router({ organiser: organiserRouter, developer: developerRouter, graph: graphRouter, ...attendeeRoutes });
 
 export type AppRouter = typeof appRouter;
 
@@ -153,13 +154,13 @@ function build(env: Record<string, string | undefined>) {
     handleRecommendations: (req: Request) => tester(req, () => answerRecommendations(req, { store, testSets, log, api })),
     /** The router for server components, as the person behind these headers. */
     /** The router as a guest the page has already looked up, so a page looks its guest up only once. */
-    callerFor: (guest: Context["viewer"]): HostCaller => createHostCaller({ store, organiser, log, demo, api, settings, viewer: guest }),
+    callerFor: (guest: Context["viewer"]): HostCaller => createHostCaller({ store, organiser, log, demo, testSets, api, settings, viewer: guest }),
     handleTrpc: (req: Request) =>
       fetchRequestHandler({
         endpoint: "/api/trpc",
         req,
         router: appRouter,
-        createContext: async () => ({ store, organiser, log, demo, api, settings, viewer: await viewer(req.headers) }),
+        createContext: async () => ({ store, organiser, log, demo, testSets, api, settings, viewer: await viewer(req.headers) }),
         onError({ path, error }) {
           if (error.code === "INTERNAL_SERVER_ERROR") console.error(`tRPC error on ${path ?? "?"}:`, error);
         },

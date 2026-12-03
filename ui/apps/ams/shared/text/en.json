@@ -13,7 +13,8 @@
     "close": "Close menu",
     "back": "Back",
     "organiser": "Organiser console",
-    "developer": "Developer console"
+    "developer": "Developer console",
+    "graph": "Matches graph"
   },
   "auth": {
     "signOut": "Sign Out",

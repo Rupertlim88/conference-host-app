@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { FARTHEST, NEAREST, placeAround } from "../layout.mjs";
+import { placeAround } from "../layout.mjs";
 
 const matches = [
   { id: "a", score: 0.9 },
@@ -22,5 +22,10 @@ test("every match has a place of its own, within the picture's reach", () => {
   const { nodes } = placeAround(many);
   const spots = new Set(nodes.map((n) => `${n.x.toFixed(0)},${n.y.toFixed(0)},${n.z.toFixed(0)}`));
   assert.equal(spots.size, 12);
-  for (const n of nodes) assert.ok(distance(n) >= NEAREST - 1e-9 && distance(n) <= FARTHEST + 1e-9);
+  for (const n of nodes) assert.ok(distance(n) >= 220 - 1e-9 && distance(n) <= 440 + 1e-9);
+});
+
+test("it uses nothing from outside itself, so it runs inlined in the page", () => {
+  const alone = new Function(`${placeAround}; return placeAround;`)();
+  assert.deepEqual(alone(matches), placeAround(matches));
 });

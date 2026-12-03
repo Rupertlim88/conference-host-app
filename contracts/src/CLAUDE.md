@@ -57,3 +57,16 @@ Everything else is a lower level, written by Claude to carry out these specifica
    files from the forms, and a check fails whenever a file differs from what the forms give.
    *How:* code alone: zod's own conversion to JSON Schema, run by a command, and a test that compares each file with it.
    *File:* `json-schema/`
+
+7. **The matches graph's two requests have fixed forms.** Asking for the graph of an abstract of the test set names
+   the abstract, or none for the demo's fixed abstract; pasting an abstract sends a title, which may be left out, and
+   a text, within the limits the conference API's contract sets for them. The answer for an abstract of the test set
+   names the abstracts to choose from and is the graph, the matching API still judging, or the API unable to answer,
+   or else says the demo holds no abstract at all; the answer for a pasted abstract is the graph, the API still
+   judging, the API unable to answer, or the API's word on what the text lacks. The graph holds
+   the abstract, how many talks it was matched against, and each match best first, with its title, its abstract, its
+   field, its score, what it shares with the abstract, and why the two meet: the API's two descriptions for an
+   abstract of the test set, or its reason and the methods the two share for a pasted one.
+   *How:* code alone: zod schemas, with types inferred from them; the pasted abstract's limits taken from the host
+   app's copy of the conference API's contract.
+   *File:* `graph.ts`

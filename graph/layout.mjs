@@ -1,14 +1,12 @@
 // The abstract sits in the middle of the picture, and each match around it, the best nearest.
 
-/** How far from the abstract the best and the weakest matches sit. */
-export const NEAREST = 220;
-export const FARTHEST = 440;
-
-const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
-
 /** Where the abstract and each match sit in space: the abstract at the centre; the matches spread evenly over a
- *  sphere round it, along a spiral in their order, each farther out the lower its score among them. */
+ *  sphere round it, along a spiral in their order, each farther out the lower its score among them, from 220 for the
+ *  best to 440 for the weakest. It runs in the browser too, inlined in the page, so it uses nothing from outside. */
 export function placeAround(matches) {
+  const NEAREST = 220;
+  const FARTHEST = 440;
+  const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
   const scores = matches.map((match) => match.score);
   const high = Math.max(...scores);
   const low = Math.min(...scores);

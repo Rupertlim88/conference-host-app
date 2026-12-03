@@ -34,8 +34,9 @@ test("pressing Control on its own switches; Control with another key does not", 
   expect(refresh).toHaveBeenCalledTimes(1);
 });
 
-test("the bar links the demo's two consoles", () => {
+test("the bar links the demo's two consoles and the matches graph", () => {
   renderApp(<VersionSwitch current="base" />);
   expect(screen.getByRole("link", { name: "Organiser console" })).toHaveAttribute("href", "/organiser");
   expect(screen.getByRole("link", { name: "Developer console" })).toHaveAttribute("href", "/developer");
+  expect(screen.getByRole("link", { name: "Matches graph" })).toHaveAttribute("href", "/graph");
 });

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { frame, pick, project, sharing } from "../viewer.mjs";
+import { clock, frame, pick, project, sharing, summaryOf } from "../viewer.mjs";
 
 const view = { yaw: 0, pitch: 0, distance: 1000, target: { x: 0, y: 0, z: 0 }, width: 400, height: 800 };
 
@@ -38,6 +38,23 @@ test("each match says in words what the two talks share, as the API's contract n
   assert.equal(sharing(["intent"]), "Same aim, different technique");
   assert.equal(sharing(["technique"]), "Same technique, different aim");
   assert.equal(sharing(["intent", "technique"]), "Same aim and same technique");
+});
+
+test("a pasted abstract's match names no shared aim or technique, so it says nothing of them", () => {
+  assert.equal(sharing([]), null);
+});
+
+test("the panel and screen readers say how many matches there are among how many talks, or that there are none", () => {
+  assert.equal(summaryOf({ talks: 12, matches: [{}, {}] }), "2 matches among 12 talks");
+  assert.equal(summaryOf({ talks: 12, matches: [{}] }), "1 match among 12 talks");
+  assert.equal(summaryOf({ talks: 12, matches: [] }), "No matches among 12 talks");
+});
+
+test("the time waited for the matching API is shown in minutes and seconds", () => {
+  assert.equal(clock(0), "0:00");
+  assert.equal(clock(42), "0:42");
+  assert.equal(clock(65), "1:05");
+  assert.equal(clock(3601), "60:01");
 });
 
 

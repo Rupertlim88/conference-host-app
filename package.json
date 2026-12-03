@@ -14,8 +14,7 @@
     "deps:check": "node scripts/dependencies.mjs --check",
     "test:scripts": "node --test scripts/*.test.mjs .claude/skills/verify-host-app/scripts/*.test.mjs graph/test/*.test.mjs",
     "ties": "node scripts/claude-ties.mjs",
-    "equip": "node scripts/equip.mjs",
-    "graph": "node graph/graph.mjs"
+    "equip": "node scripts/equip.mjs"
   },
   "devDependencies": {
     "prettier": "3.9.6",
@@ -30,6 +29,7 @@
     "contracts",
     "backend",
     "data/store",
+    "graph",
     "conference-api-contract",
     "tooling/*"
   ]

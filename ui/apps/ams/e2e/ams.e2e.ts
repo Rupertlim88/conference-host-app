@@ -20,6 +20,7 @@ const SIGNED_IN_ROUTES = [
   "/organiser/sessions/77102",
   "/organiser/send",
   "/developer",
+  "/graph",
 ];
 
 test.describe("signed out", () => {
