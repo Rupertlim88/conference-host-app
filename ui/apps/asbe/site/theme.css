@@ -1,0 +1,18 @@
+/* The look follows the society's site, in the demo's own colours. */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #33403f;
+  --color-strong: #0b6466;
+  --color-accent: #0e8584;
+  --color-soft: #e2f1ee;
+  --color-mint: #9fd3c7;
+  --color-pop: #ee9230;
+  --color-note: #fde8d0;
+  --color-gold: #c99a2e;
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
