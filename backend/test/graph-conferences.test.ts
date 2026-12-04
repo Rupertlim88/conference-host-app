@@ -39,6 +39,9 @@ function pubmed() {
 }
 
 const MEETING_API = { ...unconfiguredApi };
+/** The answers given earlier, for each conference asked about. */
+const SAVED = { ...unconfiguredApi, wholeConference: async () => ({ status: "ok" as const, connections: [], judging: [] }) };
+const savedFor: string[] = [];
 
 function conferences(over: { url?: string | null; keys?: Record<string, string> } = {}) {
   const p = pubmed();
@@ -49,6 +52,10 @@ function conferences(over: { url?: string | null; keys?: Record<string, string> 
     url: over.url ?? null,
     keys: over.keys ?? {},
     pubmed: p.reader,
+    saved: (conference) => {
+      savedFor.push(conference);
+      return SAVED;
+    },
   });
   return { list, asked: p.asked };
 }
@@ -107,11 +114,13 @@ describe("the conferences the matches graph can show", () => {
     expect(seen).toEqual([{ url: "/v1/conferences/aaas-2027/matches:search", auth: `Bearer ${"a".repeat(20)}` }]);
   });
 
-  test("without AAAS's key, or without the API's address, AAAS is still listed and its matches are unavailable", async () => {
+  test("without AAAS's key, or without the API's address, AAAS is still listed and its matches are the answers the API gave earlier", () => {
     for (const over of [{ url: "https://api.example.org" }, { keys: { [AAAS_KEY]: "a".repeat(20) } }]) {
+      savedFor.length = 0;
       const { list } = conferences(over);
       expect(list.map((c) => c.id)).toContain("aaas-2027");
-      expect(await list[1]!.api.wholeConference("42842643")).toEqual({ status: "unavailable" });
+      expect(list[1]!.api).toBe(SAVED);
+      expect(savedFor).toEqual(["aaas-2027"]);
     }
   });
 });

@@ -3,12 +3,12 @@ import { test } from "node:test";
 
 import { appFor, parseLook } from "./lib.mjs";
 
-test("the AMS app has its folder, port, name and conference id", () => {
+test("the host app, holding AMS's meeting, has its folder, port, name and conference id", () => {
   assert.deepEqual(appFor("ams"), {
     society: "ams",
-    dir: "ui/apps/ams",
+    dir: "graph",
     port: 3001,
-    name: "Isobar Meetings 2027",
+    name: "Matches graph",
     conference: "ams-2027",
     schema: "ams2027",
     sampleTalk: "493803",

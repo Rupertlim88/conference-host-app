@@ -9,7 +9,7 @@ export async function startSignIn(fetcher = fetch) {
     const response = await fetcher("/api/auth/sign-in/social", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ provider: "google", callbackURL: "/graph", errorCallbackURL: "/graph?error=1" }),
+      body: JSON.stringify({ provider: "google", callbackURL: "/", errorCallbackURL: "/?error=1" }),
     });
     if (!response.ok) return null;
     const body = await response.json().catch(() => null);

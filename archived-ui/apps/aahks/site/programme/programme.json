@@ -1,0 +1,2809 @@
+{
+ "conference": {
+  "id": "aahks-2026",
+  "name": "AAHKS Annual Meeting",
+  "edition": "2026 Annual Meeting",
+  "dates": "November 5–8, 2026",
+  "venue": "Gaylord Texan Resort & Convention Center, Grapevine (Dallas), Texas",
+  "timeZone": "America/Chicago",
+  "days": [
+   "2026-11-05",
+   "2026-11-06",
+   "2026-11-07",
+   "2026-11-08"
+  ],
+  "source": "https://meeting.aahks.org/program/"
+ },
+ "tracks": [
+  {
+   "id": "k1",
+   "name": "Primary TKA"
+  },
+  {
+   "id": "k2",
+   "name": "Revision TKA"
+  },
+  {
+   "id": "k3",
+   "name": "Primary Hip"
+  },
+  {
+   "id": "k4",
+   "name": "Revision Hip"
+  },
+  {
+   "id": "k5",
+   "name": "Infection"
+  },
+  {
+   "id": "k6",
+   "name": "Health Policy"
+  },
+  {
+   "id": "k7",
+   "name": "Wellness"
+  }
+ ],
+ "sessions": [
+  {
+   "id": "symposium-i",
+   "code": "Symposium I",
+   "title": "Artificial Intelligence & Technology in Hip and Knee Arthroplasty: Clinic, Operating Room, Education/Research, and Back-Office Applications",
+   "type": "Symposium",
+   "trackIds": [],
+   "day": "2026-11-06",
+   "start": "15:05",
+   "end": "16:05",
+   "room": "Texas Ballroom",
+   "chairs": "Brett C. Perricelli, MD, Moderator",
+   "description": "Artificial intelligence (AI) is moving from theoretical discussion to practical application in hip and knee arthroplasty. For arthroplasty surgeons, the central question is no longer whether AI will influence practice, but how it can be used safely, responsibly and effectively while preserving surgeon judgment and the surgeon-patient relationship. This symposium will provide a practical review of AI and technology applications across four domains of contemporary arthroplasty care. This symposium is structured to avoid overlap with broader technology discussions by organizing AI around the practical workflow of the arthroplasty surgeon. It is broken down into four sections: office, operating room, research/education and back office. The goal is a balanced session focused on actionable use, responsible adoption and preservation of surgeon oversight. …"
+  },
+  {
+   "id": "session-1",
+   "code": "Session One",
+   "title": "Primary TKA",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k1"
+   ],
+   "day": "2026-11-06",
+   "start": "16:05",
+   "end": "17:13",
+   "room": "Texas Ballroom",
+   "chairs": "Matthew P. Abdel, MD and Antonia F. Chen, MD, MBA, Moderators",
+   "description": null
+  },
+  {
+   "id": "symposium-ii",
+   "code": "Symposium II",
+   "title": "Winning the Arthroplasty Career Marathon: Wellness, Occupational Health and Fulfillment from First Job to Retirement",
+   "type": "Symposium",
+   "trackIds": [
+    "k7"
+   ],
+   "day": "2026-11-06",
+   "start": "17:13",
+   "end": "18:13",
+   "room": "Texas Ballroom",
+   "chairs": "Elizabeth G. Lieberman, MD, Moderator",
+   "description": "A successful career in hip and knee arthroplasty requires more than technical excellence. Surgeons must make sound early career choices, adapt thoughtfully during mid-career transitions, preserve meaning and effectiveness in late career, and protect both their mental and physical health over decades of practice. This symposium will provide a practical roadmap for building and maintaining a durable, satisfying and sustainable career in arthroplasty from first job to retirement. Using an early-, mid- and late-career framework, faculty will discuss common threats to fulfillment across academic, employed and privatepractice models. Early-career discussion will focus on choosing the right first job, avoiding common mistakes, identifying healthy partners and practice cultures, and recognizing warning signs for early dissatisfaction. Mid-career discussion will address when frustration …"
+  },
+  {
+   "id": "session-2",
+   "code": "Session Two",
+   "title": "Wellness",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k7"
+   ],
+   "day": "2026-11-06",
+   "start": "18:13",
+   "end": "18:41",
+   "room": "Texas Ballroom",
+   "chairs": "Molly A. Hartzler, MD and Peter A. Gold, MD, Moderators",
+   "description": null
+  },
+  {
+   "id": "session-3",
+   "code": "Session Three",
+   "title": "Primary TKA",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k1"
+   ],
+   "day": "2026-11-07",
+   "start": "07:00",
+   "end": "07:40",
+   "room": "Texas Ballroom",
+   "chairs": "Bryan D. Springer, MD and Linda I. Suleiman, MD, Moderators",
+   "description": null
+  },
+  {
+   "id": "symposium-iii",
+   "code": "Symposium III",
+   "title": "The Modern Aseptic Revision TKA: Five Videos to Optimize Your Reconstruction",
+   "type": "Symposium",
+   "trackIds": [
+    "k2"
+   ],
+   "day": "2026-11-07",
+   "start": "07:40",
+   "end": "08:40",
+   "room": "Texas Ballroom",
+   "chairs": "Jeremy M. Gililland, MD, Moderator",
+   "description": "Aseptic revision total knee arthroplasty (TKA) continues to grow in volume and complexity, with failure modes including instability, aseptic loosening, stiffness, and bone loss. Despite advances in implants and reconstruction strategies, variability persists in surgical technique and decision-making. This video-based symposium will present five high-yield topics illustrating contemporary approaches to aseptic revision TKA, focusing on exposure, soft tissue balancing, levels of constraint, fixation strategies, and management of the extensor mechanism. Through expert commentary and case-based discussion, attendees will gain practical strategies to optimize outcomes in challenging revision scenarios."
+  },
+  {
+   "id": "session-4",
+   "code": "Session Four",
+   "title": "Revision TKA",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k2"
+   ],
+   "day": "2026-11-07",
+   "start": "09:00",
+   "end": "09:40",
+   "room": "Texas Ballroom",
+   "chairs": "Ayesha Abdeen, MD and R. Michael Meneghini, MD, Moderators",
+   "description": null
+  },
+  {
+   "id": "symposium-v",
+   "code": "Symposium V",
+   "title": "The Arthroplasty State of the Union – Reimbursement, Reform, and the Fight for Our Future",
+   "type": "Symposium",
+   "trackIds": [
+    "k6"
+   ],
+   "day": "2026-11-07",
+   "start": "12:55",
+   "end": "13:55",
+   "room": "Texas Ballroom",
+   "chairs": "Michael P. Bolognesi, MD, Moderator",
+   "description": "The Centers for Medicare and Medicaid Services (CMS) released the 2027 Medicare Physician Fee Schedule Proposed Rule in summer 2026, proposing a sharp 20% decrease in reimbursement for THA and TKA. CMS stated the American Medical Association Relative Value Scale Update Committee (RUC) did not go far enough in their cuts, and the new values better reflect modern medical practice and support the administration’s goal of shifting from sick care to health care. AAHKS members have rightfully raised significant concerns regarding how steep cuts will affect access to quality arthroplasty care. CMS has also announced CJR-X, a new mandatory bundled payment program for TJA that will significantly impact all hospitals and surgeons beginning in 2027. Together with TEAMS, these programs …"
+  },
+  {
+   "id": "session-5",
+   "code": "Session Five",
+   "title": "Health Policy",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k6"
+   ],
+   "day": "2026-11-07",
+   "start": "13:55",
+   "end": "14:35",
+   "room": "Texas Ballroom",
+   "chairs": "Anna R. Cohen-Rosenblum, MD, MSc and Adam J. Rana, MD, Moderators",
+   "description": null
+  },
+  {
+   "id": "awards",
+   "code": "Awards",
+   "title": "AAHKS Awards",
+   "type": "Awards",
+   "trackIds": [],
+   "day": "2026-11-07",
+   "start": "14:35",
+   "end": "15:28",
+   "room": "Texas Ballroom",
+   "chairs": null,
+   "description": null
+  },
+  {
+   "id": "symposium-vi",
+   "code": "Symposium VI",
+   "title": "Optimizing Your Primary Arthroplasty Approach: Five Surgical Videos to Improve Hip and Knee Outcomes",
+   "type": "Symposium",
+   "trackIds": [
+    "k3",
+    "k1"
+   ],
+   "day": "2026-11-07",
+   "start": "15:48",
+   "end": "16:48",
+   "room": "Texas Ballroom",
+   "chairs": "Ran Schwarzkopf, MD, MSc, Moderator",
+   "description": "Surgical approach selection in primary total hip and knee arthroplasty remains a key determinant of early recovery, complications and reproducibility. While multiple approaches are widely used, there is significant variability in execution, efficiency and outcomes. This video-based symposium will present five high-yield surgical approaches—table-based direct anterior, off-table direct anterior, posterior/STAR for total hip arthroplasty, and medial parapatellar and sub-vastus approaches for total knee arthroplasty. Each case will focus on technical pearls, common pitfalls and reproducible strategies to improve efficiency, soft tissue handling and component positioning. Faculty will highlight practical modifications that can immediately enhance surgeon performance regardless of practice setting."
+  },
+  {
+   "id": "session-6",
+   "code": "Session Six",
+   "title": "Primary Hip",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k3"
+   ],
+   "day": "2026-11-07",
+   "start": "16:48",
+   "end": "18:30",
+   "room": "Texas Ballroom",
+   "chairs": "Chad A. Krueger, MD and Sara S. Wallace, MD, MPH, Moderators",
+   "description": null
+  },
+  {
+   "id": "session-7",
+   "code": "Session Seven",
+   "title": "Revision Hip",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k4"
+   ],
+   "day": "2026-11-08",
+   "start": "07:35",
+   "end": "08:21",
+   "room": "Texas Ballroom",
+   "chairs": "Joshua C. Rozell, MD and Elizabeth B. Gausden, MD, MPH, Moderators",
+   "description": null
+  },
+  {
+   "id": "symposium-vii",
+   "code": "Symposium VII",
+   "title": "Compartmental Solutions: Tailoring the Fix to the Anatomy",
+   "type": "Symposium",
+   "trackIds": [
+    "k1"
+   ],
+   "day": "2026-11-08",
+   "start": "08:21",
+   "end": "09:21",
+   "room": "Texas Ballroom",
+   "chairs": "Kevin B. Fricka, MD, Moderator",
+   "description": "Even though total knee arthroplasty (TKA) has excellent long-term success in treating patients with knee osteoarthritis, there still is a reported 10-20% dissatisfaction rate. The compartmentalist approach to knee arthroplasty views the knee as three distinct compartments and replaces only the symptomatic and arthritic compartment. Partial knee arthroplasty (PKA) is associated with more normal knee kinematics, better range of motion, better functional recovery, a medically safer surgery, and better patient satisfaction with only a slight decrease in survivorship. Occasionally this approach fails over time and partial knee replacement may require a conversion to a TKA. This symposium will cover the tips and techniques for partial knee arthroplasty and if these fail, tips and techniques for conversion to a TKA."
+  },
+  {
+   "id": "session-8",
+   "code": "Session Eight",
+   "title": "Infection",
+   "type": "Scientific Session",
+   "trackIds": [
+    "k5"
+   ],
+   "day": "2026-11-08",
+   "start": "09:21",
+   "end": "11:09",
+   "room": "Texas Ballroom",
+   "chairs": "Leonard T. Buller, MD and Rafael J. Sierra, MD, Moderators",
+   "description": null
+  },
+  {
+   "id": "symposium-viii",
+   "code": "Symposium VIII",
+   "title": "PJI Controversies: Winning Tough Cases Without Making the Wrong Move",
+   "type": "Symposium",
+   "trackIds": [
+    "k5"
+   ],
+   "day": "2026-11-08",
+   "start": "11:09",
+   "end": "12:09",
+   "room": "Texas Ballroom",
+   "chairs": "Antonia F. Chen, MD, MBA, Moderator",
+   "description": "Periprosthetic joint infection remains one of the most devastating problems in hip and knee arthroplasty, yet many of the most difficult treatment decisions occur in gray zones where standard algorithms offer limited help. Most arthroplasty surgeons understand the classic options of DAIR, one-stage exchange, two-stage exchange, chronic suppression and salvage. The challenge is knowing what to do when the patient does not fit neatly into any one box. This video-based symposium is designed for practicing arthroplasty surgeons who treat PJI in the real world and need practical, evidence-informed guidance for challenging situations. Rather than reviewing basic definitions/indications, the session will focus on highstakes decisions that change outcomes: when DAIR is still reasonable despite borderline timing or symptom duration; how surgeons …"
+  }
+ ],
+ "talks": [
+  {
+   "id": "symposium-i-1",
+   "sessionId": "symposium-i",
+   "number": null,
+   "title": "Out-of-Scrubs AI: Clinic-Based Tools, Patient Engagement, and Patient-Facing Technology",
+   "presenter": "William J. Long, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T15:05",
+   "end": "2026-11-06T15:17",
+   "abstract": null
+  },
+  {
+   "id": "symposium-i-2",
+   "sessionId": "symposium-i",
+   "number": null,
+   "title": "In-the-OR AI and Technology: Digital Surgery, Prediction and Personalized Arthroplasty",
+   "presenter": "Sebastien Lustig, MD, PhD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T15:17",
+   "end": "2026-11-06T15:29",
+   "abstract": null
+  },
+  {
+   "id": "symposium-i-3",
+   "sessionId": "symposium-i",
+   "number": null,
+   "title": "AI in Education and Research: Advancing Knowledge, Training and Evidence Generation",
+   "presenter": "Fares S. Haddad, MD, FRCS (ORTHO)",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T15:29",
+   "end": "2026-11-06T15:41",
+   "abstract": null
+  },
+  {
+   "id": "symposium-i-4",
+   "sessionId": "symposium-i",
+   "number": null,
+   "title": "The Connected Arthroplasty Episode: AI-Driven Pre-Operative Optimization, Authorization and Billing",
+   "presenter": "Charles A. DeCook, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T15:41",
+   "end": "2026-11-06T15:53",
+   "abstract": null
+  },
+  {
+   "id": "p1",
+   "sessionId": "session-1",
+   "number": "Paper #1",
+   "title": "AI-Enhanced Gait Analysis Tool Shows Long-Leg Alignment X-Rays May Not Show True Knee Alignment",
+   "presenter": "Jeffrey A. Geller, MD",
+   "place": "New York, New York",
+   "authors": [
+    "Jaden Queen",
+    "Jason J. Peres da Silva",
+    "Jeffrey A. Geller",
+    "John Ferrara",
+    "Lauren Burgett"
+   ],
+   "start": "2026-11-06T16:05",
+   "end": "2026-11-06T16:11",
+   "abstract": "Introduction: Long-leg alignment (LLA) radiographs have been the gold-standard for measuring coronal plane alignment for knee arthroplasty (KA) planning. However, evidence suggests that knee alignment often differs between standing and walking. These differences may cause planning errors, as LLA films only characterize static alignment. This study compared preoperative, radiographic, static hip-knee-ankle-angle (s-HKAA) to dynamic hip-knee-ankle-angle (d-HKAA) from an artificial intelligence-enhanced gait analysis tool to determine if LLA radiographs should indeed be the planning model in KA. We hypothesized that coronal deformity would be exacerbated during gait. Methods: After IRB approval, 60 pre-KA patients were prospectively enrolled. Preoperative bilateral knee alignment was assessed using LLA radiographs (s-HKAA) and video-based gait analysis (d-HKAA) for a total of 81 varus and 39 valgus …"
+  },
+  {
+   "id": "p2",
+   "sessionId": "session-1",
+   "number": "Paper #2",
+   "title": "The Sagittal Plane Alignment of the Knee (SPAK) Classification. A New Phenotypic Framework",
+   "presenter": "Samuel J. MacDessi, FRACS",
+   "place": "Sydney, Australia",
+   "authors": [
+    "Darren Chen",
+    "Filippo Leggieri",
+    "Jil A. Wood",
+    "Natasha Sergis",
+    "Samuel J. Grant",
+    "Samuel J. MacDessi"
+   ],
+   "start": "2026-11-06T16:11",
+   "end": "2026-11-06T16:17",
+   "abstract": "Introduction: Sagittal plane alignment influences stability and kinematics in total knee arthroplasty (TKA) yet lacks a pragmatic phenotypic framework. This study introduces the Sagittal Plane Alignment of the Knee (SPAK) classification, integrating medial contact point (MCP) and medial tibial slope (MTS) to characterize sagittal tibiofemoral morphology. Methods: Sagittal alignment was prospectively analyzed in 309 knees undergoing robotic-assisted TKA. Robotic-assisted MCP was measured at 90°, 45°, and 0°, and MTS was measured using computed tomography. MCP at 90° (mean 62.1%; SD 5.3%) and MTS (median 6.1°; IQR 4°8.5°) were used to define nine SPAK phenotypes. Validation analyses assessed changes in SPAK type following functionally-aligned (FA) TKA, differences in 0-90° MCP according to SPAK type, and differences in sagittal laxity at 90° …"
+  },
+  {
+   "id": "p3",
+   "sessionId": "session-1",
+   "number": "Paper #3",
+   "title": "Kinematically Aligned TKA Shows Equivalent 13-Year Survivorship: A Combined Registry Analysis",
+   "presenter": "Andrew Fraval, MBBS, MPH, FRACS",
+   "place": "Melbourne, Australia",
+   "authors": [
+    "Andrew Fraval",
+    "Chris Wall",
+    "Dirk Van Bavel",
+    "Mei Lin Tay",
+    "Michael J. McAuliffe",
+    "Shumirai Mushangwe",
+    "Simon W. Young"
+   ],
+   "start": "2026-11-06T16:17",
+   "end": "2026-11-06T16:23",
+   "abstract": "Introduction: Kinematic alignment (KA) using patient-specific instrumentation (PSI) has been proposed as an alternative to mechanical alignment in total knee arthroplasty (TKA), but long-term comparative survivorship data remain limited. This study aimed to compare long-term revision risk following KA-PSI TKA with other TKA of the same implant design. Methods: We performed a registry-based cohort study using data from the Australian Orthopaedic Association National Joint Replacement Registry and the New Zealand Joint Registry. All primary cruciate retaining (CR) Triathlon TKA performed for osteoarthritis between January 1, 2011 and Dec. 31, 2013 were included with follow-up to Dec. 31, 2024. KA-PSI TKA were compared with all other CR Triathlon TKA implanted using conventional or computer-assisted techniques. The primary outcome was cumulative percent …"
+  },
+  {
+   "id": "p4",
+   "sessionId": "session-1",
+   "number": "Paper #4",
+   "title": "Is Tibial Joint Line Parallel To Ground After TKA? A Dynamic Test of Kinematic-Alignment Assumption",
+   "presenter": "Karan Goswami, MD, PhD",
+   "place": "Philadelphia, Pennsylvania",
+   "authors": [
+    "Carmelo Burgio",
+    "David J. Mayman",
+    "Eytan M. Debbi",
+    "Fernando J. Quevedo Gonzalez",
+    "Karan Goswami",
+    "Karlos Zepeda"
+   ],
+   "start": "2026-11-06T16:23",
+   "end": "2026-11-06T16:29",
+   "abstract": "Introduction: TKA planning relies on static hip-knee-ankle (HKA) alignment and CPAK phenotyping from standing radiographs, yet modern alignment strategies require understanding of the reconstructed limb during function. Kinematic alignment justifies accepting native joint-line obliquity(JLO) by assuming the tibial joint line is parallel to the ground during gait. However, this assumption has not been verified. Recent biomechanical work shows dynamic coronal alignment diverges from radiographic HKA, and varies with knee flexion intraoperatively. This study tested the parallel-to-ground assumption directly and characterized dynamic tibial JLO across stance after TKA. Methods: Twenty-seven patients at 1-year after primary TKA underwent biplanar-EOS imaging and motion capture during level walking. Implant components were registered to motion markers on postoperative radiographs. Femur and tibia were modeled as …"
+  },
+  {
+   "id": "p5",
+   "sessionId": "session-1",
+   "number": "Paper #5",
+   "title": "A Novel Nerve Selective Therapy is Superior to Intraarticular Corticosteroid for Knee Osteoarthritis",
+   "presenter": "Yogesh Mittal, MD",
+   "place": "Tulsa, Oklahoma",
+   "authors": [
+    "Matthew Higgs",
+    "Robert J. Yong",
+    "Vincent E. Rampersaud",
+    "David Provenzano",
+    "Paul C. Pappademos",
+    "Casey Wagner",
+    "Sameer Ahmed",
+    "Ajay Antony",
+    "Douglas Beall",
+    "Ramana Naidu",
+    "Maxim Eckmann",
+    "Josh Ferrell",
+    "Yogesh Mittal"
+   ],
+   "start": "2026-11-06T16:39",
+   "end": "2026-11-06T16:45",
+   "abstract": "Introduction: Intraarticular corticosteroids injections (IACS) are used for management of symptomatic osteoarthritis of the knee (OAK) but are associated with short-term relief and accelerated cartilage damage. BXT-786 (ReneurxTM), a novel, nerve-selective biomaterial administered adjacent to nerve branches of the knee joint for prolonged analgesia, is a potential alternative to IACS. Methods: A multi-center, randomized controlled trial investigated the use of BXT-786 compared to IACS in 265 subjects with OAK (23.7% Kellgren-Lawrence [KL] stage-2, 43.0% KL-3, and 33.3% KL-4), (ClinicalTrials. gov ID: NCT06700109). The study evaluated the safety and effectiveness of BXT-786 and the treatment impact on pain and function at 6 months follow-up. Outcomes were Numerical Rating Scale (NRS) pain and Knee Injury and Osteoarthritis Outcome Sores, Joint Replacement (KOOS, …"
+  },
+  {
+   "id": "p6",
+   "sessionId": "session-1",
+   "number": "Paper #6",
+   "title": "Meniscal Root Tears: Medial Unicompartmental Knee Arthroplasty vs. Meniscal Root Repairy",
+   "presenter": "Kyle G. Alpaugh, MD",
+   "place": "Boston, Massachusetts",
+   "authors": [
+    "Christopher M. Melnic",
+    "Donnell L. Williams",
+    "Hany S. Bedair",
+    "Kyle G. Alpaugh",
+    "Majd Marrache",
+    "Rohan Singh",
+    "Timothy Matthews"
+   ],
+   "start": "2026-11-06T16:45",
+   "end": "2026-11-06T16:51",
+   "abstract": "Introduction: The use of medial unicompartmental knee arthroplasty (UKA) for management of symptomatic meniscal root tears with isolated pre-existing osteoarthritis is underexplored. Conversely, appropriately selected patients undergoing meniscal root repair demonstrate variable healing rates and endure a substantial rehabilitation burden. Medial UKA may be a reasonable management option for those unlikely to substantially benefit from root repair. This study compared patient-reported outcome measures (PROMs) and complication rates between patients who underwent medial meniscus root repair vs. medial UKA. Methods: Patients ≥55 years diagnosed with a medial meniscal root tear were retrospectively identified from a multi-institutional registry. Imaging and operative reports were reviewed to identify patients who underwent medial meniscus root repair or UKA. Fifty-four root repair patients were matched 1:1 …"
+  },
+  {
+   "id": "p7",
+   "sessionId": "session-1",
+   "number": "Paper #7",
+   "title": "Slower Preoperative Gait Speed Predicts Achievement of Clinically Relevant PROM Thresholds After TKA",
+   "presenter": "John B. Meding, MD",
+   "place": "Indianapolis, Indiana",
+   "authors": [
+    "Evan R. Deckard",
+    "John B. Meding",
+    "R. Michael Meneghini"
+   ],
+   "start": "2026-11-06T16:51",
+   "end": "2026-11-06T16:57",
+   "abstract": "Introduction: Patient-reported outcome measures (PROMs) are increasingly used to define meaningful improvement after total knee arthroplasty (TKA). Prior work suggests patients with worse preoperative status may achieve greater improvement in PROMs. Gait parameters are objective markers of knee function, but associations with PROMs after TKA are not well established. This study evaluated whether clinical variables or gait parameters, particularly gait speed, predict achievement of clinically relevant PROM thresholds after TKA. Methods: Forty patients undergoing primary TKA were prospectively enrolled and underwent preoperative and postoperative three-dimensional level-ground walking gait analysis using infrared motion capture. Fifteen demographic variables, comorbidities, potential covariates, and 16 gait parameters including gait speed were evaluated. Multivariable logistic regression analyses identified predictors of achievement of clinically relevant thresholds …"
+  },
+  {
+   "id": "p8",
+   "sessionId": "session-1",
+   "number": "Paper #8",
+   "title": "Comparing Time to Meaningful Recovery After Unicompartmental vs. Total Knee Arthroplasty",
+   "presenter": "Christopher M. Melnic, MD",
+   "place": "Boston, Massachusetts",
+   "authors": [
+    "Christopher M. Melnic",
+    "Donnell L. Williams",
+    "Hany S. Bedair",
+    "Olivia Bono",
+    "Rohan Singh",
+    "Zainab Ibrahim"
+   ],
+   "start": "2026-11-06T16:57",
+   "end": "2026-11-06T17:03",
+   "abstract": "Introduction: Unicompartmental knee arthroplasty (UKA) is associated with faster early recovery than total knee arthroplasty (TKA). However, whether these differences are clinically meaningful – as measured by the minimal clinically important difference (MCID) – remains unclear. This study aimed to compare the proportion of patients achieving the MCID and the time-to-MCID between procedures. We also sought to compare complication rates between groups. Methods: This study used a propensity-matched, retrospective cohort design based on data from a multi-institutional database (2016-2025) of adults undergoing UKA or TKA with minimum two years of follow-up. Patients were matched 1:5 (UKA:TKA) on age, sex, body mass index, Charlson Comorbidity Index, and American Society of Anesthesiologists classification. Distribution-based MCIDs were calculated for the Knee Injury and …"
+  },
+  {
+   "id": "symposium-ii-1",
+   "sessionId": "symposium-ii",
+   "number": null,
+   "title": "Early Career: Starting Right—How to Choose the Right Practice, Avoid Common Mistakes and Find the Right Partners",
+   "presenter": "Anna R. Cohen-Rosenblum, MD, MSc",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T17:13",
+   "end": "2026-11-06T17:25",
+   "abstract": null
+  },
+  {
+   "id": "symposium-ii-2",
+   "sessionId": "symposium-ii",
+   "number": null,
+   "title": "Mid-Career: Stay, Stretch or Switch? Knowing When to Adapt, Recommit or Make a Change",
+   "presenter": "R. Michael Meneghini, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T17:25",
+   "end": "2026-11-06T17:37",
+   "abstract": null
+  },
+  {
+   "id": "symposium-ii-3",
+   "sessionId": "symposium-ii",
+   "number": null,
+   "title": "Late Career: Slowing Down with Intention—Retirement Timing, Identity and Joy After Practice",
+   "presenter": "David G. Lewallen, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T17:37",
+   "end": "2026-11-06T17:49",
+   "abstract": null
+  },
+  {
+   "id": "symposium-ii-4",
+   "sessionId": "symposium-ii",
+   "number": null,
+   "title": "Protecting the Surgeon: Mental Health, Burnout Prevention and Occupational Health Across the Career Marathon",
+   "presenter": "Victor H. Hernandez, MD, MS",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-06T17:49",
+   "end": "2026-11-06T18:01",
+   "abstract": null
+  },
+  {
+   "id": "p9",
+   "sessionId": "session-2",
+   "number": "Paper #9",
+   "title": "Robotic Assistance Reduces Cognitive Load During Arthroplasty: A Real-Time Brain Imaging Study",
+   "presenter": "Flaminia Ronca, PhD",
+   "place": "London, England",
+   "authors": [
+    "Fares S. Haddad",
+    "FRCS (ORTHO)",
+    "Flaminia Ronca",
+    "Natalia Asemota-Lopez",
+    "Uzair Hakim"
+   ],
+   "start": "2026-11-06T18:13",
+   "end": "2026-11-06T18:19",
+   "abstract": "Introduction: Orthopaedic surgery poses a significant mental and physical burden on the surgeon, leading to high rates of burnout, occupational fatigue and musculoskeletal complaints. Intraoperative stress carries well-established consequences for technical performance, decision-making, and team communication, posing implications for surgeon wellbeing and patient safety. Robotic assistance is posited to reduce intraoperative demand, although this is yet to be measured objectively. This study aimed to assess whether robotic surgery reduces cognitive load on the lead surgeon, through intra-operative brain activity and physiological monitoring. Methods: Seven experienced orthopaedic surgeons performed conventional and robotic-assisted total hip and knee arthroplasty (17 conventional, 30 robotic). Brain activity was monitored on the lead surgeon of each case using 48-channel functional Near-Infrared Spectroscopy (Artinis Brite MkII) covering …"
+  },
+  {
+   "id": "p10",
+   "sessionId": "session-2",
+   "number": "Paper #10",
+   "title": "Reducing Clinician Messaging Burden with Autonomous Surgeon-Specific AI in Total Joint Arthroplasty",
+   "presenter": "Kerry S. Hale, MD",
+   "place": "Helena, Montana",
+   "authors": [
+    "Andrew Ehmke",
+    "Connor A. King",
+    "James Raley",
+    "Joshua A. Bell",
+    "Justin M. LaReau",
+    "Kerry S. Hale",
+    "Omar A. Behery",
+    "Paul B. Jacob",
+    "Thomas J. Parisi",
+    "Vasili Karas"
+   ],
+   "start": "2026-11-06T18:19",
+   "end": "2026-11-06T18:25",
+   "abstract": "Introduction: Patient portals generate growing volumes of patient inquiries, burdening clinicians and contributing to workload and burnout. Generative artificial intelligence (AI) can automate responses, but their safety and appropriateness remain uncertain. We conducted the first multi-surgeon validation of autonomous, surgeon-specific AI responses, with each surgeon evaluating the appropriateness of replies sent to their own patients. Methods: In this prospective cohort study, ten fellowship-trained total joint arthroplasty surgeons, all current users of an AI patient-messaging program, graded 110 inquiry-response pairs. For each pair, the AI received a patient inquiry, generated a response from that surgeon's stored treatment preferences, and delivered it to the patient without human involvement. Per surgeon, 100 pairs were randomly sampled from their 500 most recent query-response pairs, …"
+  },
+  {
+   "id": "p11",
+   "sessionId": "session-2",
+   "number": "Paper #11",
+   "title": "The Hidden Cost of Protection: Surgical Helmets Expose Arthroplasty Surgeons to High CO2 Levels",
+   "presenter": "Ajay Premkumar, MD, MPH",
+   "place": "Atlanta, Georgia",
+   "authors": [
+    "Ajay Premkumar",
+    "Ashish Chowdary",
+    "Brian Muffly",
+    "Greg A. Erens",
+    "Jacob M. Wilson",
+    "Jennifer Culley",
+    "Marisa Brito",
+    "Nigam Sheth",
+    "Max McCall",
+    "Omar Syed",
+    "R. John Dougall"
+   ],
+   "start": "2026-11-06T18:25",
+   "end": "2026-11-06T18:31",
+   "abstract": "Introduction: Surgical helmet systems are widely used in hip and knee arthroplasty as personal protective equipment. Unlike Charnley's original body exhaust suit, which used negative-pressure suction to actively remove contaminated air, contemporary positive-pressure helmets circulate filtered air without a dedicated pathway for active removal of exhaled gases. Intra-helmet carbon dioxide (CO²) accumulation in modern systems remains poorly quantified. We hypothesized that intra-helmet CO² would frequently exceed 2,500 ppm, a threshold linked to cognitive performance changes. Methods: This single-center prospective observational study measured real-time intra-helmet CO² during 132 hip and knee arthroplasties performed by 9 surgeons, with each surgeon trialing multiple different helmet systems for the study. Outcomes included case-level mean, median, and peak CO² and percentage of hood time ≥2,500 …"
+  },
+  {
+   "id": "p12",
+   "sessionId": "session-3",
+   "number": "Paper #12",
+   "title": "Beyond Nickel in Painful TKA: Evidence of Multi-Material Hypersensitivities in 13,453 Patients",
+   "presenter": "Joshua J. Jacobs, MD",
+   "place": "Chicago, Illinois",
+   "authors": [
+    "Citlali Perez-Leonor",
+    "Joshua J. Jacobs",
+    "Marco S. Caicedo",
+    "Nadim J. Hallab",
+    "Sara Hilali"
+   ],
+   "start": "2026-11-07T07:00",
+   "end": "2026-11-07T07:06",
+   "abstract": "Introduction: Nickel is the most commonly reactive metal identified in painful total knee arthroplasty (TKA) patients evaluated for implant-related hypersensitivity. However, metal-hypersensitivity cannot be adequately characterized as a binary positive vs. negative nickel response given the large spectrum of nickel reactivity potency and frequent concomitant sensitivities to other orthopedic biomaterials. We hypothesized that an increasing level of nickel-hypersensitivity is associated with other distinct multi-material hypersensitivity phenotypes. Methods: A retrospective study was performed using a blinded de-identified database of 13,453 painful TKA patients referred for in vitro lymphocyte metal sensitivity testing between 2011- 2025. Nickel-hypersensitivity was categorized by the highest stimulation index (SI) observed: reactive (SI>4), highly-reactive (SI>8), and extremely-reactive (SI>15). Associations between nickel-reactivity, sex, and concomitant biomaterial sensitivity scores were …"
+  },
+  {
+   "id": "p13",
+   "sessionId": "session-3",
+   "number": "Paper #13",
+   "title": "The Optimal Time Interval Between Staged Bilateral Total Knee Arthroplasty Procedures",
+   "presenter": "Nathanael D. Heckmann, MD",
+   "place": "Los Angeles, California",
+   "authors": [
+    "Jay R. Lieberman",
+    "Matthew Orringer",
+    "Matthew A. Lim",
+    "Nathanael D. Heckmann",
+    "Pranit Kumaran",
+    "Ryan Palmer",
+    "Sahil S. Telang"
+   ],
+   "start": "2026-11-07T07:06",
+   "end": "2026-11-07T07:12",
+   "abstract": "Introduction: Simultaneous bilateral total knee arthroplasty (TKA) is associated with an increased risk of postoperative complications. To mitigate this risk, arthroplasty surgeons often stage procedures, though the optimal time interval between surgeries remains unknown. This study sought to identify the minimum interprocedural interval at which the risk of complications decreases. Methods: A national healthcare database was queried to identify adult patients undergoing primary elective TKA from 2016-2023. Patients who underwent bilateral TKAs within one year were subsequently identified. Multivariable logistic regression with restricted cubic splines (RCS) modeled the relationship between the procedure interval (in weeks) and the 90-day risk of postoperative complications, including major adverse events (myocardial infarction, stroke, or mortality), and venous thromboembolism (VTE). The minimum interprocedural interval between …"
+  },
+  {
+   "id": "p14",
+   "sessionId": "session-3",
+   "number": "Paper #14",
+   "title": "Evaluating the Impact of Suzetrigine on Opioid Prescribing Patterns in Total Knee Arthroplasty",
+   "presenter": "Vinod Dasa, MD",
+   "place": "New Orleans, Louisiana",
+   "authors": [
+    "Ann M. Menzie",
+    "Jaideep Mehta",
+    "Kanun Pokharel",
+    "Nicole R. Villemarette-Pittman",
+    "Sakshi Sharma",
+    "Vinod Dasa"
+   ],
+   "start": "2026-11-07T07:12",
+   "end": "2026-11-07T07:18",
+   "abstract": "Introduction: Total knee arthroplasty (TKA) is a common orthopedic procedure associated with substantial postoperative pain that has traditionally been managed with opioids. Concerns about opioid-related adverse events and dependence have increased the use of multimodal pain management strategies. This study evaluated the impact of Suzetrigine (SUZ) adoption on post-discharge opioid prescribing patterns among TKA patients. Methods: This retrospective, observational cohort study evaluated adults undergoing primary, unilateral TKA using a de-identified dataset linking Ochsner Health electronic health records with administrative claims. Ochsner Health uses a meds-to-beds program for filling discharge prescriptions to maximize medication access. Index was defined as hospital discharge. Inclusion criteria included 6 months pre-index baseline data, and ≥30 days follow-up. The SUZ cohort included patients prescribed standard of …"
+  },
+  {
+   "id": "p15",
+   "sessionId": "session-3",
+   "number": "Paper #15",
+   "title": "Addition of Suzetrigine to a Multimodal Pain Pathway Reduces Opioid Use In Total Knee Arthroplasty",
+   "presenter": "Scott T. Ball, MD",
+   "place": "San Diego, California",
+   "authors": [
+    "Abdullah Alnaqib",
+    "Benyamin Dadpey",
+    "Eknoor Sandhu",
+    "Kevin Y. Zhu",
+    "Mohammad Khuroo",
+    "Phong Ngo",
+    "Scott T. Ball"
+   ],
+   "start": "2026-11-07T07:18",
+   "end": "2026-11-07T07:24",
+   "abstract": "Introduction: Post-operative pain management following total knee arthroplasty (TKA) remains a challenge. Suzetrigine (Journavx) is a novel, non-opioid analgesic approved by the FDA in 2025 for acute pain in adults. Unlike opioids, suzetrigine works exclusively on the peripheral nervous system by blocking sodium channels involved in pain transmission rather than acting on opioid receptors thereby avoiding the opioid side effects of addiction, respiratory suppression and constipation. The objective of this study was to determine the efficacy of suzetrigine in patients undergoing TKA. Methods: A retrospective study was conducted on 255 patients undergoing primary TKA between April 2025 and April 2026. Patients were divided into two groups; the standard multimodal group minus suzetrigine (MM-S, n=184) and multimodal plus suzetrigine (MM+S, n=71). …"
+  },
+  {
+   "id": "p16",
+   "sessionId": "session-3",
+   "number": "Paper #16",
+   "title": "Antibiotic Prophylaxis Through Wound Closure May Be Sufficient After Primary Total Knee Arthroplasty",
+   "presenter": "Alisina Shahi, MD, PhD",
+   "place": "Houston, Texas",
+   "authors": [
+    "Adam M. Freedhand",
+    "Ali Oliashirazi",
+    "Alisina Shahi",
+    "David Rodriguez-Quintana",
+    "Robert Frangie"
+   ],
+   "start": "2026-11-07T07:24",
+   "end": "2026-11-07T07:30",
+   "abstract": "Introduction: Extended postoperative antibiotic prophylaxis remains common after primary total knee arthroplasty (TKA), despite growing emphasis on antimicrobial stewardship. Whether antibiotics need to be continued beyond wound closure to reduce periprosthetic joint infection (PJI) risk remains unclear. We hypothesized that discontinuing prophylactic antibiotics at wound closure would not increase 90-day PJI risk after primary TKA. Methods: A retrospective comparative cohort study was performed of 5,680 primary TKAs at a single institution. Twelve patients receiving antibiotics for nonstandard indications were excluded, yielding 5,668 patients: 2,715 in the wound-closure cohort and 2,953 in the postoperative-dose cohort. The primary outcome was PJI within 90 days. Secondary outcomes included superficial surgical site infection, readmission, and antibiotic-related complications. Cohorts were compared using relative risk with …"
+  },
+  {
+   "id": "symposium-iii-1",
+   "sessionId": "symposium-iii",
+   "number": null,
+   "title": "Exposure to the Stiff/Multiply Operated Knee",
+   "presenter": "Elizabeth B. Gausden, MD, MPH",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T07:40",
+   "end": "2026-11-07T07:50",
+   "abstract": null
+  },
+  {
+   "id": "symposium-iii-2",
+   "sessionId": "symposium-iii",
+   "number": null,
+   "title": "How to Balance Your Revision TKA",
+   "presenter": "Jeremy M. Gililland, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T07:50",
+   "end": "2026-11-07T08:00",
+   "abstract": null
+  },
+  {
+   "id": "symposium-iii-3",
+   "sessionId": "symposium-iii",
+   "number": null,
+   "title": "Obtaining Zone 2 Fixation and Stem Choice",
+   "presenter": "Joshua C. Rozell, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T08:00",
+   "end": "2026-11-07T08:10",
+   "abstract": null
+  },
+  {
+   "id": "symposium-iii-4",
+   "sessionId": "symposium-iii",
+   "number": null,
+   "title": "Obtaining Zone 3 Fixation Beyond Simple Stem",
+   "presenter": "Nicholas A. Bedard, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T08:10",
+   "end": "2026-11-07T08:20",
+   "abstract": null
+  },
+  {
+   "id": "symposium-iii-5",
+   "sessionId": "symposium-iii",
+   "number": null,
+   "title": "Extensor Mechanism: Lateral Release to Reconstruction",
+   "presenter": "Cory G. Couch, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T08:20",
+   "end": "2026-11-07T08:30",
+   "abstract": null
+  },
+  {
+   "id": "p17",
+   "sessionId": "session-4",
+   "number": "Paper #17",
+   "title": "Tibial Metaphyseal Cones Associated with Decreased Re-Revision and Reoperation After Revision TKA",
+   "presenter": "Leonard T. Buller, MD",
+   "place": "Indianapolis, Indiana",
+   "authors": [
+    "Evan R. Deckard",
+    "Kevin A. Sonn",
+    "Leonard T. Buller",
+    "MacKenzie Molina",
+    "R. Michael Meneghini"
+   ],
+   "start": "2026-11-07T09:00",
+   "end": "2026-11-07T09:06",
+   "abstract": "Introduction: Tibial metaphyseal cones provide durable biologic fixation for bone loss during revision total knee arthroplasty (rTKA), but their association with patient-reported outcome measures (PROMs) and re-revision rates remains less well-defined. This study compared rTKAs performed with and without metaphyseal tibial cones in terms of outcomes and re-revision rates. Methods: A retrospective cohort study identified 364 rTKAs in which both femoral and tibial components were revised for instability (48%), aseptic loosening (28%), periprosthetic joint infection (PJI) (13.7%), arthrofibrosis (6%), wear/osteolysis (3%), and other reasons (2%). 196 cases without metaphyseal tibial cones were compared with 168 with cones. Mean follow-up was 2.1 years. Outcomes included PROMs and re-revision rates. Univariable and multivariate analyses were performed, with significance set at P≤0.05d. Results: …"
+  },
+  {
+   "id": "p18",
+   "sessionId": "session-4",
+   "number": "Paper #18",
+   "title": "Robotic-Assisted vs. Manual Revision Total Knee Arthroplasty: A Matched Cohort Study",
+   "presenter": "Alexander T. Caughran, MD",
+   "place": "Huntington, West Virginia",
+   "authors": [
+    "Alexander T. Caughran",
+    "Jonathan R. Danoff",
+    "Matthew Bullock"
+   ],
+   "start": "2026-11-07T09:06",
+   "end": "2026-11-07T09:12",
+   "abstract": "Introduction: Robotic assistance has been increasingly utilized in revision total knee arthroplasty (rTKA) as a potential adjunct to assist with component positioning, gap assessment, and restoration of anatomic parameters. However, comparative clinical evidence in the aseptic revision setting remains limited. The purpose of this study was to compare functional, radiographic, implant construct, and short-term survivorship outcomes between conventional manual rTKA and robotic-assisted revision TKA (rarTKA). Methods: We conducted a retrospective multicenter cohort study of 186 patients undergoing aseptic rTKA (112 conventional, 74 robotic-assisted) performed by three fellowship-trained surgeons at two academic centers. Mean follow-up was 2.4 ± 1.8 years. Propensity score matching based on age, sex, body mass index, ASA classification, and revision indication yielded 74 matched pairs. The primary …"
+  },
+  {
+   "id": "p19",
+   "sessionId": "session-4",
+   "number": "Paper #19",
+   "title": "The Good, Bad, and Ugly: A Treatment-Oriented Classification System for Extensor Mechanism Failure",
+   "presenter": "Cory G. Couch, MD",
+   "place": "Houston, Texas",
+   "authors": [
+    "Corey F. Hryc",
+    "Cory G. Couch",
+    "Drake G. Lebrun",
+    "Gregory W. Stocks",
+    "Justin O. Aflatooni",
+    "Mark Brinker",
+    "Ugonna N. Ihekweazu"
+   ],
+   "start": "2026-11-07T09:12",
+   "end": "2026-11-07T09:18",
+   "abstract": "Introduction: Extensor mechanism failure following total knee arthroplasty (TKA) is a rare but devastating complication associated with substantial morbidity and reconstructive complexity. Existing classification systems inadequately account for reconstructive burden and surgical decision-making. Therefore, this study evaluated the inter-rater reliability of the novel treatment-oriented CHAPELS classification system for extensor mechanism pathology following TKA. Methods: Twenty extensor mechanism failure cases following primary or revision TKA were retrospectively identified from outside institutions and deidentified and blinded prior to review. Four fellowship-trained arthroplasty surgeons independently evaluated all cases using the seven-domain CHAPELS classification system incorporating Chronicity, Host status, Active infection, Prosthesis status, Extensor mechanism surgery history, Location, and Soft tissue envelope. Domain scores generated a cumulative severity score categorized as Good (0–2), Bad …"
+  },
+  {
+   "id": "p20",
+   "sessionId": "session-4",
+   "number": "Paper #20",
+   "title": "Bearing Constraint and Risk of Re-Revision after Revision TKA: An AJRR Analysis",
+   "presenter": "Vishal Hegde, MD",
+   "place": "San Francisco, California",
+   "authors": [
+    "Connor Riley",
+    "Derek F. Amanatullah",
+    "James I. Huddleston",
+    "Ryland Kagan",
+    "Vishal Hegde"
+   ],
+   "start": "2026-11-07T09:18",
+   "end": "2026-11-07T09:24",
+   "abstract": "Introduction: Contemporary revision total knee arthroplasty (rTKA) offers a continuum of bearing constraint. Higher constraint may reduce risk of instability but increased stress transfer may also result in mechanical loosening. We utilized the American Joint Replacement Registry (AJRR) to examine risk of re-revision after aseptic rTKA comparing different levels of constraint. Methods: The AJRR was queried for rTKAs in patients ≥65 years from 2012 to 2023, with minimum 1-year follow-up and linkage to CMS claims data. Index revisions for infection were excluded. Cohorts were defined as primary constraint (cruciate retaining, condylar stabilized or posterior stabilized) n=25,291 (52.5%), mid-level constraint (PS-plus) n=2,597 (5.4%), varus-valgus constrained (VVC) n=18,160 (37.7%), and hinge n=2,089 (4.3%). The primary outcome was all-cause re-revision; secondary outcomes were …"
+  },
+  {
+   "id": "p21",
+   "sessionId": "session-4",
+   "number": "Paper #21",
+   "title": "The Indication for Revision TKA Predicts Postoperative Patient Reported Outcomes and Satisfaction",
+   "presenter": "Yale A. Fillingham, MD",
+   "place": "Philadelphia, Pennsylvania",
+   "authors": [
+    "Cristian A. DeSimone",
+    "Eric Tecce",
+    "Jessica H. Leipman",
+    "Mason T. Sellig",
+    "Matthew B. Sherman",
+    "Yale A. Fillingham"
+   ],
+   "start": "2026-11-07T09:24",
+   "end": "2026-11-07T09:30",
+   "abstract": "Introduction: Revision total knee arthroplasty (rTKA) is increasing and carries substantial cost and patient burden. Revision indications vary in etiology and complexity (e.g., infection, loosening, instability, stiffness), yet how patient-reported outcomes differ across the spectrum of indications remains incompletely characterized. We evaluated the association between revision indication and postoperative patient-reported outcomes, satisfaction, and reoperation after rTKA. Methods: We performed a retrospective single-center cohort study of rTKA cases from 2012–2023 across a multi-site academic orthopedic practice. Revision indication was abstracted from an institutional database and categorized into: periprosthetic joint infection (PJI), instability, arthrofibrosis, aseptic loosening, polyethylene wear, malalignment, wound complications, fracture, effusion, patellar resurfacing, extensor mechanism disruption (EMD), and other. Patient-reported outcomes were assessed using KOOS-JR preoperatively and at the latest …"
+  },
+  {
+   "id": "symposium-v-1",
+   "sessionId": "symposium-v",
+   "number": null,
+   "title": "How Did We Get Here? A History of THA and TKA Valuation",
+   "presenter": "Michael P. Bolognesi, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T12:55",
+   "end": "2026-11-07T13:05",
+   "abstract": null
+  },
+  {
+   "id": "symposium-v-2",
+   "sessionId": "symposium-v",
+   "number": null,
+   "title": "CJR-X and the Next Chapter of Medicare Payment Reform",
+   "presenter": "Christian A. Pean, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T13:05",
+   "end": "2026-11-07T13:15",
+   "abstract": null
+  },
+  {
+   "id": "symposium-v-3",
+   "sessionId": "symposium-v",
+   "number": null,
+   "title": "Taking Control: Private Bundles as an Alternative Payment Strategy",
+   "presenter": "David S. Jevsevar, MD, MBA",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T13:15",
+   "end": "2026-11-07T13:25",
+   "abstract": null
+  },
+  {
+   "id": "symposium-v-4",
+   "sessionId": "symposium-v",
+   "number": null,
+   "title": "Fighting for Our Future: The AAHKS Advocacy Task Force in Action",
+   "presenter": "P. Maxwell Courtney, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T13:25",
+   "end": "2026-11-07T13:35",
+   "abstract": null
+  },
+  {
+   "id": "symposium-v-5",
+   "sessionId": "symposium-v",
+   "number": null,
+   "title": "The Legal Landscape: Why Litigation Isn't the Answer and Why Advocacy Matters",
+   "presenter": "James I. Huddleston III, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T13:35",
+   "end": "2026-11-07T13:45",
+   "abstract": null
+  },
+  {
+   "id": "p22",
+   "sessionId": "session-5",
+   "number": "Paper #22",
+   "title": "Optimizing PROM Capture and Performance in Total Hip and Knee Arthroplasty Under CMS Payment Models",
+   "presenter": "Kevin J. Bozic, MD, MBA",
+   "place": "Austin, Texas",
+   "authors": [
+    "Kevin J. Bozic",
+    "Lauren M. Shapiro",
+    "Niels Brinkman",
+    "Prakash Jayakumar",
+    "Rebekah M. Kleinsmith"
+   ],
+   "start": "2026-11-07T13:55",
+   "end": "2026-11-07T14:01",
+   "abstract": "Introduction: Patient-reported outcome performance measures (PRO-PMs) are central to CMS outcome-aligned payment (OAP) initiatives — including the THA/ TKA mandate, CJR-X, and TEAM — which tie payment thresholds to PROM capture rates. Despite their growing regulatory importance, national real-world capture rate data remain limited, particularly following recent OAP introductions. This study defines capture rates up to one year post-arthroplasty and identifies behavioral and organizational factors driving successful PROM implementation. Methods: A mixed-methods evaluation was conducted across 676 U.S. facilities (2021–2024). Quantitative analysis assessed real-world and third-party vendor-able PROM capture rates at baseline, 3 months, and 1 year in adults undergoing THA or TKA. Qualitative analysis involved semi-structured interviews with 18 health system stakeholders, analyzed using the COM-B and Theoretical Domains …"
+  },
+  {
+   "id": "p23",
+   "sessionId": "session-5",
+   "number": "Paper #23",
+   "title": "Five-Year Real Devaluation of Hip and Knee Arthroplasty Work in a Large Independent Practice",
+   "presenter": "David S. Jevsevar, MD, MBA",
+   "place": "Richmond, Virginia",
+   "authors": [
+    "Anthony J. Shaia",
+    "David S. Jevsevar",
+    "Paul M. Werth"
+   ],
+   "start": "2026-11-07T14:01",
+   "end": "2026-11-07T14:07",
+   "abstract": "Introduction: National analyses document sustained inflation-adjusted declines in Medicare reimbursement for hip and knee arthroplasty, while the 2021 Evaluation and Management code revaluation redistributed payments away from surgical services under budget neutrality. Less is known about how these trends manifest at the surgeon level. The purpose of this study was to characterize changes in productivity, reimbursement, and the real inflation-adjusted devaluation of work among hip and knee arthroplasty surgeons at a large independent orthopaedic practice between 2019 and 2024. Methods: Retrospective paired analysis of hip and knee arthroplasty surgeons (n=25) within a 73-surgeon cohort with complete productivity and reimbursement data for full calendar years 2019 and 2024. The 2019 baseline preceded pandemic disruption; 2024 captured cumulative effects of recent payment …"
+  },
+  {
+   "id": "p24",
+   "sessionId": "session-5",
+   "number": "Paper #24",
+   "title": "Total Knee Revisions Cannot Afford to Go Outpatient: Implications of CMS Reimbursement Policies",
+   "presenter": "David N. Kugelman, MD",
+   "place": "Philadelphia, Pennsylvania",
+   "authors": [
+    "Chad A. Krueger",
+    "David N. Kugelman",
+    "Ibaad Khan",
+    "Paul M. Courtney",
+    "Vaidehi Patel"
+   ],
+   "start": "2026-11-07T14:07",
+   "end": "2026-11-07T14:13",
+   "abstract": "Introduction: With CMS's proposal to eliminate revision total knee arthroplasty (rTKA) from the Inpatient Only (IPO) list, the threat of misaligning reimbursement with true costs emerges. Furthermore, current reimbursement structures are indication-blind. The present study aims to analyze rTKA costs across hospital settings and revision indications to understand the impact of these reimbursement policies. Methods: A retrospective analysis of 2,265 rTKA cases performed between 2017 and 2025 at a high-volume institution was conducted. Cases were stratified by hospital setting (tertiary, n=171; community, n=1,955; orthopedic specialty hospital, n=139) and revision indication (periprosthetic joint infection, PJI, n=1155; mechanical complication, n=702; aseptic loosening, n=303; and periprosthetic fracture, PPFx, n=105). Continuous variables were compared using t-tests or Mann–Whitney U tests. Categorical variables were analyzed …"
+  },
+  {
+   "id": "p25",
+   "sessionId": "session-5",
+   "number": "Paper #25",
+   "title": "ENGAGE Arthroplasty: Preliminary Findings of Patient Willingness to Participate in Health Advocacy",
+   "presenter": "Zachary C. Lum, DO",
+   "place": "Sacramento, California",
+   "authors": [
+    "Cesar E. Armas",
+    "Reginald O. Chinweze",
+    "ENGAGE Investigators",
+    "Zachary C. Lum"
+   ],
+   "start": "2026-11-07T14:13",
+   "end": "2026-11-07T14:19",
+   "abstract": "Introduction: Orthopaedic advocacy increasingly influences reimbursement, prior authorization, value-based care, and patient access to musculoskeletal care. Hip and knee arthroplasty patients are a large, high-touch population with direct experience navigating care access, yet their health policy awareness and advocacy willingness remain poorly characterized. ENGAGE Arthroplasty evaluates whether brief patient-facing advocacy education can generate measurable patient engagement around access-sensitive arthroplasty policy issues. Methods: ENGAGE Arthroplasty is an ongoing prospective patient-engagement study of adult hip and knee arthroplasty patients, initiated at a single academic institution with planned multicenter expansion. Patients received a standardized handout or brief surgeon-delivered scripted message addressing four advocacy priorities: prior authorization reform, preservation of value-based care, annual physician inflationary payment update, and prevention of further Medicare cuts to …"
+  },
+  {
+   "id": "p26",
+   "sessionId": "session-5",
+   "number": "Paper #26",
+   "title": "Temporal Trends in Preoperative PROMs Before TKA: Implications for Benchmarking and Value-Based Care",
+   "presenter": "Robert M. Molloy, MD",
+   "place": "Cleveland, Ohio",
+   "authors": [
+    "Chao Zhang",
+    "Dimitri J. Mabarak",
+    "Khaled A. Elmenawi",
+    "Lakshmi S. Gudapati",
+    "Nicolas S. Piuzzi",
+    "Robert M. Molloy",
+    "Shlok V. Patel",
+    "Shujaa T. Khan",
+    "Trevor G. Murray"
+   ],
+   "start": "2026-11-07T14:19",
+   "end": "2026-11-07T14:25",
+   "abstract": "Introduction: Over the past decade, total knee arthroplasty (TKA) has undergone major changes in patient selection, perioperative optimization, and site of care, with rapid migration from inpatient hospitalization to outpatient surgery. These shifts may have changed not only where TKA is performed, but also the level of knee pain and functional limitation at which patients reach surgery. Although prior studies have characterized preoperative PROMs, longer-term trends in baseline pain and function during this period remain incompletely defined. Methods: This study reviewed a prospectively collected cohort of 19,890 primary elective TKAs performed from 2016 to 2024 at a single integrated tertiary health care system. Baseline KOOS Pain, KOOS Physical Function Short Form (PS), KOOS Joint Replacement (JR), and VR12 Mental Component …"
+  },
+  {
+   "id": "award-the-james-a-rand-md-young-inve",
+   "sessionId": "awards",
+   "number": "The James A. Rand, MD, Young Investigator's Award",
+   "title": "Functionally Aligned Vs. Mechanically Aligned Robotic TKA: A Double-Blinded Randomized Trial",
+   "presenter": "Andreas Fontalis, MD, PhD",
+   "place": null,
+   "authors": [
+    "Andreas Fontalis",
+    "Babar Kayani",
+    "Fares S. Haddad",
+    "FRCS (ORTHO)",
+    "Hugo Humphries",
+    "Jenni Tahmassebi",
+    "Sam Oussedik",
+    "Thibault Magrangeas",
+    "Warran Wignadasan"
+   ],
+   "start": "2026-11-07T15:00",
+   "end": "2026-11-07T15:06",
+   "abstract": "Introduction: Functional alignment has gained increasing interest in robotic total knee arthroplasty, although comparative randomized data remain limited. This study compared the clinical and functional outcomes of robotic TKA performed using mechanically aligned (MA) and functionally aligned (FA) techniques. Methods: A prospective double-blinded randomised controlled trial included 100 patients undergoing primary robotic TKA, randomised 1:1 to MA or FA alignment. Patients were assessed at 6 weeks, 6 months, 1 year and 2 years. Outcome measures included Oxford Knee Score (OKS), Forgotten Joint Score (FJS), Visual Analogue Scale (VAS), Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC), Knee Injury and Osteoarthritis Outcome Score (KOOS), and EQ-5D. Perioperative outcomes included surgical time, length of stay, physiotherapy sessions and opioid consumption. Results: Baseline …"
+  },
+  {
+   "id": "award-aahks-surgical-techniques-and-",
+   "sessionId": "awards",
+   "number": "AAHKS Surgical Techniques and Technologies Award",
+   "title": "Cement-in-Cement Re-Revision TKA: Durable Survivorship at Long-Term Follow-Up?",
+   "presenter": "Joshua P. Rainey, MD",
+   "place": null,
+   "authors": [
+    "Charles P. Hannon",
+    "Joshua P. Rainey",
+    "Katherine E. Mallett",
+    "Mason F. Carstens",
+    "Matthew P. Abdel",
+    "Nicholas A. Bedard",
+    "Rafael J. Sierra",
+    "Tad M. Mabry"
+   ],
+   "start": "2026-11-07T15:06",
+   "end": "2026-11-07T15:12",
+   "abstract": "Introduction: The incidence of re-revision total knee arthroplasty (TKA) continues to increase. In select scenarios, a well-fixed diaphyseal cement mantle can be retained and a new stemmed implant can be cemented into the retained mantle, avoiding morbidity of cement removal. The aims of this study were to evaluate implant survivorship, clinical outcomes, and radiographic results following cement-in-cement re-revision TKA. Methods: We retrospectively reviewed 92 cement-in-cement re-revision TKAs (41% femur-only, 32% both, and 27% tibia-only) from 1997 to 2023. Mean age was 67 years, 54% were male, and mean BMI was 33 kg/m². Most common indications included aseptic loosening (45%), instability (28%), and mechanical failure (16%). Metaphyseal fixation was utilized in 84%. Constructs included hinge (63%), varus-valgus constrained (26%), and posterior-stabilized …"
+  },
+  {
+   "id": "award-aahks-clinical-research-award",
+   "sessionId": "awards",
+   "number": "AAHKS Clinical Research Award",
+   "title": "Oral Methylprednisolone After TKA Does Not Improve Recovery: A Randomized Controlled Trial",
+   "presenter": "Scott M. Sporer, MD, MS",
+   "place": null,
+   "authors": [
+    "Anne DeBenedetti",
+    "Christine L. Zickler",
+    "Craig J. Della Valle",
+    "Denis Nam",
+    "Matthew T. Weintraub",
+    "Omar A. Behery",
+    "Robert A. Burnett",
+    "Scott M. Sporer",
+    "Tad L. Gerlinger",
+    "E. Bailey Terhune",
+    "Vasili Karas"
+   ],
+   "start": "2026-11-07T15:12",
+   "end": "2026-11-07T15:18",
+   "abstract": "Introduction: While intraoperative corticosteroids have been shown to enhance early recovery after total knee arthroplasty (TKA), the benefit of an extended oral methylprednisolone taper is less clear. This double-blind, placebo-controlled randomized trial evaluated whether an oral methylprednisolone taper starting postoperative day (POD) 1 reduces opioid consumption and improves recovery after primary TKA. Methods: 449 patients undergoing TKA were randomized to a 6-day methylprednisolone taper (twenty-one 4-mg tablets) or an identical-appearing placebo starting POD 1. Of these, 402 patients had completed data and were analyzed (197 methylprednisolone, 205 placebo). Surgeons and patients were blinded, and all patients received the same standardized multimodal pain protocol. The primary outcome was cumulative morphine milligram equivalents (MME) consumption from POD one to seven. An a …"
+  },
+  {
+   "id": "symposium-vi-1",
+   "sessionId": "symposium-vi",
+   "number": null,
+   "title": "Direct Anterior Approach (THA): Table-Based and Off-Table Approaches Tips and Tricks",
+   "presenter": "Lucas A. Anderson, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T15:48",
+   "end": "2026-11-07T16:00",
+   "abstract": null
+  },
+  {
+   "id": "symposium-vi-2",
+   "sessionId": "symposium-vi",
+   "number": null,
+   "title": "The “STAR” Approach (THA): Superior Transverse Atraumatic Reconstruction, Preserving the Piriformis, Anatomical Reconstruction",
+   "presenter": "Ran Schwarzkopf, MD, MSc",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T16:00",
+   "end": "2026-11-07T16:12",
+   "abstract": null
+  },
+  {
+   "id": "symposium-vi-3",
+   "sessionId": "symposium-vi",
+   "number": null,
+   "title": "Medial Parapatellar Approach (TKA): Standard Exposure Done Optimally: Avoiding Extensor Mechanism Complications; Efficient Balancing and Exposure Tips and When to Extend Exposure",
+   "presenter": "Brett R. Levine, MD, MS",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T16:12",
+   "end": "2026-11-07T16:24",
+   "abstract": null
+  },
+  {
+   "id": "symposium-vi-4",
+   "sessionId": "symposium-vi",
+   "number": null,
+   "title": "Sub-Vastus Approach (TKA): Indications and Patient Selection; Technical Execution and Limitations; Recovery Advantages vs. Trade-Offs and Avoiding Common Pitfalls",
+   "presenter": "Sebastien Parratte, MD, PhD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-07T16:24",
+   "end": "2026-11-07T16:36",
+   "abstract": null
+  },
+  {
+   "id": "p27",
+   "sessionId": "session-6",
+   "number": "Paper #27",
+   "title": "Association of Femoral Stem Design and Surgical Indication with BCIS in Cemented Hip Arthroplasty",
+   "presenter": "Stephen G. Devlin, MD",
+   "place": "New York, New York",
+   "authors": [
+    "Audrey R. Byrne",
+    "Carl L. Herndon",
+    "Nana O. Sarpong",
+    "Stephen G. Devlin",
+    "Wyatt H. Buchalter"
+   ],
+   "start": "2026-11-07T16:48",
+   "end": "2026-11-07T16:54",
+   "abstract": "Introduction: Bone cement implantation syndrome (BCIS) is a potentially life-threatening perioperative complication of cemented hip arthroplasty characterized by hypoxia, hypotension, and cardiovascular collapse. While patient-level risk factors for BCIS are well-described, the influence of femoral stem design and cementation technique on BCIS incidence and severity remains poorly understood. This study evaluated whether femoral stem design influences BCIS risk in patients undergoing cemented hip arthroplasty and compared outcomes between fracture and elective cohorts. Methods: A retrospective cohort study of 343 consecutive patients undergoing cemented hemiarthroplasty or total hip arthroplasty at a single academic institution was performed. Femoral stems were categorized as composite beam, taper-slip, or canal-filling (French paradox). BCIS was graded using established criteria based on perioperative changes in oxygen saturation …"
+  },
+  {
+   "id": "p28",
+   "sessionId": "session-6",
+   "number": "Paper #28",
+   "title": "Fixation of Intraoperative Calcar Fractures in Primary THA Restored Survivorship to Matched Controls",
+   "presenter": "Daniel G. Meeker, MD, PhD",
+   "place": "Rochester, Minnesota",
+   "authors": [
+    "Blake M. Padgett",
+    "Charles P. Hannon",
+    "Daniel G. Meeker",
+    "Mark W. Pagnano",
+    "Matthew P. Abdel",
+    "Nicholas A. Bedard",
+    "Rafael J. Sierra"
+   ],
+   "start": "2026-11-07T16:54",
+   "end": "2026-11-07T17:00",
+   "abstract": "Introduction: Long-term survivorship data following intraoperative calcar fractures during primary total hip arthroplasty (THA) are lacking. The purpose of this study was to determine the incidence, management, and long-term survivorship of primary THAs complicated by intraoperative calcar fracture compared to matched controls. Methods: We identified 227 intraoperative calcar fractures from 28,316 primary THAs performed between 2000-2023. Cases were matched 2:1 to 454 non-fracture controls on age, sex, body mass index (BMI), surgical approach, and American Society of Anesthesiologists class. Kaplan-Meier survivorship free of femoral revision, any revision, and any reoperation was compared between groups. Among fractures, 83% were in Dorr B femurs, 95% were fixed with cerclage, 28% received a collared stem, and stem geometry was changed in 7%. Mean …"
+  },
+  {
+   "id": "p29",
+   "sessionId": "session-6",
+   "number": "Paper #29",
+   "title": "The Forgotten Five Degrees: Sagittal Stem Alignment Predicts Failure After THA",
+   "presenter": "David Rodriguez-Quintana, MD",
+   "place": "Houston, Texas",
+   "authors": [
+    "Adam M. Freedhand",
+    "Ali Oliashirazi",
+    "Alisina Shahi",
+    "David Rodriguez-Quintana",
+    "Kenneth B. Mathis",
+    "Robert Frangie"
+   ],
+   "start": "2026-11-07T17:00",
+   "end": "2026-11-07T17:06",
+   "abstract": "Introduction: Postoperative assessment after total hip arthroplasty (THA) typically focuses on cup position, leg length, offset, and coronal stem alignment. Sagittal femoral stem position is rarely measured, despite its potential influence on functional version, impingement, and hip stability. We hypothesized that sagittal stem malalignment ≥5° is associated with postoperative instability and early failure after primary THA. Methods: We retrospectively reviewed 4,784 primary THAs performed at a single institution with available postoperative AP and lateral radiographs. Sagittal stem alignment was measured using OrthoView software (Materialise, Leuven, Belgium) and defined as the angle between the femoral canal axis and the prosthetic stem axis on the lateral radiograph. Patients were stratified into malaligned (≥5°) and neutral (< 5°) cohorts. The primary outcome was …"
+  },
+  {
+   "id": "p30",
+   "sessionId": "session-6",
+   "number": "Paper #30",
+   "title": "DISTINCT RCT: Dual Mobility vs. Conventional Total Hip Arthroplasty in Femoral Neck Fractures",
+   "presenter": "John E. Farey, FRACS",
+   "place": "Sydney, Australia",
+   "authors": [
+    "Chris Wall",
+    "DISTINCT Study Group",
+    "Frances Garden",
+    "Helena Oakey",
+    "Ian Harris",
+    "John E. Farey",
+    "Paul N. Smith",
+    "Qunyan Xu",
+    "Sam Adie",
+    "Sanja Lujic"
+   ],
+   "start": "2026-11-07T17:06",
+   "end": "2026-11-07T17:12",
+   "abstract": "Introduction: Dislocation is the leading cause of revision surgery when total hip arthroplasty (THA) is performed for femoral neck fracture (FNF). This study aimed to determine whether dual mobility (DM) THA reduced the risk of revision surgery compared with conventional THA in FNF. Methods: We performed a multi-centre, cluster-randomized, crossover, open-label trial nested within the Australian Orthopaedic Association National Joint Replacement Registry (AOANJRR). Fifty hospitals in Australia were randomized to perform either conventional or DM THA. Patients aged > 50 years and eligible for treatment of FNF with a THA were enrolled. Recruitment occurred between February 1, 2021 and December 31, 2023. Final follow-up occurred on December 31, 2025. The primary outcome was revision for all-causes, dislocation, infection, fracture and …"
+  },
+  {
+   "id": "p31",
+   "sessionId": "session-6",
+   "number": "Paper #31",
+   "title": "Isolating the Collar Effect on Periprosthetic Fracture Risk in Triple-Taper Cementless THA",
+   "presenter": "Matthew S. Hepinstall, MD",
+   "place": "New York, New York",
+   "authors": [
+    "Chukwuweike U. Gwam",
+    "Jacob Stoebner",
+    "Matthew S. Hepinstall",
+    "Ran Schwarzkopf",
+    "Vinay K. Aggarwal"
+   ],
+   "start": "2026-11-07T17:22",
+   "end": "2026-11-07T17:28",
+   "abstract": "Introduction: Whether the lower periprosthetic femur fracture risk observed with collared cementless stems is attributable to the collar itself or to the triple-taper geometry that often accompanies, it remains unclear. We designed two propensity-weighted comparisons to isolate these contributions. Methods: We identified 6,833 primary unilateral cementless total hip arthroplasties (THAs) performed with triple-taper femoral stems; 16 cases with intraoperative periprosthetic femoral fracture were excluded from comparative analyses, yielding an analytic cohort of 6,817 THAs. Comparison A contrasted a collared vs. collarless single implant (n = 3,346), holding stem geometry and design constant so that collar status was the only variable. Comparison B contrasted all collared triple-taper stems vs. a single collarless stem (n = 6,794). Both comparisons used inverse probability …"
+  },
+  {
+   "id": "p32",
+   "sessionId": "session-6",
+   "number": "Paper #32",
+   "title": "In Vivo Impingement Risk During Activities of Daily Living Following Total Hip Arthroplasty",
+   "presenter": "Matthew Teeter, PhD",
+   "place": "London, Ontario, Canada",
+   "authors": [
+    "Brent A. Lanting",
+    "James L. Howard",
+    "Matthew G. Teeter",
+    "Shahnaz Taleb"
+   ],
+   "start": "2026-11-07T17:28",
+   "end": "2026-11-07T17:34",
+   "abstract": "Introduction: Component-on-component impingement following total hip arthroplasty (THA) contributes to instability and implant failure. Navigation has been introduced to reduce impingement risk, but evidence remains limited as prior studies have not captured in vivo implant behavior during functional tasks. Using a validated RSA-based impingement measurement technique, this study compared impingement risk during activities of daily living in navigated vs. conventional THA, and examined the relative contributions of implant and patient factors in each group. Methods: Fifty-six participants underwent THA through the direct anterior approach: 28 with intraoperative navigation and 28 matched controls (matched by age, sex, implant size, and offset), performed by one of two surgeons using identical implant systems. RSA examinations were performed at minimum six months post-operation in …"
+  },
+  {
+   "id": "p33",
+   "sessionId": "session-6",
+   "number": "Paper #33",
+   "title": "Dynamic Impingement Modeling in Robotic THA Reduces Dislocation and Instability Revision",
+   "presenter": "Eytan M. Debbi, MD, PhD",
+   "place": "New York, New York",
+   "authors": [
+    "Carmelo Burgio",
+    "David J. Mayman",
+    "Eliana Asiedu",
+    "Eytan M. Debbi",
+    "Jonathan M. Vigdorchik",
+    "Karlos Zepeda",
+    "Mathav Vignesh",
+    "Peter K. Sculco",
+    "Steven G. Persaud",
+    "Tony S. Shen"
+   ],
+   "start": "2026-11-07T17:34",
+   "end": "2026-11-07T17:40",
+   "abstract": "Introduction: Dislocation remains a leading cause of failure following primary total hip arthroplasty (THA). Contemporary robotic platforms allow preoperative impingement modeling, enabling patient-specific simulation of hip motion and identification of potential prosthetic and bony impingement before component implantation. We evaluated whether preoperative impingement modeling is associated with improved survivorship free from dislocation following primary THA. Methods: We identified 29,277 primary THAs performed for primary osteoarthritis through a posterior approach at a single high-volume institution between 2016 and 2025. All patients had a minimum follow-up of 1 year. There were 6,647 robotic procedures with impingement modeling, 1,793 robotic procedures without impingement modeling, 5,190 computer-navigated procedures, and 15,647 manual procedures. The primary outcome was 3.5-year survivorship free from dislocation; the secondary outcome …"
+  },
+  {
+   "id": "p34",
+   "sessionId": "session-6",
+   "number": "Paper #34",
+   "title": "Does Imageless Navigation Add Value Beyond CT-Based 3D Planning in Primary THA? An RCT",
+   "presenter": "Simon Garceau, MD",
+   "place": "Ottawa, Ontario, Canada",
+   "authors": [
+    "Chuan K. Koh",
+    "Duncan Bakke",
+    "George Grammatopoulos",
+    "FRCS (ORTHO)",
+    "Marco T. Schneider",
+    "Robert J. Feibel",
+    "Simon Garceau"
+   ],
+   "start": "2026-11-07T17:40",
+   "end": "2026-11-07T17:46",
+   "abstract": "Introduction: CT-based three-dimensional (3D) planning and use of intra-operative technology (e.g. navigation) are emerging strategies in contemporary THA. Whether adding imageless navigation to 3D planning meaningfully improves hip reconstruction accuracy and THA outcomes remains uncertain. Methods: In this single-centre, three-surgeon, RCT, 106 patients undergoing primary uncemented THA for osteoarthritis were allocated to either CT-based 3D-planning alone (3D-Only; n=56) or 3D-planning augmented with intra-operative imageless navigation (3D-Nav; n=50). There were no demographic differences between groups and most underwent THA with anterior approach (n=85%, 80%). No intra-operative fluoroscopy was used. All cases underwent standardized, low-dose, pre- and post-operative CTs, enabling 3D superimposition of planned and delivered reconstructions to quantify centre-of-rotation (COR) restoration and component orientation. The primary outcome was absolute deviation between …"
+  },
+  {
+   "id": "p35",
+   "sessionId": "session-6",
+   "number": "Paper #35",
+   "title": "Predicting Elevated Spinopelvic Tilt in THA Patients from Preoperative AP Radiographs",
+   "presenter": "Seth A. Jerabek, MD",
+   "place": "New York, New York",
+   "authors": [
+    "Cale A. Pagan",
+    "David J. Mayman",
+    "Jonathan M. Vigdorchik",
+    "Mark Alan Fontana",
+    "Peter K. Sculco",
+    "Seong Jun Jang",
+    "Seth A. Jerabek",
+    "Theofilos Karasavvidis"
+   ],
+   "start": "2026-11-07T17:56",
+   "end": "2026-11-07T18:02",
+   "abstract": "Introduction: Spinopelvic alignment plays a critical role in total hip arthroplasty (THA) outcomes by influencing postoperative stability. Traditional spinopelvic tilt (SPT) assessments rely on adequate lateral radiographs, which depend on appropriate patient positioning and are influenced by factors such as BMI and prior hardware. We evaluated whether deep learning-derived measurements from anteroposterior (AP) radiographs could accurately estimate and classify SPT, potentially streamlining THA preoperative evaluation. Methods: We retrospectively reviewed 1,824 patients who underwent THA and had preoperative standing AP and lateral radiographs. Using a deep learning algorithm, 19 pelvic landmarks were identified on AP radiographs to facilitate derivation of angles, distances, ratios, and pelvic obliquity indices. Linear regression models and Pearson correlation coefficients were used to assess relationships between derived …"
+  },
+  {
+   "id": "p36",
+   "sessionId": "session-6",
+   "number": "Paper #36",
+   "title": "Prevalence and Early Postoperative Course of Pelvic Floor Disorders Following Total Hip Arthroplasty",
+   "presenter": "Nicholas M. Brown, MD",
+   "place": "Chicago, Illinois",
+   "authors": [
+    "Colleen Fitzgerald",
+    "Daniel R. Schmitt",
+    "David St. Etienne Jr",
+    "Meredith J. Benson",
+    "Nicholas M. Brown",
+    "Sara Winfrey",
+    "Stacey Bennis"
+   ],
+   "start": "2026-11-07T18:02",
+   "end": "2026-11-07T18:08",
+   "abstract": "Introduction: Hip osteoarthritis and pelvic floor disorders (PFD), encompassing lower urinary tract symptoms (LUTS), colorectal symptoms, and pelvic organ prolapse (POP), commonly coexist in aging adults. Although the hip and pelvic floor share key musculature (obturator internus, piriformis), the effect of total hip arthroplasty (THA) on pelvic floor function remains poorly characterized, with prior prospective work confined to urinary incontinence (UI) in women. We sought to determine PFD prevalence at time of THA and characterize changes 3 months postoperatively across symptom domains and both sexes. Methods: Prospective cohort study at a single academic center (planned interim analysis). Adults undergoing primary THA for hip osteoarthritis were enrolled; exclusions were revision, avascular necrosis, non-English speakers, and cognitive impairment. Participants completed the Pelvic …"
+  },
+  {
+   "id": "p37",
+   "sessionId": "session-6",
+   "number": "Paper #37",
+   "title": "Does the Femoral Stem Collar Cause IIiopsoas Tendinitis in Primary Total Hip Arthroplasty?",
+   "presenter": "William G. Hamilton, MD",
+   "place": "Alexandria, Virginia",
+   "authors": [
+    "Colin Elsinger",
+    "Henry Ho",
+    "Keira McClanahan",
+    "Robert A. Sershon",
+    "Robert H. Hopper",
+    "Jr.",
+    "William G. Hamilton"
+   ],
+   "start": "2026-11-07T18:08",
+   "end": "2026-11-07T18:14",
+   "abstract": "Introduction: There has been a significant increase in use of collared femoral implants over the past several years, and concern has been raised regarding an association between the collar to postoperative iliopsoas tendinitis (IPT). This study evaluated this association between the use of collared femoral stems and the incidence of IPT in primary total hip arthroplasty (THA)”. Methods: We queried our institutional database to identify a cohort of 8727 consecutive primary THA's using cementless femoral implants between 2016-2025 that were eligible for 1-year follow-up. There were 6491 hips with a collared stem and 2236 collarless stems in the cohort. Using this cohort, the database was queried for reports of IPT and additionally the electronic medical record was searched for any …"
+  },
+  {
+   "id": "p38",
+   "sessionId": "session-6",
+   "number": "Paper #38",
+   "title": "Indication of First Revision THA Dictates Re-Revision Risk in an AJRR Cohort",
+   "presenter": "Fong H. Nham, MD",
+   "place": "Troy, Michigan",
+   "authors": [
+    "Cassie Monk",
+    "David Rodriguez-Quintana",
+    "Fong H. Nham",
+    "Ishan Patel",
+    "Mouhanad M. El-Othmani"
+   ],
+   "start": "2026-11-07T18:14",
+   "end": "2026-11-07T18:20",
+   "abstract": "Introduction: As THA volume rises, revision THA (rTHA) will symmetrically increase. While re-revision rates are high, evidence is limited regarding how specific failure mechanism affect long-term survival and temporal failure patterns. This study aims assessed trends, re-revision rates, and restricted mean survival times (RMST) of first-time aseptic rTHA based on the initial indication for revision. Methods: Using the AJRR and CMS data (2012–2024), evaluation of patients aged > 65 years undergoing first-time, unilateral aseptic rTHA for osteoarthritis or osteonecrosis. Infection, modular necks, and metal-on-metal or ceramic-on-metal bearing surfaces were excluded. Primary revision indications were isolated hierarchically. Risk of all-cause second revision was evaluated using adjusted Cox proportion hazards modeling and 132-month restricted mean survival time (RMST). Results: Among 5,812 patients, …"
+  },
+  {
+   "id": "p39",
+   "sessionId": "session-7",
+   "number": "Paper #39",
+   "title": "Dual Mobility Reduces Instability After Cup-Cage Reconstruction for Severe Bone Loss",
+   "presenter": "Vinay K. Aggarwal, MD",
+   "place": "New York, New York",
+   "authors": [
+    "Carsten Perka",
+    "Nele Wagener",
+    "Olivia Schaffer",
+    "Ran Schwarzkopf",
+    "Vinay K. Aggarwal"
+   ],
+   "start": "2026-11-08T07:35",
+   "end": "2026-11-08T07:41",
+   "abstract": "Introduction: Instability is a leading mode of failure after cup-cage reconstruction for severe acetabular bone loss; however, the effect of dual mobility (DM) bearings remains insufficiently defined. This multicenter study evaluated whether DM bearings reduce instability-related failure after cup-cage reconstruction. Methods: We retrospectively analyzed 125 cup-cage reconstructions performed at two high-volume tertiary referral centers (mean follow-up, 32.6±23.3 months). The primary endpoint was instability-related failure, defined as any dislocation and/or re-revision for instability. Secondary endpoints included all-cause re-revision, periprosthetic joint infection (PJI), aseptic loosening, wound/hematoma complications, periprosthetic fracture, and patient-reported outcomes (PROMs). Firth-penalized logistic regression adjusted for center, pelvic discontinuity, Charlson Comorbidity Index (CCI), and age. Time-to-event and endpoint-definition sensitivity analyses tested robustness. Results: DM was used in 60/125 reconstructions (48.0%). …"
+  },
+  {
+   "id": "p40",
+   "sessionId": "session-7",
+   "number": "Paper #40",
+   "title": "Acetabular Revision Decreases Re-Revision for Instability Risk Compared to Head and Liner Exchange",
+   "presenter": "Nele Wagener, MD",
+   "place": "Berlin, Germany",
+   "authors": [
+    "Andrew Li",
+    "Carsten Perka",
+    "Dante Petruzziello",
+    "Laith Bahlouli",
+    "Mitchell F. Kennedy",
+    "Nele Wagener",
+    "Ran Schwarzkopf",
+    "Vinay K. Aggarwal"
+   ],
+   "start": "2026-11-08T07:41",
+   "end": "2026-11-08T07:47",
+   "abstract": "Introduction: Instability remains a leading indication for revision total hip arthroplasty (rTHA), yet no matched-cohort study has compared acetabular component revision (AC) with isolated head and liner exchange (HL). This propensity score-matched study compared re-revision for instability, first dislocation, and all-cause re-revision following AC vs. HL. Methods: We reviewed 327 patients undergoing rTHA for instability (2011-2025) at two institutions (207 AC, 120 HL). Propensity score matching (1:1) on age, sex, BMI, ASA class, smoking status, institution, and number of prior revisions yielded 94 matched pairs. The primary outcome was re-revision for instability. Secondary outcomes included first dislocation and all-cause re-revision rates. Kaplan-Meier analysis estimated outcome-free survivorship, and multivariable Cox proportional hazards regression adjusted for bearing construct and number of prior …"
+  },
+  {
+   "id": "p41",
+   "sessionId": "session-7",
+   "number": "Paper #41",
+   "title": "First-Time Use of Dual Mobility vs. Prior Dual-Mobility Exposure in Revision THA",
+   "presenter": "Ran Schwarzkopf, MD, MSc",
+   "place": "New York, New York",
+   "authors": [
+    "Carsten Perka",
+    "Nele Wagener",
+    "Olivia Schaffer",
+    "Ran Schwarzkopf",
+    "Vinay K. Aggarwal"
+   ],
+   "start": "2026-11-08T07:47",
+   "end": "2026-11-08T07:53",
+   "abstract": "Introduction: Dual-mobility (DM) components are used in revision total hip arthroplasty (rTHA) to mitigate instability, but outcomes may differ depending on the prior construct. The purpose of this study was to evaluate the association of prior DM exposure vs. conversion from fixed-bearing with instability and re-revision risk following rTHA. Methods: This retrospective dual-center study identified 332 rTHA procedures with DM bearings performed on 286 patients: 264 conversions from fixed-bearing, 53 with one prior DM exposure, and 15 second-time-or-greater DM revisions. Categorical variables were compared using chi-square or Fisher's exact tests; continuous variables utilized the Kruskal-Wallis test. Primary regressions used clustered Cox proportional hazards models with robust variance clustered by patient and adjusted for age, sex, center, and primary indication; Kaplan-Meier …"
+  },
+  {
+   "id": "p42",
+   "sessionId": "session-7",
+   "number": "Paper #42",
+   "title": "Persistent Trochanteric Migration Despite Fixation: Contemporary Outcomes of Vancouver B2 Fractures",
+   "presenter": "Josef E. Jolissaint, MD",
+   "place": "Charlotte, North Carolina",
+   "authors": [
+    "Jesse E. Otero",
+    "Josef E. Jolissaint",
+    "Kayla Hietpas",
+    "Manohar Devarasetty",
+    "Matthew L. Hadley",
+    "Stephen D. Graham",
+    "Turner Casey",
+    "Zachary J. Sirois"
+   ],
+   "start": "2026-11-08T07:53",
+   "end": "2026-11-08T07:59",
+   "abstract": "Introduction: Revision total hip arthroplasty (THA) is the standard treatment for Vancouver B2 periprosthetic femur fractures. Greater trochanter fractures commonly accompany these injuries and contribute to postoperative pain, abductor dysfunction, and reoperation. Contemporary data evaluating trochanteric migration and the effectiveness of fixation strategies remain limited. This study characterized radiographic trochanteric migration, fixation constructs, and postoperative complications following revision THA for Vancouver B2 fractures. Methods: A retrospective review was performed of patients undergoing revision THA for Vancouver B2 periprosthetic femur fractures at a tertiary referral center. Demographic, surgical, radiographic, and complication data were collected. Greater trochanter migration was measured on serial radiographs in the superior, medial, lateral, and anterior-posterior directions. Trochanteric fixation methods and postoperative complications were analyzed. Variables were summarized …"
+  },
+  {
+   "id": "p43",
+   "sessionId": "session-7",
+   "number": "Paper #43",
+   "title": "Equivalent Outcomes with Stability Matched ORIF vs. Revision Arthroplasty for Vancouver B Fractures",
+   "presenter": "Courtney E. Baker, MD",
+   "place": "Nashville, Tennessee",
+   "authors": [
+    "Courtney E. Baker",
+    "Gregory G. Polkowski",
+    "John R. Martin",
+    "Lauren Luther",
+    "Reece I. Vesperman",
+    "Stephen M. Engstrom",
+    "Stephen W. Chenard"
+   ],
+   "start": "2026-11-08T07:59",
+   "end": "2026-11-08T08:05",
+   "abstract": "Introduction: Vancouver B periprosthetic femur fractures are triaged by stem stability: dictating both the operative plan and whether trauma or arthroplasty teams manage the patient yet is confirmed intraoperatively. Whether outcomes differ between ORIF and revision when treatment is appropriately matched to stem stability, and accuracy of preoperative determination remains incompletely defined. This study compared clinical outcomes for Vancouver B fractures and assessed accuracy of preoperative stability predictions. Methods: We retrospectively reviewed 87 patients with radiographically confirmed Vancouver B periprosthetic fractures at a single institution. All patients had minimum 90-day follow-up. Patients were grouped by index treatment: ORIF with stem retention (n=42) or revision arthroplasty (n=45). Stem stability was classified preoperatively and intraoperatively. Group comparisons used Mann-Whitney-U and Fisher-exact tests, …"
+  },
+  {
+   "id": "p44",
+   "sessionId": "session-7",
+   "number": "Paper #44",
+   "title": "Impact of a Hip–Spine Workflow on Dislocation Risk After Revision THA",
+   "presenter": "Tony S. Shen, MD",
+   "place": "New York, New York",
+   "authors": [
+    "Carmelo Burgio",
+    "David J. Mayman",
+    "Eliana Asiedu",
+    "Eytan M. Debbi",
+    "Jonathan M. Vigdorchik",
+    "Karlos Zepeda",
+    "Mathav Vignesh",
+    "Patrick R. Paszkowski",
+    "Peter K. Sculco",
+    "Tony S. Shen"
+   ],
+   "start": "2026-11-08T08:05",
+   "end": "2026-11-08T08:11",
+   "abstract": "Introduction: Instability remains a leading cause of failure following revision total hip arthroplasty (rTHA), with spinopelvic pathology increasingly recognized as a key contributor through its influence on functional component orientation. We investigated whether implementation of a hip-spine workflow improves stability and survivorship following rTHA performed for instability. Methods: We reviewed a consecutive cohort of patients who underwent rTHA between 2016 and 2024 for a primary indication of instability at a single high-volume institution, with minimum two-year follow-up. We identified 74 patients who underwent a standardized preoperative hip-spine workflow. These patients were propensity score matched 1:1 to a control cohort undergoing standard preoperative evaluation based on age, sex, body mass index, history of spinal fusion, and number of prior dislocations. Protocol …"
+  },
+  {
+   "id": "symposium-vii-1",
+   "sessionId": "symposium-vii",
+   "number": null,
+   "title": "Medial Unicondylar Knee Arthroplasty",
+   "presenter": "Craig J. Della Valle, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T08:21",
+   "end": "2026-11-08T08:33",
+   "abstract": null
+  },
+  {
+   "id": "symposium-vii-2",
+   "sessionId": "symposium-vii",
+   "number": null,
+   "title": "Lateral Unicondylar Knee Arthroplasty: The Road Less Traveled",
+   "presenter": "Martin W. Roche, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T08:33",
+   "end": "2026-11-08T08:45",
+   "abstract": null
+  },
+  {
+   "id": "symposium-vii-3",
+   "sessionId": "symposium-vii",
+   "number": null,
+   "title": "Patellofemoral Arthroplasty",
+   "presenter": "Jess H. Lonner, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T08:45",
+   "end": "2026-11-08T08:57",
+   "abstract": null
+  },
+  {
+   "id": "symposium-vii-4",
+   "sessionId": "symposium-vii",
+   "number": null,
+   "title": "Conversion to TKA",
+   "presenter": "Jeffrey A. Geller, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T08:57",
+   "end": "2026-11-08T09:09",
+   "abstract": null
+  },
+  {
+   "id": "p45",
+   "sessionId": "session-8",
+   "number": "Paper #45",
+   "title": "Can Chronic Antibiotic Suppression After Two-Stage Exchange Arthroplasty Prevent Treatment Failure?",
+   "presenter": "Brian M. Curtin, MD, MS",
+   "place": "Charlotte, North Carolina",
+   "authors": [
+    "Brian M. Curtin",
+    "Dillon Graham",
+    "Jesse E. Otero",
+    "Kayla Hietpas",
+    "Stephen Graham",
+    "Thomas K. Fehring"
+   ],
+   "start": "2026-11-08T09:21",
+   "end": "2026-11-08T09:27",
+   "abstract": "Introduction: Chronic periprosthetic joint infection remains one of the most devastating complications of TJA. Two-stage exchange is the gold standard treatment, yet failure rates remain substantial. Recent evidence suggests that oral antibiotic suppression after reimplantation may improve outcomes, but definitive data on its efficacy remains limited. Methods: We conducted a retrospective study of patients who underwent two-stage exchange for chronic PJI. Patients received a planned minimum of 6 months oral suppressive antibiotic after reimplantation, with the option for longer suppression. The primary outcome was failure, defined as reinfection requiring additional surgical intervention or active infection at time of final follow-up. Patients were stratified based on whether they were on oral suppressive antibiotic therapy at the time of failure or at …"
+  },
+  {
+   "id": "p46",
+   "sessionId": "session-8",
+   "number": "Paper #46",
+   "title": "Cyclic Local Antibiotic Irrigation for PJI: 24-Month Treatment Outcomes from Two Randomized Trials",
+   "presenter": "Nicolas S. Piuzzi, MD",
+   "place": "Cleveland, Ohio",
+   "authors": [
+    "Andrew H. Glassman",
+    "Brian C. de Beaubien",
+    "Bryan D. Springer",
+    "Carlos A. Higuera",
+    "Hari Parvataneni",
+    "Kenneth L. Urish",
+    "Nicolas S. Piuzzi"
+   ],
+   "start": "2026-11-08T09:27",
+   "end": "2026-11-08T09:33",
+   "abstract": "Introduction: Periprosthetic joint infection (PJI) remains one of the most devastating complications following total joint arthroplasty, and a leading indication for revision surgery. As PJI incidence rises, outcomes remain limited by sub-optimal standard-of-care treatment options. We conducted two prospective, randomized, multi-center, FDA-regulated clinical trials evaluating a novel PJI treatment (VT-X7) that uses cyclic, local, antibiotic irrigation to deliver high concentrations of vancomycin and tobramycin directly to the infected joint. Methods: Patients with chronic hip or knee PJI were randomized to receive the CLEAR (cyclic, local, expedited, antibiotic-irrigation regimen) protocol with VT-X7 or two-stage exchange arthroplasty (control) and followed for 24 months. CLEAR patients received 7 days of intra-articular irrigation: 80mg tobramycin once daily, then hourly 125mg vancomycin. The primary outcome …"
+  },
+  {
+   "id": "p47",
+   "sessionId": "session-8",
+   "number": "Paper #47",
+   "title": "Single-Stage Revision for PJI Beyond Traditional Indications: Risk Modifiers, Not Exclusions",
+   "presenter": "Wenbo Mu, PhD",
+   "place": "Urumqi, China",
+   "authors": [
+    "Javad Parvizi",
+    "Li Cao",
+    "Wenbo Mu"
+   ],
+   "start": "2026-11-08T09:33",
+   "end": "2026-11-08T09:39",
+   "abstract": "Introduction: Recent randomized evidence and consensus discussions have renewed debate over whether traditional relative contraindications should preclude single-stage exchange for periprosthetic joint infection (PJI). However, outcomes after single-stage revision beyond traditional indications remain incompletely defined. We evaluated whether expanded-indication features act as exclusions or cumulative risk modifiers for recurrence after single-stage PJI revision. Methods: We retrospectively reviewed 498 patients who underwent standardized single-stage revision for chronic PJI from 2009 to 2023 at a specialized PJI center. Expanded-indication features were defined a priori as sinus tract, culture-negative infection, polymicrobial infection, fungal infection, or resistant organisms. The primary endpoint was infection recurrence. Patients with recurrence were included regardless of event timing; recurrence-free patients were required to have at least 2 years of …"
+  },
+  {
+   "id": "p48",
+   "sessionId": "session-8",
+   "number": "Paper #48",
+   "title": "Outcomes After Total Hip Arthroplasty Revisions and DAIR for PJI: An International Report",
+   "presenter": "Carlos A. Higuera-Rueda, MD",
+   "place": "Weston, Florida",
+   "authors": [
+    "Carlos A. Higuera-Rueda",
+    "Jesse E. Otero",
+    "Jesus M. Villa",
+    "Nicolas S. Piuzzi",
+    "Tarek Haj Shehadeh"
+   ],
+   "start": "2026-11-08T09:39",
+   "end": "2026-11-08T09:45",
+   "abstract": "Introduction: Most reports addressing results of surgical treatments for periprosthetic-joint-infection (PJI) after total-hip-arthroplasty (THA) are limited to data from single centers/countries. Therefore, this report from the Orthopaedic-Device-Infection-Network (ODIN), a collaboration of seven institutions across Australia, New Zealand, the Netherlands, Spain and United States using standardized data collection/centralized analysis, attempts to overcome that barrier and find an answer to these questions: At latest postoperative follow-up, after various surgical treatments for PJI, what are: (1) amputation rates, (2) death rates, and (3) results according to Musculoskeletal-Infection-Society (MSIS) outcome-reporting-tool (ORT)? Methods: Data was collected at 4 institutions (United States [n=2], Netherlands [n=1], Australia [n=1]). Inclusion criteria was PJI after THA treated (2012-2025) with either (1) debridement-antibiotics-and-implant-retention (DAIR) (n=110), (2) single-stage exchange arthroplasty (n=17), …"
+  },
+  {
+   "id": "p49",
+   "sessionId": "session-8",
+   "number": "Paper #49",
+   "title": "Wound Closure Marks the Major Skin Microbiome Shift During Primary Arthroplasty",
+   "presenter": "Baochao Ji, MD, PhD",
+   "place": "Urumqi, China",
+   "authors": [
+    "Javad Parvizi",
+    "Li Cao",
+    "Baochao Ji",
+    "Wenbo Mu"
+   ],
+   "start": "2026-11-08T09:45",
+   "end": "2026-11-08T09:51",
+   "abstract": "Introduction: Periprosthetic joint infection remains a devastating complication after total joint arthroplasty. However, the perioperative behavior of the skin immediately adjacent to the incision has not been directly characterized. We prospectively evaluated perioperative remodeling of the operative-site skin microbiome during primary hip and knee arthroplasty. ecological inflection follows local skin preparation and surgery rather than immediate post-antibiotic infusion, and recovery remains incomplete within the early postoperative discharge window. Methods: In this prospective longitudinal study, 100 patients undergoing primary hip or knee arthroplasty underwent paired operative-side and contralateral-side skin swabbing across 10 predefined perioperative states spanning admission, pre-OR, immediate post-antibiotic infusion, post-skin preparation, wound closure, and discharge, generating 1000 planned samples. Metagenomic sequencing was performed after quality control and host-read removal. …"
+  },
+  {
+   "id": "p50",
+   "sessionId": "session-8",
+   "number": "Paper #50",
+   "title": "Repeat Two-Stage Revision TKA for Recurrent PJI: Is There A Role for Intraosseous Vancomycin?",
+   "presenter": "Kwan J. Park, MD",
+   "place": "Houston, Texas",
+   "authors": [
+    "Austin E. Wininger",
+    "Colin A. McNamara",
+    "Jennifer W. Liu",
+    "Kwan Jun Park",
+    "Martin W. Lu",
+    "Stephen J. Incavo",
+    "Thomas C. Sullivan",
+    "Timothy S. Brown"
+   ],
+   "start": "2026-11-08T10:01",
+   "end": "2026-11-08T10:07",
+   "abstract": "Introduction: Two-stage revision total knee arthroplasty (rTKA) can treat periprosthetic joint infection (PJI), however reinfection rates remain high in these patients and repeat two-stage exchange rTKA may be considered. This study aimed to evaluate clinical outcomes following repeat two-stage exchange rTKA for recurrent knee PJI and to assess if intraosseous vancomycin (IOV) reduced reinfection rates after reimplantation compared to intravenous (IV) antibiotics alone. Methods: We performed a retrospective review of 60 patients with recurrent knee PJI after prior two-stage rTKA at a single institution between 3/2016-9/2025. Ultimately, 47 patients underwent both stages of a two-stage rTKA. Of the 13 patients who didn't undergo reimplantation, 5 underwent above knee amputation, 3 died during the interstage period, 3 were lost to follow-up, …"
+  },
+  {
+   "id": "p51",
+   "sessionId": "session-8",
+   "number": "Paper #51",
+   "title": "Tirzepatide is Associated with Lower Joint Infection Risk vs. GLP-1s After Total Joint Arthroplasty",
+   "presenter": "Chia-Che Lee, MD",
+   "place": "Taipei, Taiwan",
+   "authors": [
+    "Chen-Ti Wang",
+    "Chia-Che Lee",
+    "Tzu-Hao Tseng"
+   ],
+   "start": "2026-11-08T10:07",
+   "end": "2026-11-08T10:13",
+   "abstract": "Introduction: Periprosthetic joint infection (PJI) remains a serious complication following total joint arthroplasty. While GLP-1 receptor agonists (RAs) reduce PJI risk, the effect of tirzepatide, a dual GIP/GLP-1 RA, remains unclear. Methods: This retrospective cohort study utilized the TriNetX network. Patients aged ≥50 years undergoing primary total hip or knee arthroplasty between 2022 and 2026 were identified. An active-comparator, new-user design compared perioperative (±1 year) tirzepatide users against other GLP-1 RA users. The primary outcome was PJI within 2 years. Secondary outcomes included 1-year PJI, all-cause revision arthroplasty, and 30-day complications. Multivariable Cox regression and logistic regression models were applied, with additional analyses including propensity score matching, head-to-head comparison with semaglutide, and landmark analysis. Results: After propensity score matching, 6,964 …"
+  },
+  {
+   "id": "p52",
+   "sessionId": "session-8",
+   "number": "Paper #52",
+   "title": "Same-Specimen NGS Vs. Culture and Biomarkers for Diagnosing PJI from Aspirated Synovial Fluid",
+   "presenter": "Edward J. McPherson, MD",
+   "place": "Santa Monica, California",
+   "authors": [
+    "Andrew Bennett",
+    "Craig D. Tipton",
+    "Edward J. McPherson",
+    "Jacob Ancira",
+    "Madhav Chowdhry"
+   ],
+   "start": "2026-11-08T10:13",
+   "end": "2026-11-08T10:19",
+   "abstract": "Introduction: Next-generation sequencing (NGS) is increasingly used in preoperative synovial fluid aspiration to enhance microbial detection in periprosthetic joint infection (PJI), yet it has never been directly compared with culture and established biomarkers within the same clinical specimen. To our knowledge, this is the first such head-to-head comparison, evaluating same-specimen NGS, culture, and synovial biomarkers across 569 aspirates for accuracy in diagnosing PJI. Methods: Preoperative hip and knee aspirations were performed by a single surgeon, with fluid split for parallel testing at two commercial laboratories. Measured parameters included NGS, culture, and synovial alpha-defensin, CRP, WBC, and PMN. PJI was defined using the 2018 ICM weighted biomarker criteria, that includes synovial CRP (≥6 is infected), and served as the reference standard …"
+  },
+  {
+   "id": "p53",
+   "sessionId": "session-8",
+   "number": "Paper #53",
+   "title": "Infection is Now the Leading Cause of Failure Following TKA: A 23-Year Analysis of 20,523 Knees",
+   "presenter": "Simon W. Young, MD, FRCS",
+   "place": "Auckland, New Zealand",
+   "authors": [
+    "Aryan Katyal",
+    "Chuan K. Koh",
+    "Mark Zhu",
+    "Mei Lin Tay",
+    "Scott M. Bolam",
+    "Simon W. Young"
+   ],
+   "start": "2026-11-08T10:19",
+   "end": "2026-11-08T10:25",
+   "abstract": "Introduction: Accurate characterization of total knee arthroplasty (TKA) failure mechanisms may inform strategies to reduce failure rates. National joint registries report revision causes, however these are limited by incomplete capture of acute procedures and non-standardized classification of revision indications. This study aimed to combine detailed patient chart review with a standardized failure characterization protocol to: 1) determine the cumulative incidence of failure indications following contemporary TKA, and 2) evaluate temporal trends over the last 23 years. Methods: We analyzed 20,523 primary TKAs performed between 2000 and 2023 across three tertiary hospitals. Failure was defined as revision surgery or reoperation for confirmed periprosthetic joint infection (PJI). Clinical notes, radiographs, and laboratory investigations were reviewed to identify failures and characterize indications using …"
+  },
+  {
+   "id": "p54",
+   "sessionId": "session-8",
+   "number": "Paper #54",
+   "title": "Limited Predictive Value of CRP and ESR Kinetics in Two-Stage Hip Revision for PJI",
+   "presenter": "Joshua S. Bingham, MD",
+   "place": "Mesa, Arizona",
+   "authors": [
+    "Benjamin R. Paul",
+    "David G. Deckey",
+    "Jens T. Verhey",
+    "Joshua S. Bingham",
+    "Mark J. Spangehl",
+    "Paul R. Van Schuyver",
+    "Saad Tarabichi",
+    "Zachary K. Christopher"
+   ],
+   "start": "2026-11-08T10:25",
+   "end": "2026-11-08T10:31",
+   "abstract": "Introduction: During two-stage revision for total hip arthroplasty (THA) periprosthetic joint infection (PJI), serial C-reactive protein (CRP) and erythrocyte sedimentation rate (ESR) trends are used as surrogates for infection resolution prior to reimplantation. This study evaluated whether CRP and ESR kinetics predict reoperation after hip reimplantation. Methods: A retrospective single-institution cohort (2018– 2024) of 341 patients undergoing two-stage revision for chronic hip PJI was analyzed, of whom 272 (80%) underwent reimplantation (median age 64; 86% articulating spacers; 38% resistant organisms). The primary endpoint was reoperation after reimplantation for infection. Six interstage CRP and ESR features were assessed: pre-spacer value, peak, slope across the interstage interval, failure to normalize CRP (< 10 mg/L) by six weeks, residual value before reimplantation, and …"
+  },
+  {
+   "id": "p55",
+   "sessionId": "session-8",
+   "number": "Paper #55",
+   "title": "Failure to Progress to Reimplantation Following Two-Stage Revision TKA for PJI",
+   "presenter": "Matthew W. Bullock, DO",
+   "place": "Huntington, West Virginia",
+   "authors": [
+    "Alexander Caughran",
+    "Alexander G. Burbelo",
+    "Christopher Schmidt",
+    "Matthew W. Bullock",
+    "Nicholas Scarl",
+    "Robert A. Doyle",
+    "Trace Clark",
+    "Tyler Eirich",
+    "William Stone"
+   ],
+   "start": "2026-11-08T10:41",
+   "end": "2026-11-08T10:47",
+   "abstract": "Introduction: Failure to progress to reimplantation following two-stage revision total knee arthroplasty (TKA) for periprosthetic joint infection (PJI) remains an understudied but clinically consequential outcome. This study evaluated physiologic and social risk factors associated with failure to complete staged reconstruction. Methods: A retrospective cohort study was performed on 122 patients undergoing intended two-stage revision TKA for chronic PJI between 2014 and 2026. Patients who completed reimplantation were compared with those who failed to progress. Demographics, laboratory values, perioperative variables, and social/behavioral factors were analyzed. Multivariable Firth logistic regression was performed to evaluate factors associated with noncompletion. Results: Among 122 intended two-stage revisions, 59 patients (48.4%) completed reimplantation while 63 (51.6%) failed to progress. Reasons for noncompletion included chronic spacer retention …"
+  },
+  {
+   "id": "p56",
+   "sessionId": "session-8",
+   "number": "Paper #56",
+   "title": "Extended Oral Antibiotics After Primary Hip or Knee Arthroplasty Alter the Microbiology of Subsequent PJI",
+   "presenter": "Jeremy M. Gililland, MD",
+   "place": "Salt Lake City, Utah",
+   "authors": [
+    "Brenna E. Blackburn",
+    "Jeremy M. Gililland",
+    "Joshua P. Rainey",
+    "Laura K. Certain"
+   ],
+   "start": "2026-11-08T10:47",
+   "end": "2026-11-08T10:53",
+   "abstract": "Introduction: The practice of prescribing an extended course of oral antibiotics (EOA) after primary hip or knee arthroplasty (THA, TKA) has become increasingly common, based on observational data that in some high-risk patients this practice may reduce the risk of periprosthetic joint infection (PJI). One potential harm of this practice is that the excess antibiotic exposure will predispose patients to infection with more difficult-to-treat organisms. We sought to determine whether the use of EOA, specifically with a first-generation oral cephalosporin, would be associated with a change in the microbiology of subsequent PJI within one year. Methods: Using a nationwide database, we identified patients who underwent THA or TKA, were subsequently diagnosed with PJI within one year, and had positive culture …"
+  },
+  {
+   "id": "p57",
+   "sessionId": "session-8",
+   "number": "Paper #57",
+   "title": "Patellar Bone-Grafting for Severe Patellar Bone Loss During Revision TKA: An Updated Large Series",
+   "presenter": "Matthew P. Abdel, MD",
+   "place": "Rochester, Minnesota",
+   "authors": [
+    "Charles P. Hannon",
+    "Joshua P. Rainey",
+    "Kevin I. Perry",
+    "Mark W. Pagnano",
+    "Mason F. Carstens",
+    "Matthew P. Abdel",
+    "Michael J. Taunton",
+    "Nicholas A. Bedard"
+   ],
+   "start": "2026-11-08T10:53",
+   "end": "2026-11-08T10:59",
+   "abstract": "Introduction: Patellar bone-grafting restores bone stock when resurfacing is not possible during revision total knee arthroplasty (TKA). The purpose of this study was to evaluate patellar survivorship, radiographic bone stock preservation, and clinical outcomes in an expanded cohort with longer-term follow-up. Methods: We retrospectively reviewed 138 knees that underwent patellar bone grafting during revision TKA at a single institution from 1997 to 2023. Mean age was 69 years, 52% were male, and mean BMI was 31. Overall, 82% underwent femoral or tibial component revision at time of grafting, 27% were performed at knee reimplantation following treatment for infection, and 25% underwent prior failed attempt at patellar resurfacing. Intraoperative caliper thickness increased from a mean of 7 to 26 mm after …"
+  },
+  {
+   "id": "symposium-viii-1",
+   "sessionId": "symposium-viii",
+   "number": null,
+   "title": "How Far Do You DAIR Go? Timing, Repeat Debridement and Best Practice Indications",
+   "presenter": "Carlos A. Higuera-Rueda, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T11:09",
+   "end": "2026-11-08T11:21",
+   "abstract": null
+  },
+  {
+   "id": "symposium-viii-2",
+   "sessionId": "symposium-viii",
+   "number": null,
+   "title": "Chronic PJI: How Radical Is Radical Enough? Debridement Strategy, Biofilm and Implant Removal",
+   "presenter": "Nicolas S. Piuzzi, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T11:21",
+   "end": "2026-11-08T11:33",
+   "abstract": null
+  },
+  {
+   "id": "symposium-viii-3",
+   "sessionId": "symposium-viii",
+   "number": null,
+   "title": "Adjuvant Treatment: What Actually Helps? Irrigation, Local Antibiotics and Adjunctive Strategies",
+   "presenter": "Zachary C. Lum, DO",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T11:33",
+   "end": "2026-11-08T11:45",
+   "abstract": null
+  },
+  {
+   "id": "symposium-viii-4",
+   "sessionId": "symposium-viii",
+   "number": null,
+   "title": "Salvage PJI: Suppression, Fusion or Amputation: Choosing the Least-Worst Option at the End Game",
+   "presenter": "Nathanael D. Heckmann, MD",
+   "place": null,
+   "authors": [],
+   "start": "2026-11-08T11:45",
+   "end": "2026-11-08T11:57",
+   "abstract": null
+  }
+ ],
+ "events": [
+  {
+   "day": "2026-11-05",
+   "start": "06:30",
+   "end": "17:30",
+   "title": "ATTENDEE Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "07:00",
+   "end": "13:30",
+   "title": "Resident Lab Course Sponsored by Enovis, DePuy Synthes, Microport, Smith+Nephew, Stryker and Zimmer Biomet",
+   "room": "Convention Center Circle Drive",
+   "note": "J. Ryan Martin, MD, Chair Elizabeth G. Lieberman, MD, Vice Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "07:00",
+   "end": "10:05",
+   "title": "Resident Lab Session 1",
+   "room": "Convention Center Circle Drive",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "08:00",
+   "end": "17:30",
+   "title": "EXHIBITOR Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "08:00",
+   "end": "17:00",
+   "title": "Exhibit Hall/Learning Center Set-Up",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "10:00",
+   "end": "15:00",
+   "title": "Nth Dimensions Clinical Correlations and Bioskills Workshop",
+   "room": "Mesilla 1–2, Vineyard Tower",
+   "note": "Hosted by the AAHKS Humanitarian Committee and Diversity Advisory Board (DAB)",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "10:25",
+   "end": "13:30",
+   "title": "Resident Lab Session 2",
+   "room": "Convention Center Circle Drive",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "12:30",
+   "end": "14:00",
+   "title": "Beyond Clinical Outcomes: The Business of Building a High-Sponsored by Smith+Nephew Performing ASC",
+   "room": "Austin 1-3",
+   "note": null,
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "12:30",
+   "end": "14:00",
+   "title": "The Evolution is Here: Redefining the Future of TJA with Tech-Powered Knee & Hip Solutions",
+   "room": "Ft. Worth 1-2",
+   "note": "Sponsored by MicroPort",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "12:30",
+   "end": "14:00",
+   "title": "INCISION WARS: Battle for the Best TJA Closure, What Works for Patients/Surgeons vs. the Hype",
+   "room": "Fort Worth 5-7",
+   "note": "Sponsored by BRIJ",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "12:30",
+   "end": "14:00",
+   "title": "Implementing Nonopioid Alternatives: Lessons in Acute Pain Management",
+   "room": "San Antonio 1-3",
+   "note": "Sponsored by Vertex",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "12:30",
+   "end": "14:00",
+   "title": "Precision in Complexity: Optimizing Outcomes in Periprosthetic Femur Fractures",
+   "room": "Grapevine Ballroom B",
+   "note": "Sponsored by Stryker",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "12:30",
+   "end": "14:00",
+   "title": "Small Changes, Big Impact: How Do Marginal Gains Improve Arthroplasty Outcomes?",
+   "room": "San Antonio 4-6",
+   "note": "Sponsored by Johnson & Johnson MedTech",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "13:00",
+   "end": "17:00",
+   "title": "Scientific Poster Set-Up",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "13:30",
+   "end": "15:00",
+   "title": "Resident & Student Research Symposium",
+   "room": "Grapevine Ballroom A",
+   "note": "Anna R. Cohen-Rosenblum, MD, MSc, Chair David C. Landy, MD, PhD, Vice Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "14:00",
+   "end": "18:00",
+   "title": "AAHKS Shop Open",
+   "room": "Center Pre-Function (Level 3)",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "14:00",
+   "end": "17:30",
+   "title": "Women in Arthroplasty (WIA) Traumaplasty Lab Course Sponsored by DePuy Synthes, LINK, Smith+Nephew, Stryker and Zimmer Biomet. In-Kind Sponsors: Kinamed, Globus, Heraeus and SHUKLA Medical",
+   "room": "Convention Center Circle Drive",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "14:00",
+   "end": "15:00",
+   "title": "WIA Pre-Lab Symposium on Perioperative Care",
+   "room": "Grapevine Ballroom C",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "WIA Traumaplasty Lab Course",
+   "room": "Convention Center Circle Drive",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "16:00",
+   "end": "17:30",
+   "title": "The YAG Educational Panel, “Arthroplasty Roundtable: Missteps to Masterclass after 15+ Years in the OR” Sponsored by Zimmer Biomet",
+   "room": "Grapevine Ballroom C",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "16:00",
+   "end": "17:30",
+   "title": "International Reception",
+   "room": "Grapevine 1",
+   "note": "All international members and attendees are welcome to attend",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "16:30",
+   "end": "18:00",
+   "title": "Simplify Your Revision: Practical Strategies for rTKA & rTHA Success",
+   "room": "Grapevine Ballroom B",
+   "note": "Sponsored by DePuy Synthes",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "16:30",
+   "end": "18:00",
+   "title": "The Business of Modern Orthopaedic Surgery, Beyond RVUs: The Market Value of Orthopaedic Surgery",
+   "room": "Ft. Worth 1-2",
+   "note": "Sponsored by Alteva RCM",
+   "industry": true
+  },
+  {
+   "day": "2026-11-05",
+   "start": "17:00",
+   "end": "19:30",
+   "title": "AAHKS Board of Directors Meeting",
+   "room": "Grapevine Ballroom A",
+   "note": "Invitation only",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "19:00",
+   "end": "19:15",
+   "title": "FARE Board of Directors Meeting",
+   "room": "Grapevine Ballroom A",
+   "note": "Invitation only",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "19:15",
+   "end": "19:30",
+   "title": "AAHKS Global Outreach (AAHKS–GO) Board of Directors Meeting",
+   "room": "Grapevine Ballroom A",
+   "note": "Invitation only",
+   "industry": false
+  },
+  {
+   "day": "2026-11-05",
+   "start": "21:30",
+   "end": "23:59",
+   "title": "YAG x WIA Surgeons' Speakeasy Sponsored by Heraeus and Zimmer Biomet",
+   "room": "DUSK Lounge",
+   "note": "YAG & WIA welcome all attendees to attend",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "05:45",
+   "end": "07:00",
+   "title": "AAHKS on the Glow 5K",
+   "room": "Vineyard Terrace",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "06:00",
+   "end": "18:30",
+   "title": "ATTENDEE Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "06:00",
+   "end": "18:00",
+   "title": "EXHIBITOR Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "06:30",
+   "end": "14:10",
+   "title": "AAHKS Resident Arthroplasty Course Sponsored by DePuy Synthes and Stryker",
+   "room": "Tate C, Vineyard Tower Pre-Registration Required",
+   "note": "Cameron K. Ledford, MD, Chair Joshua C. Rozell, MD, Vice Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:00",
+   "end": "14:30",
+   "title": "AAHKS Orthopaedic Team Member Course Breakfast will be provided at 7 a.m.",
+   "room": "Tate B, Vineyard Tower Pre-Registration Required",
+   "note": "E. Bailey Terhune, MD, Chair Christopher M. Melnic, MD, Vice Chair Emily L. Steen, PA-C, APP Vice Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:00",
+   "end": "18:00",
+   "title": "Exhibit Hall/Learning Center Open",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:00",
+   "end": "18:00",
+   "title": "Scientific Poster Exhibition Open",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:00",
+   "end": "08:30",
+   "title": "Breakfast for All Attendees",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:00",
+   "end": "14:30",
+   "title": "AAHKS Business of Total Joint Arthroplasty Course Breakfast will be provided at 7 a.m.",
+   "room": "Mesilla 1–2, Vineyard Tower Pre-Registration Required",
+   "note": "Wendy W. Wong, MD, Chair Michael P. Ast, MD, Vice Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:30",
+   "end": "09:00",
+   "title": "Behind the Mask: The Hidden Toll of Surgeon Burnout",
+   "room": "San Antonio 4-6",
+   "note": "Sponsored by Johnson & Johnson MedTech",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:30",
+   "end": "09:00",
+   "title": "From Data to Decision: How AI and Modern Tech Are Shaping Surgical Strategy in Complex Primary THA",
+   "room": "Ft. Worth 5-7",
+   "note": "Sponsored by DePuy Synthes",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "07:30",
+   "end": "09:00",
+   "title": "Integrating XCELL PRP with Interactive Hands-On Sponsored by Bioventus Demonstration",
+   "room": "San Antonio 1-3",
+   "note": null,
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "08:00",
+   "end": "10:30",
+   "title": "Persona Revision Knee Bioskills",
+   "room": "Mobile Labs – Lower Level",
+   "note": "Sponsored by Zimmer Biomet",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "08:00",
+   "end": "10:30",
+   "title": "Anterior Hip Revision Bioskills",
+   "room": "Mobile Labs – Lower Level",
+   "note": "Sponsored by Zimmer Biomet",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:00",
+   "end": "19:00",
+   "title": "AAHKS Shop Open",
+   "room": "Center Pre-Function (Level 3)",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "10:30",
+   "title": "Fellowship Directors Forum",
+   "room": "Grapevine Ballroom A",
+   "note": "Michael J. Taunton, MD, Fellowship Oversight Committee Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "14:00",
+   "title": "AAHKS Research Course",
+   "room": "Texoma 1–3, Vineyard Tower",
+   "note": "Kenneth L. Urish, MD, PhD, Chair Nicolas S. Piuzzi, MD, Vice Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "11:00",
+   "title": "Kinematic Alignment with Mako Total Knee: Aligning Technology and Technique",
+   "room": "Ft. Worth 5-7",
+   "note": "Sponsored by Stryker",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "11:00",
+   "title": "New Global Delphi Consensus Results on PJIs: Bridging Evidence, Experience, and Clinical Practice",
+   "room": "San Antonio 1-3",
+   "note": "Sponsored by BD",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "11:00",
+   "title": "The Robotic Knee: Advancing Practice & Optimizing Outcomes with CORI KNEE Handheld Arthroplasty",
+   "room": "Austin 1-3",
+   "note": "Sponsored by Smith+Nephew",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "11:00",
+   "title": "The Future Is Now: From Kinematic Alignment to Autonomous Surgery",
+   "room": "Ft. Worth 1-2",
+   "note": "Sponsored by Zimmer Biomet",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "09:30",
+   "end": "11:00",
+   "title": "One Touch - AutoPlan on VELYS™ Robotic-Assisted Solution Helps Automate your Kinematic Philosophies",
+   "room": "San Antonio 4-6",
+   "note": "Sponsored by DePuy Synthes",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:00",
+   "end": "13:00",
+   "title": "Lunch for All Attendees",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:00",
+   "end": "11:45",
+   "title": "Guided Meditation",
+   "room": "Grapevine 1",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:00",
+   "end": "11:45",
+   "title": "Ask the Experts Case Session: Primary Hip",
+   "room": "Grapevine Ballroom C–D",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:30",
+   "end": "13:30",
+   "title": "Women in Arthroplasty Luncheon Symposium: The Long Game in the OR: Reclaiming Your Body, Resetting Your Mind and Building Endurance for the Career Sponsored by DePuy Synthes",
+   "room": "Grapevine Ballroom A",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:30",
+   "end": "13:00",
+   "title": "Implants Unlocked - The TMINI Miniature Robotic System Complete Open Implant Experience",
+   "room": "Ft. Worth 5-7",
+   "note": "Sponsored by THINK Surgical",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:30",
+   "end": "13:00",
+   "title": "3,168 Hours of Accountability: Optimizing Your Patients and Practice Throughout the Episode of Care",
+   "room": "Ft. Worth 1-2",
+   "note": "Sponsored by Medacta",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:30",
+   "end": "13:00",
+   "title": "A Synergistic Foundation for Postoperative Pain Management",
+   "room": "Austin 1-3",
+   "note": "Sponsored by Heron Therapeutics",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:30",
+   "end": "13:00",
+   "title": "Peripheral Nerve Stimulation for Knee Pain: Options for Non and Postoperative Orthopedic Patients",
+   "room": "San Antonio 4-6",
+   "note": "Sponsored by Curonix",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:30",
+   "end": "13:00",
+   "title": "Beyond the Professional Fee: Turning Clinical Performance into Risk-Based Economic Opportunity",
+   "room": "San Antonio 1-3",
+   "note": "Sponsored by NueHealth",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "11:45",
+   "end": "12:30",
+   "title": "Ask the Experts Case Session: Primary Knee",
+   "room": "Grapevine Ballroom C–D",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "12:30",
+   "end": "13:00",
+   "title": "Ask the Experts Lunch Break",
+   "room": "Grapevine Ballroom Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:00",
+   "end": "13:45",
+   "title": "Ask the Experts Case Session: Revision Hip",
+   "room": "Grapevine Ballroom C–D",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:30",
+   "end": "15:00",
+   "title": "Hit 'Em With Your Best Shot: A Total Steroid Replacement - Reneurx Nerve Selective Therapy",
+   "room": "Ft. Worth 1-2",
+   "note": "Sponsored by Brixton Bioscience",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:30",
+   "end": "15:00",
+   "title": "Our Response to CMS Cuts: Pivoting Off Professional Fees",
+   "room": "San Antonio 4-6",
+   "note": "Sponsored by Total Joint Ventures",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:30",
+   "end": "15:00",
+   "title": "From Planning to Execution: Mastering Complexity in Total Hip Arthroplasty",
+   "room": "Ft. Worth 5-7",
+   "note": "Sponsored by Stryker",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:30",
+   "end": "15:00",
+   "title": "DA 360: Education to Outcomes",
+   "room": "Austin 1-3",
+   "note": "Sponsored by Smith+Nephew",
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:30",
+   "end": "15:00",
+   "title": "Exploring Selective Sodium Channel Inhibition for Sponsored by Vertex the Management of Acute Pain",
+   "room": "San Antonio 1-3",
+   "note": null,
+   "industry": true
+  },
+  {
+   "day": "2026-11-06",
+   "start": "13:45",
+   "end": "14:30",
+   "title": "Ask the Experts Case Session: Revision Knee",
+   "room": "Grapevine Ballroom C–D",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "14:00",
+   "end": "19:00",
+   "title": "Complimentary Massages",
+   "room": "Texas Ballroom Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "14:30",
+   "end": "14:45",
+   "title": "Break",
+   "room": "Longhorn Hall C-F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "14:45",
+   "end": "18:41",
+   "title": "AAHKS General Session",
+   "room": "Texas Ballroom",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "14:45",
+   "end": "14:55",
+   "title": "President's Welcome to the 2026 AAHKS Annual Meeting",
+   "room": "Texas Ballroom",
+   "note": "Antonia F. Chen, MD, MBA",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "14:55",
+   "end": "15:05",
+   "title": "Guest Society Welcome: Taiwan Joint Reconstruction Society",
+   "room": "Texas Ballroom",
+   "note": "Carlos A. Higuera-Rueda, MD, International Committee Chair Prof. Hsuan-Ti Huang, MD, TJRS Chair",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "18:41",
+   "end": "18:41",
+   "title": "Adjourn",
+   "room": "Texas Ballroom",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "18:41",
+   "end": "19:41",
+   "title": "AAHKS Publications Reception",
+   "room": "Grapevine 1",
+   "note": "Open to all attendees",
+   "industry": false
+  },
+  {
+   "day": "2026-11-06",
+   "start": "19:30",
+   "end": "22:00",
+   "title": "Operation Walk Reception: \"Celebration of 30 Years of Operation Walk\"",
+   "room": "Yellow Rose Ballroom",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:00",
+   "end": "18:30",
+   "title": "ATTENDEE Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:00",
+   "end": "12:30",
+   "title": "EXHIBITOR Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:00",
+   "end": "06:45",
+   "title": "AAHKS Committee Meetings Breakfast",
+   "room": "Fort Worth 5–7",
+   "note": "AAHKS Committee Members only",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:00",
+   "end": "07:30",
+   "title": "Breakfast for All Attendees",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:30",
+   "end": "18:30",
+   "title": "Complimentary Massages",
+   "room": "Texas Ballroom Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:55",
+   "end": "18:35",
+   "title": "AAHKS General Session",
+   "room": "Texas Ballroom",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "06:55",
+   "end": "07:00",
+   "title": "Program Chair’s Welcome to the 2026 Annual Meeting",
+   "room": "Texas Ballroom",
+   "note": "Linda I. Suleiman, MD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "07:00",
+   "end": "14:00",
+   "title": "Exhibit Hall/Learning Center Open",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "07:00",
+   "end": "14:00",
+   "title": "Scientific Poster Exhibition Open",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "08:40",
+   "end": "09:00",
+   "title": "Break",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "09:00",
+   "end": "17:00",
+   "title": "AAHKS Shop Open",
+   "room": "Center Pre-Function (Level 3)",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "09:40",
+   "end": "10:30",
+   "title": "Symposium IV: Practice Poll",
+   "room": "Texas Ballroom",
+   "note": "Matthew P. Abdel, MD, Moderator",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "10:30",
+   "end": "10:50",
+   "title": "Break",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "10:50",
+   "end": "11:50",
+   "title": "Keynote Speaker",
+   "room": "Texas Ballroom",
+   "note": "Robin Arzón",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "11:50",
+   "end": "12:50",
+   "title": "Zimmer Biomet Fellows Lunch",
+   "room": "Grapevine B",
+   "note": "Open to all arthroplasty surgeons in training",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "11:50",
+   "end": "12:50",
+   "title": "Arthroplasty Today Editorial Board Meeting & Luncheon",
+   "room": "Fort Worth 1–2",
+   "note": "By invitation only",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "11:50",
+   "end": "12:50",
+   "title": "Diversity Advisory Board (DAB) Symposium: The Value of High-Performance Teams: Arthroplasty Leaders on Diversity, Respect and Culture",
+   "room": "Grapevine A",
+   "note": "Sponsored by DePuy Synthes, Smith+Nephew, Stryker and Zimmer Biomet",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "11:50",
+   "end": "12:50",
+   "title": "Lunch for All Attendees",
+   "room": "Longhorn Hall C–F",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "12:50",
+   "end": "12:55",
+   "title": "American Joint Replacement Registry (AJRR) Update",
+   "room": "Texas Ballroom",
+   "note": "James I. Huddleston III, MD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "14:35",
+   "end": "14:40",
+   "title": "AAHKS Presidential Award",
+   "room": "Texas Ballroom",
+   "note": "Recipient: Michael A. Mont, MD Presenter: Antonia F. Chen, MD, MBA",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "14:40",
+   "end": "14:45",
+   "title": "Lawrence D. Dorr, MD Humanitarian Award",
+   "room": "Texas Ballroom",
+   "note": "Recipient: Robyn J. Hakanson, MD Presenter: Kevin B. Fricka, MD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "14:45",
+   "end": "14:50",
+   "title": "FARE Grant Awards",
+   "room": "Texas Ballroom",
+   "note": "Recipient: TBA Presenter: Thorsten M. Seyler, MD, PhD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "14:50",
+   "end": "14:55",
+   "title": "AAHKS Women in Arthroplasty (WIA) Empowerment Award",
+   "room": "Texas Ballroom",
+   "note": "Recipient: Audrey K. Tsao, MD Presenter: Kim K. Tucker, MD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "14:55",
+   "end": "15:00",
+   "title": "Resident & Student Research Symposium Award",
+   "room": "Texas Ballroom",
+   "note": "Recipient: TBA Presenter: Anna R. Cohen-Rosenblum, MD, MSc",
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "15:28",
+   "end": "15:48",
+   "title": "Break",
+   "room": "Texas Ballroom Foyer / Pre-Function Area",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-07",
+   "start": "18:30",
+   "end": "18:30",
+   "title": "Adjourn",
+   "room": "",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "06:00",
+   "end": "07:30",
+   "title": "Breakfast for All Attendees",
+   "room": "Texas Ballroom Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "06:30",
+   "end": "10:00",
+   "title": "ATTENDEE Registration",
+   "room": "Longhorn Marble Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "07:00",
+   "end": "12:00",
+   "title": "Complimentary Massages",
+   "room": "Texas Ballroom Foyer",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "07:00",
+   "end": "07:15",
+   "title": "AAHKS Business Meeting",
+   "room": "Texas Ballroom",
+   "note": "All AAHKS Members invited",
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "07:15",
+   "end": "12:09",
+   "title": "AAHKS General Session",
+   "room": "Texas Ballroom",
+   "note": null,
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "07:15",
+   "end": "07:21",
+   "title": "The Hip Society and The Knee Society Updates",
+   "room": "Texas Ballroom",
+   "note": "Craig J. Della Valle, MD, TKS President Bryan D. Springer, MD, THS First Vice President",
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "07:21",
+   "end": "07:27",
+   "title": "AJRR Research Fellows Update",
+   "room": "Texas Ballroom",
+   "note": "David Novikov, MD Niall H. Cochrane, MD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "07:27",
+   "end": "07:35",
+   "title": "AAHKS Health Policy Fellow Reports",
+   "room": "Texas Ballroom",
+   "note": "David N. Kugelman, MD; Drake G. LeBrun, MD, MPH; Hunter S. L. Warwick, MD",
+   "industry": false
+  },
+  {
+   "day": "2026-11-08",
+   "start": "12:09",
+   "end": "12:09",
+   "title": "Concluding Remarks and Adjourn",
+   "room": "Texas Ballroom",
+   "note": null,
+   "industry": false
+  }
+ ]
+}

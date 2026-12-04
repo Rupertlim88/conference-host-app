@@ -52,7 +52,6 @@
     "GOOGLE_CLIENT_ID",
     "GOOGLE_CLIENT_SECRET",
     "HOST_DATABASE_URL",
-    "HOST_SHOW_UI",
     "HOST_SOCIETY",
     "PLAYWRIGHT_BASE_URL",
     "TESTER_TOKEN"
@@ -84,18 +83,6 @@
           ]
         }
       },
-      "host-ui": {
-        "dependencies": {
-          "allow": [
-            "host-backend",
-            "host-contract",
-            "host-store",
-            "contract",
-            "tooling",
-            "graph"
-          ]
-        }
-      },
       "host-store": {
         "dependencies": {
           "allow": [
@@ -114,7 +101,13 @@
       },
       "graph": {
         "dependencies": {
-          "allow": []
+          "allow": [
+            "host-backend",
+            "host-contract",
+            "host-store",
+            "contract",
+            "tooling"
+          ]
         }
       }
     }

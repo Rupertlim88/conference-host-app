@@ -38,7 +38,7 @@ test("starting sign-in asks the host app's sign-in for Google, coming back to th
   };
   assert.equal(await startSignIn(fetcher), "https://accounts.google.com/o/oauth2/auth?x=1");
   assert.deepEqual(seen, [
-    { url: "/api/auth/sign-in/social", method: "POST", body: { provider: "google", callbackURL: "/graph", errorCallbackURL: "/graph?error=1" } },
+    { url: "/api/auth/sign-in/social", method: "POST", body: { provider: "google", callbackURL: "/", errorCallbackURL: "/?error=1" } },
   ]);
 });
 
@@ -60,7 +60,7 @@ before(async () => {
     let body = "";
     for await (const chunk of req) body += chunk;
     const url = new URL(req.url, "http://localhost");
-    if (url.pathname === "/graph") {
+    if (url.pathname === "/") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       return res.end(html);
     }
@@ -91,17 +91,17 @@ beforeEach(async () => {
 });
 
 test("in the browser, the button starts Google sign-in and goes where the host app says", async () => {
-  await page.goto(`${base}/graph`);
+  await page.goto(`${base}/`);
   await page.getByRole("button", { name: "Sign in with Google" }).click();
   await page.waitForURL(`${base}/google`);
-  assert.deepEqual(posted.map((b) => JSON.parse(b)), [{ provider: "google", callbackURL: "/graph", errorCallbackURL: "/graph?error=1" }]);
+  assert.deepEqual(posted.map((b) => JSON.parse(b)), [{ provider: "google", callbackURL: "/", errorCallbackURL: "/?error=1" }]);
 });
 
 test("in the browser, a sign-in that did not finish, or one that cannot start, is said in words", async () => {
-  await page.goto(`${base}/graph?error=1`);
+  await page.goto(`${base}/?error=1`);
   assert.match(await page.locator("main").innerText(), /That sign-in did not finish/);
   answer = { status: 404, body: { message: "Provider not found" } };
-  await page.goto(`${base}/graph`);
+  await page.goto(`${base}/`);
   assert.doesNotMatch(await page.locator("main").innerText(), /did not finish/);
   await page.getByRole("button", { name: "Sign in with Google" }).click();
   await page.getByText("Sign-in could not start").waitFor();

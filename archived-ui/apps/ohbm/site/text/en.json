@@ -1,0 +1,100 @@
+{
+  "site": {
+    "name": "Neuromap 2026 Planner (Demo)",
+    "mark": "NM",
+    "tagline": "A demo of the programme of the OHBM 2026 Annual Meeting · Bordeaux, France · 14–18 June 2026",
+    "footer": "A demo built from the public schedule of the OHBM 2026 Annual Meeting. It is not run by, or affiliated with, the Organization for Human Brain Mapping.",
+    "source": "Source: the society's public Schedule at a Glance"
+  },
+  "nav": {
+    "home": "Home",
+    "schedule": "Schedule at a glance",
+    "tracks": "Session types",
+    "keynotes": "Keynotes",
+    "search": "Search",
+    "mySchedule": "My schedule",
+    "menu": "Menu",
+    "close": "Close menu",
+    "quick": "Programme"
+  },
+  "switch": {
+    "theirs": "Viewing: their site",
+    "ours": "Viewing: our version",
+    "toOurs": "Switch to our version",
+    "toTheirs": "Switch to their site"
+  },
+  "home": {
+    "title": "OHBM 2026 Annual Meeting",
+    "when": "14–18 June 2026 · {venue}, {city}",
+    "intro": "Plan your meeting: browse each day's schedule, open any session to see its time and room, and save sessions to your own schedule.",
+    "days": "The meeting day by day",
+    "dayLink": "{day}: {count, plural, one {# session} other {# sessions}}",
+    "types": "Browse by session type",
+    "typeLink": "{name} ({count})",
+    "keynotes": "Keynote lectures",
+    "numbers": "{sessions} sessions over {days} days in {types} session types."
+  },
+  "schedule": {
+    "title": "Schedule at a glance",
+    "session": "Session title",
+    "start": "Start",
+    "end": "End",
+    "location": "Location",
+    "days": "Days of the meeting"
+  },
+  "tracks": {
+    "title": "Session types",
+    "intro": "Every kind of session at the meeting. Open one to see all of its sessions.",
+    "count": "{count, plural, one {# session} other {# sessions}}",
+    "all": "All session types"
+  },
+  "session": {
+    "back": "Back to {day}",
+    "when": "{day} · {start}–{end}",
+    "room": "Location: {room}",
+    "type": "Session type: {type}",
+    "talks": "Talks",
+    "noTalks": "The society published this session's speakers and description in a document linked from its schedule, not on its own pages, so the demo lists the session only.",
+    "save": "Add to my schedule",
+    "saved": "In my schedule: remove"
+  },
+  "talk": {
+    "session": "Session",
+    "when": "{day} · {start}",
+    "room": "Location: {room}",
+    "authors": "Speaker",
+    "abstract": "Abstract",
+    "noAbstract": "The society has not published an abstract for this lecture on its own pages."
+  },
+  "search": {
+    "title": "Search the programme",
+    "label": "Words to find",
+    "placeholder": "e.g. connectome, fMRI, infant",
+    "go": "Search",
+    "sessions": "Sessions ({count})",
+    "talks": "Talks ({count})",
+    "none": "Nothing matches “{query}”.",
+    "hint": "Search session titles, session types, rooms and speakers."
+  },
+  "mySchedule": {
+    "title": "My schedule",
+    "intro": "Sessions you save are kept in this browser only. Use “Add to my schedule” on any session page.",
+    "empty": "Nothing saved yet.",
+    "count": "{count, plural, one {# session saved} other {# sessions saved}}",
+    "remove": "Remove",
+    "nothingAt": "Nothing saved at this time."
+  },
+  "ours": {
+    "related": "Our change: related talks",
+    "tracks": "Our change: session types to visit, ranked for your abstract",
+    "day": "Our change: the best talks for you today",
+    "timeBlock": "Our change: up to two sessions recommended for this time block",
+    "session": "Our change: the talk to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page is not in the demo.",
+    "home": "Go to the home page"
+  }
+}

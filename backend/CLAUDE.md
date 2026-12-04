@@ -13,7 +13,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 ## What the backend is
 
-2. **The backend holds all of the host app's rules, and the UIs reach the data only through it.** Every rule about what may be read, changed or sent is carried out in the backend; a UI never reads or writes the database itself.
+2. **The backend holds all of the host app's rules, and the front end reaches the data only through it.** Every rule about what may be read, changed or sent is carried out in the backend; the front end never reads or writes the database itself.
 
 ## Security level
 

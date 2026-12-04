@@ -1,0 +1,44 @@
+/* The look: Kidney Week's programme colours and type, in the demo's own shades. */
+@import "tailwindcss";
+
+:root {
+  --night: #1f2830;
+  --brand: #2a65a0;
+  --link: #1b74b8;
+  --teal: #0b8fae;
+  --flame: #ef7d22;
+  --ink: #2b3138;
+  --muted: #69727c;
+  --line: #dde1e5;
+  --paper: #f4f4f4;
+  --gold: #b08a1e;
+}
+
+@theme inline {
+  --font-sans: "Gotham", "Montserrat", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --color-night: var(--night);
+  --color-brand: var(--brand);
+  --color-link: var(--link);
+  --color-teal: var(--teal);
+  --color-flame: var(--flame);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-gold: var(--gold);
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  a {
+    @apply text-link hover:underline;
+  }
+  h1 {
+    @apply text-3xl font-normal text-brand;
+  }
+  h2 {
+    @apply text-xl font-normal text-brand;
+  }
+}

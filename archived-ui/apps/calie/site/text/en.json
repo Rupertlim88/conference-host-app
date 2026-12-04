@@ -1,0 +1,90 @@
+{
+  "frame": {
+    "name": "SpringBoard (Demo)",
+    "mark": "SB",
+    "title": "SpringBoard (Demo): Spring Forward 2027 programme",
+    "crumbHome": "Home",
+    "dates": "{first} – {last}",
+    "hero": "Three days of teaching, tech and ideas for California educators.",
+    "nav": {
+      "overview": "Overview",
+      "schedule": "Schedule",
+      "tracks": "Tracks",
+      "speakers": "Speakers",
+      "mySchedule": "My Schedule",
+      "search": "Search"
+    },
+    "disclaimer": "A demo built from CALIE's public pages for Spring Forward 2027. It is not CALIE's site and is not run by CALIE.",
+    "source": "See the programme on CALIE's site"
+  },
+  "ours": {
+    "viewingTheirs": "Their site",
+    "viewingOurs": "Our version",
+    "toOurs": "show our version",
+    "toTheirs": "show their site",
+    "related": "Our change: related talks",
+    "tracks": "Our change: tracks to visit, ranked for your abstract",
+    "day": "Our change: best talks for you this day",
+    "block": "Our change: up to two picks for this time block",
+    "session": "Our change: the talk to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "home": {
+    "title": "Welcome to {name}",
+    "intro": "Find your way around the conference: browse the schedule day by day, follow a track, look up a speaker, and save the sessions you want in My Schedule.",
+    "note": "CALIE publishes the session-by-session agenda on January 4, 2027. Until then this demo holds what is public: the schedule at a glance, the keynotes and the pre-conference workshops.",
+    "sessions": "sessions",
+    "talks": "talks",
+    "tracks": "tracks",
+    "speakers": "speakers",
+    "days": "Days",
+    "daySessions": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "schedule": {
+    "title": "Schedule at a Glance",
+    "intro": "All times are Pacific. Pick a day to see its sessions.",
+    "talks": "{count, plural, =0 {Agenda to come} one {# talk} other {# talks}}"
+  },
+  "tracks": {
+    "title": "Tracks",
+    "intro": "Sessions are grouped into tracks by role, alongside UDL-Con, the keynotes and the pre-conference workshops.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All tracks"
+  },
+  "session": {
+    "tracks": "Tracks:",
+    "talks": "Talks",
+    "noTalks": "The talks in this block are not published yet.",
+    "back": "Back to this day's schedule"
+  },
+  "talk": {
+    "session": "Session:",
+    "abstract": "Description",
+    "noAbstract": "No description is published for this talk."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the programme",
+    "placeholder": "A word from a title, speaker or description",
+    "button": "Search",
+    "hint": "Type a word and press Search to find sessions and talks.",
+    "sessions": "{count, plural, =0 {No sessions found} one {# session} other {# sessions}}",
+    "talks": "{count, plural, =0 {No talks found} one {# talk} other {# talks}}"
+  },
+  "people": {
+    "title": "Speakers",
+    "intro": "{count, plural, one {# speaker} other {# speakers}} published so far, with their talks."
+  },
+  "mySchedule": {
+    "title": "My Schedule",
+    "intro": "{count, plural, =0 {You have not saved any sessions yet. Open a session and add it to see it here.} one {You have saved # session.} other {You have saved # sessions.}}",
+    "nothing": "{count, plural, one {Nothing saved for this time (# session runs).} other {Nothing saved for this time (# sessions run).}}",
+    "browse": "Browse this day",
+    "add": "Add to My Schedule",
+    "remove": "Remove from My Schedule"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Go to the programme overview"
+  }
+}

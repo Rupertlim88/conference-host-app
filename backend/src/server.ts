@@ -20,6 +20,7 @@ import { developerRouter, organiserRouter } from "./console-router";
 import { authOptions, createCallerFactory, router, viewerFrom, type Context } from "./gate";
 import { graphRouter } from "./graph";
 import { graphConferences, OTHER_CONFERENCES } from "./graph-conferences";
+import { savedApiFor } from "./saved-api";
 import { keepAlive } from "./keep-alive";
 import { CONFERENCE_IDS, conferenceApi, unconfiguredApi, type ConferenceApi } from "./matching-api";
 import { answerProgrammeMap } from "./programme-map";
@@ -129,6 +130,10 @@ export const appRouter = router({ organiser: organiserRouter, developer: develop
 
 export type AppRouter = typeof appRouter;
 
+/** The requests the web app serves: only the matches graph's. The attendee app's and the consoles' stay in the
+ *  router above, for a UI brought back from the archive, but no front end is served them. */
+export const graphApiRouter = router({ graph: graphRouter });
+
 export const createHostCaller = createCallerFactory(appRouter);
 /** The router called directly, as server components use it. */
 export type HostCaller = ReturnType<typeof createHostCaller>;
@@ -163,6 +168,7 @@ function build(env: Record<string, string | undefined>) {
     url: config.api?.url ?? null,
     keys: config.otherKeys,
     pubmed: createPubmed(),
+    saved: savedApiFor,
   });
   /** A tester's request, handled only with the secret token. */
   const tester = (req: Request, handle: () => Promise<Response>) => testerOnly(req, config.testerToken, handle);
@@ -182,7 +188,7 @@ function build(env: Record<string, string | undefined>) {
       fetchRequestHandler({
         endpoint: "/api/trpc",
         req,
-        router: appRouter,
+        router: graphApiRouter,
         createContext: async () => ({ store, organiser, log, demo, testSets, api, settings, conferences, viewer: await viewer(req.headers) }),
         onError({ path, error }) {
           if (error.code === "INTERNAL_SERVER_ERROR") console.error(`tRPC error on ${path ?? "?"}:`, error);

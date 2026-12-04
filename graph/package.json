@@ -3,11 +3,29 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./page.built.mjs" },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint app e2e --max-warnings 0",
+    "check-types": "next typegen && tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@repo/host-backend": "*",
+    "next": "16.3.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1"
+    "@next/env": "^16.3.2",
+    "@playwright/test": "^1.62.1",
+    "@repo/eslint-config": "*",
+    "@repo/typescript-config": "*",
+    "@types/node": "26.3.0",
+    "@types/react": "19.2.18",
+    "eslint": "10.9.1",
+    "typescript": "~5.9.3"
   }
 }

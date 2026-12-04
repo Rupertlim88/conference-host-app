@@ -24,7 +24,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
    matching API's address. From the settings it builds one backend: the store, the matching API for the meeting's
    conference (or none, when no address is set), the matches graph's conferences, sign-in, the keep-alive, the
    tester's requests, and one router joining the attendee app's, the consoles' and the
-   matches graph's requests. A page's caller answers as the guest the page has already looked up, without looking them up again.
+   matches graph's requests. The web app is served only the matches graph's requests; the attendee app's and the
+   consoles' stay, for a UI brought back from the archive. A page's caller answers as the guest the page has already looked up, without looking them up again.
    The developer console is told only the API's address, without any query
    or credentials, and whether a key is set: never the key. An unexpected error in a request from the browser is logged
    on the server. On Vercel, each request stays awake until the database connections it used have closed.
@@ -244,7 +245,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
     meeting's papers are the talks a send carries, asked about with the matching API's key. AAAS's are the 100 Science
     Advances papers of its 9 and 16 October 2026 issues, which the conference API holds as the conference
     `aaas-2027`, each by its PubMed id, read from PubMed and asked about with AAAS's own key; without that key, AAAS
-    is still listed, and its matches are unavailable.
+    is still listed, and its matches are the answers the conference API gave earlier for it.
     *How:* code alone: one list of the conferences other than the meeting's, each with its id, name, key setting and
     papers' PubMed ids, and the meeting's added first.
     *File:* `graph-conferences.ts`
@@ -256,6 +257,22 @@ Everything else is a lower level, written by Claude to carry out these specifica
     *How:* code alone: one `fetch` to PubMed's efetch for up to 200 ids at a time, its XML read for each article's
     id, title and abstract, with XML's escapes undone.
     *File:* `pubmed.ts`
+
+19. **Without a conference's key, the graph draws the answers the conference API gave earlier for that conference, kept as the API gave them.**
+    While a conference's own key is not set, a paper's matches in its whole conference are the connections the
+    conference API listed for that paper in an answer it gave earlier, in its order, with nothing still being judged;
+    a paper with no saved answer is unavailable. Nothing else is answered from them: every other search is
+    unavailable, and a send is refused.
+    *How:* code alone: each saved answer is checked against the host app's copy of the conference API's contract when
+    the backend is built, and an answer that does not fit stops it.
+    *File:* `saved-api.ts`
+
+20. **The answers the conference API gave earlier are kept as it gave them, one file for each conference.** Each file
+    is named by the conference's id at the conference API and holds the bodies of matches:search answers for that
+    conference, unchanged; the papers' titles and abstracts still come from where the conference's papers are read.
+    *How:* the conference API's session sends each answer from the conference API's own run; Claude puts it in
+    unchanged, and the tests check that every one fits the conference API's contract.
+    *File:* `saved-answers/`
 
 ### Staying on
 

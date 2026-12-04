@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": "Agenda Atlas (Demo) · ACSP 2022",
+    "description": "A demo of a conference agenda app, built on the public program and book of abstracts of the 62nd ACSP Annual Conference in Toronto."
+  },
+  "brand": {
+    "name": "Agenda Atlas",
+    "demo": "(Demo)"
+  },
+  "nav": {
+    "label": "Conference sections",
+    "conference": "ACSP 2022 · Toronto",
+    "home": "Home",
+    "program": "Schedule",
+    "types": "Tracks",
+    "people": "People",
+    "search": "Search",
+    "mySchedule": "My Agenda"
+  },
+  "version": {
+    "label": "Which site to show",
+    "theirs": "Their site",
+    "ours": "Our version",
+    "showing": "Showing: {name}",
+    "switchTo": "Switch to {name}"
+  },
+  "header": {
+    "timeZone": "All times are Toronto time (EDT)"
+  },
+  "footer": {
+    "demo": "A demo built on the public ACSP 2022 conference program and book of accepted abstracts. Not made by, or linked to, ACSP.",
+    "source": "Email addresses printed in the program are left out."
+  },
+  "home": {
+    "edition": "62nd Annual Conference of the Association of Collegiate Schools of Planning",
+    "where": "Toronto, Ontario · November 3–5, 2022",
+    "slice": "This demo carries the conference's research program: every paper session, pre-organized session and roundtable, with up to three abstracts from each.",
+    "quick": "Explore",
+    "days": "Schedule by day",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "types": "Tracks"
+  },
+  "program": {
+    "title": "Schedule",
+    "days": "Conference days",
+    "items": "{count, plural, one {# presentation} other {# presentations}}",
+    "sessions": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "types": {
+    "title": "Tracks",
+    "intro": "The conference's research tracks. Open one to see all of its sessions.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All tracks"
+  },
+  "session": {
+    "contents": "Presentations",
+    "items": "{count, plural, one {# presentation} other {# presentations}}",
+    "room": "Room: {room}",
+    "noRoom": "Room not listed in the program",
+    "track": "Track"
+  },
+  "content": {
+    "id": "Abstract ID: {id}",
+    "authors": "Authors",
+    "abstract": "Abstract",
+    "noAbstract": "No abstract for this entry was published in the book of abstracts.",
+    "assigned": "Session"
+  },
+  "people": {
+    "title": "People",
+    "intro": "Everyone named as an author, organizer or participant in this program: {count} people.",
+    "letters": "Jump to letter"
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search sessions, presentations and people",
+    "placeholder": "Search sessions, presentations, people",
+    "button": "Search",
+    "sessions": "Sessions ({count})",
+    "contents": "Presentations ({count})",
+    "people": "People ({count})",
+    "none": "Nothing matched. Try different words.",
+    "hint": "Type any words from a title, an abstract or a name."
+  },
+  "schedule": {
+    "title": "My Agenda",
+    "intro": "Presentations you add are kept on this device only.",
+    "empty": "Your agenda is empty. Use “Add to My Agenda” on any presentation to start building it.",
+    "add": "Add to My Agenda",
+    "added": "In My Agenda",
+    "remove": "Remove"
+  },
+  "ours": {
+    "related": "Our change: related presentations",
+    "perType": "Our change: tracks ranked for you",
+    "perDay": "Our change: best for you this day",
+    "perTimeBlock": "Our change: two sessions for each time block",
+    "perSession": "Our change: the presentation to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address.",
+    "home": "Back to Home"
+  }
+}

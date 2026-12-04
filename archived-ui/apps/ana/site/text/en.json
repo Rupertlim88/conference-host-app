@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "NeuroMeet 2026 (Demo)",
+    "description": "A demo of a programme planner for the ANA's 151st Annual Meeting (ANA2026), built from its public schedule."
+  },
+  "frame": {
+    "appName": "NeuroMeet 2026 (Demo)",
+    "meeting": "151st Annual Meeting",
+    "edition": "ANA2026",
+    "where": "San Diego, CA · October 17–20, 2026",
+    "view": "View:",
+    "menu": "Menu",
+    "oursNotice": "Our version: each change we make to the site is outlined in gold.",
+    "footer": "NeuroMeet is a demo built from the public schedule of ANA2026, the 151st Annual Meeting of the American Neurological Association. It is not the ANA's site and is not run by the ANA. Times are Pacific Time.",
+    "source": "See the ANA's own Schedule at a Glance"
+  },
+  "nav": {
+    "home": "Home",
+    "schedule": "Schedule",
+    "tracks": "Tracks",
+    "speakers": "Speakers",
+    "search": "Search",
+    "mySchedule": "My Schedule"
+  },
+  "version": {
+    "theirs": "Their site",
+    "ours": "Our version"
+  },
+  "ours": {
+    "related": "Our change: related presentations",
+    "tracks": "Our change: tracks ranked for your abstract",
+    "day": "Our change: the day's best presentations for you",
+    "timeBlock": "Our change: two picks for this time block",
+    "session": "Our change: the presentation to come for",
+    "waiting": "Matches appear here once the conference API is connected."
+  },
+  "home": {
+    "title": "Welcome to {meeting}",
+    "intro": "Browse {sessions} sessions and {talks} presentations across {programs} tracks, day by day or by track. Open a session to see its presentations, and a presentation to read its description. Save sessions to your own schedule.",
+    "byDay": "Schedule at a glance",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "schedule": {
+    "title": "Schedule at a Glance",
+    "intro": "Pick a day to see its sessions, by the time they start.",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "row": "{start} – {end} · {type} · {room}",
+    "startsAt": "{time}"
+  },
+  "programs": {
+    "title": "Tracks",
+    "intro": "Each track gathers one kind of session, from plenaries to special interest groups and workshops. Pick a track to see its sessions by day.",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All tracks"
+  },
+  "session": {
+    "when": "Date and time",
+    "time": "{day}, {start} – {end}",
+    "where": "Room",
+    "programs": "Track",
+    "talks": "Presentations"
+  },
+  "talk": {
+    "back": "Back to the session: {session}",
+    "when": "{day} · session from {time} · {room}",
+    "abstract": "Description",
+    "noAbstract": "No description is published for this presentation."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the schedule",
+    "placeholder": "A word from a title, or a speaker's name",
+    "submit": "Search",
+    "hint": "Type a word from a session or presentation title, or a speaker's name.",
+    "count": "{sessions, plural, one {# session} other {# sessions}} and {talks, plural, one {# presentation} other {# presentations}} found.",
+    "sessions": "Sessions",
+    "talks": "Presentations"
+  },
+  "people": {
+    "title": "Speakers",
+    "intro": "{count, plural, one {# speaker is} other {# speakers are}} named on the presentations in this demo. Pick a letter of their surname."
+  },
+  "mySchedule": {
+    "title": "My Schedule",
+    "empty": "You have not saved any sessions yet. Open a session and choose Add to My Schedule.",
+    "count": "{count, plural, one {# session saved} other {# sessions saved}} in this browser.",
+    "add": "Add to My Schedule",
+    "remove": "Remove from My Schedule",
+    "row": "{start} – {end} · {room}"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "There is no page at this address in the demo.",
+    "home": "Go to the home page"
+  }
+}

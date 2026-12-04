@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "Evolution 2026 (Demo)",
+    "description": "A demo of the Evolution 2026 programme, with our matching added in gold."
+  },
+  "frame": {
+    "banner": "Evolution 2026",
+    "demo": "(Demo)",
+    "where": "Cleveland, OH · June 20–24, 2026",
+    "societies": "Society for the Study of Evolution · Society of Systematic Biologists · American Society of Naturalists",
+    "home": "Program home",
+    "nav": {
+      "program": "Program",
+      "types": "Sessions by Type",
+      "presenters": "Presenters",
+      "search": "Search/Filter Program"
+    },
+    "menu": "Menu",
+    "footer": "Evolution 2026 (Demo) is a mock-up of the Evolution 2026 programme, the joint meeting of SSE, SSB and ASN. It is not the meeting's own site.",
+    "source": "Sessions, rooms, talks and abstracts as the meeting's public programme and programme book list them.",
+    "sourceLink": "The meeting's online program",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page is not part of the Evolution 2026 (Demo) programme.",
+    "backHome": "Back to the program"
+  },
+  "home": {
+    "title": "Evolution 2026 Program",
+    "lead": "The in-person program of Evolution 2026, the joint meeting of the Society for the Study of Evolution, the Society of Systematic Biologists and the American Society of Naturalists, at the Huntington Convention Center in Cleveland, Ohio.",
+    "days": "Choose a day",
+    "dayLine": "{sessions, plural, one {# session} other {# sessions}} · {talks, plural, one {# presentation} other {# presentations}}",
+    "types": "Sessions by type",
+    "typeLine": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "day": {
+    "days": "Days",
+    "timeZone": "Times are listed in: {zone}",
+    "sessions": "{count, plural, one {# session} other {# sessions}}"
+  },
+  "types": {
+    "title": "Sessions by Type",
+    "intro": "Every session in the program carries one of these types.",
+    "sessions": "{count, plural, one {# session} other {# sessions}}",
+    "back": "All session types"
+  },
+  "session": {
+    "type": "Type",
+    "room": "Location",
+    "presentations": "Presentations",
+    "noTalks": "This {type} has no presentations, so no abstracts belong to it.",
+    "dayLink": "Back to {day}"
+  },
+  "talk": {
+    "authors": "Authors",
+    "session": "Session",
+    "abstract": "Abstract",
+    "noAbstract": "No abstract was printed for this presentation in the meeting's programme book.",
+    "otherTalks": "Other presentations in this session"
+  },
+  "presenters": {
+    "title": "Presenters",
+    "intro": "Every author of the presentations in this demo, by family name, with their presentations."
+  },
+  "search": {
+    "title": "Search/Filter Program",
+    "label": "Search sessions, presentations and authors",
+    "placeholder": "e.g. speciation, Drosophila, phylogenomics",
+    "button": "Search",
+    "prompt": "Type a word, a topic or an author's name to search the program.",
+    "results": "{count, plural, =0 {No results for “{query}”.} one {# result for “{query}”} other {# results for “{query}”}}",
+    "sessions": "Sessions",
+    "talks": "Presentations"
+  },
+  "ours": {
+    "switchLabel": "Show our version",
+    "theirs": "Their site",
+    "ours": "Our version",
+    "showingTheirs": "Showing their site, as the meeting has it.",
+    "showingOurs": "Showing our version: our changes are outlined in gold.",
+    "change": "Our change: {what}",
+    "waiting": "Matches appear here once the conference API is connected.",
+    "related": "related talks",
+    "relatedTitle": "Presentations related to this one",
+    "tracks": "sessions to visit",
+    "tracksTitle": "The symposia and session series to visit, ranked for your abstract",
+    "day": "best talks today",
+    "dayTitle": "The best presentations for you on this day",
+    "block": "sessions for this time block",
+    "blockTitle": "Up to two sessions to choose in this time block",
+    "session": "the talk to come for",
+    "sessionTitle": "The presentation in this session to come for"
+  }
+}
