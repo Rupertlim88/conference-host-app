@@ -94,3 +94,12 @@ look the user chose.
    *How:* code alone: one HTML page, built by a tool into one string beside the graph's; in the browser, it asks the
    host app's sign-in to start Google sign-in and goes where the answer says.
    *File:* `sign-in.mjs`
+
+### Serving it
+
+8. **Every answer the graph's app gives carries the security headers.** It tells the browser not to guess what kind
+   of file it got, not to send the page's full address to other sites, never to show the page inside another site, and
+   to reach the demo only over HTTPS. The graph's app answers nothing it does not add them to.
+   *How:* code alone: the web framework's settings add the headers to every path the app answers, and the hosting
+   tests read them back from the built app.
+   *File:* `next.config.mjs`

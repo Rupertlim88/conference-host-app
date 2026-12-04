@@ -12,6 +12,22 @@ test("the demo address is sent with the security headers, and with no-store", as
   expect(headers["cache-control"]).toBe("no-store");
 });
 
+test("every answer carries the security headers: a request, a redirect and a path not found", async ({ request }) => {
+  const answers = [
+    await request.get("/api/keep-alive"),
+    await request.get("/graph", { maxRedirects: 0 }),
+    await request.get("/organiser"),
+  ];
+  for (const res of answers) {
+    const headers = res.headers();
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["content-security-policy"]).toBe("frame-ancestors 'none'");
+    expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["strict-transport-security"]).toBe("max-age=63072000; includeSubDomains");
+  }
+});
+
 test("a visitor who has not signed in gets the graph's own sign-in page at the demo address", async ({ page }) => {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
   await page.goto("/");
