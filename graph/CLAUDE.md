@@ -60,9 +60,10 @@ look the user chose.
 
 5. **The header chooses what the graph shows: the conference, and an abstract of the test set or a paper's abstract pasted in.**
    A list chooses the conference among those the host app says the graph can show, the meeting's first; the
-   meeting's offers both ways, and any other only pasting. A segmented control switches between the two. From
-   the test set, a list offers the test set's abstracts tested, the demo's fixed abstract first, and choosing one
-   draws its matches. Pasting, the panel holds a form for a title, which may be left out, and an abstract, within the
+   meeting's offers both ways, and so does any other with abstracts of its own to choose from, opening straight on
+   the first of them; any other offers only pasting. A segmented control switches between the two. From
+   the test set, a list offers the test set's abstracts tested, the demo's fixed abstract first, or another
+   conference's own abstracts, and choosing one draws its matches. Pasting, the panel holds a form for a title, which may be left out, and an abstract, within the
    conference API's limits, with any control character, such as one copied from a PDF, made a space; sending it with
    the chosen conference shows the waiting state, counting the time since it was sent, until the matches are drawn,
    or shows that the text is none of the conference's papers, with a way to edit it, or that the API could not

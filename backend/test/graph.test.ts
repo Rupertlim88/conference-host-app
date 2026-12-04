@@ -53,13 +53,14 @@ function api(answer: ConnectionsAnswer = { status: "ok", connections: [], judgin
 }
 
 function deps(
-  opts: { meeting?: ConferenceApi; aaas?: ConferenceApi; aaasPapers?: Map<string, Paper> | null; testSet?: TestSet | null; fixed?: string | null } = {},
+  opts: { meeting?: ConferenceApi; aaas?: ConferenceApi; aaasPapers?: Map<string, Paper> | null; aaasAbstracts?: string[]; testSet?: TestSet | null; fixed?: string | null } = {},
 ): GraphDeps {
-  const conference = (id: string, name: string, client: ConferenceApi, papers: Map<string, Paper> | null): GraphConference => ({
+  const conference = (id: string, name: string, client: ConferenceApi, papers: Map<string, Paper> | null, abstracts: string[] = []): GraphConference => ({
     id,
     name,
     api: client,
     papers: async () => papers,
+    abstracts,
   });
   const fixed = opts.fixed === undefined ? "T3" : opts.fixed;
   return {
@@ -67,7 +68,7 @@ function deps(
     demo: { fixedAbstract: async () => (fixed ? ({ id: fixed } as never) : null) },
     conferences: [
       conference("ams-2027", LISTED[0]!.name, opts.meeting ?? api().client, MEETING),
-      conference("aaas-2027", LISTED[1]!.name, opts.aaas ?? api().client, opts.aaasPapers === undefined ? AAAS : opts.aaasPapers),
+      conference("aaas-2027", LISTED[1]!.name, opts.aaas ?? api().client, opts.aaasPapers === undefined ? AAAS : opts.aaasPapers, opts.aaasAbstracts),
     ],
   };
 }
@@ -77,10 +78,36 @@ const askers = [
   { id: "T2", title: "Talk T2" },
 ];
 
+describe("the graph of another conference's own abstract", () => {
+  test("is its matches in that conference, asked about with that conference's own API, its own abstracts to choose from", async () => {
+    const meeting = api();
+    const aaas = api({ status: "ok", connections: [connection("P2", "P3", 1)], judging: [] });
+    const view = await graphView({ conference: "aaas-2027" }, deps({ meeting: meeting.client, aaas: aaas.client, aaasAbstracts: ["P2"] }));
+    expect(aaas.asked).toEqual(["P2"]);
+    expect(meeting.asked).toEqual([]);
+    expect(view).toMatchObject({
+      status: "ready",
+      conferences: LISTED,
+      askers: [{ id: "P2", title: AAAS.get("P2")!.title }],
+      graph: { abstract: { id: "P2", title: AAAS.get("P2")!.title }, talks: 2, matches: [{ id: "P3", title: AAAS.get("P3")!.title }] },
+    });
+  });
+
+  test("a conference with no abstracts of its own has none to choose from, and the API is not asked", async () => {
+    const aaas = api();
+    expect(await graphView({ conference: "aaas-2027", abstract: "P2" }, deps({ aaas: aaas.client }))).toEqual({ status: "empty", conferences: LISTED });
+    expect(aaas.asked).toEqual([]);
+  });
+
+  test("a conference the graph cannot show is not found", async () => {
+    await expect(graphView({ conference: "gsa-2027" }, deps())).rejects.toThrow(/cannot show that conference/);
+  });
+});
+
 describe("the graph of an abstract of the test set", () => {
   test("asks for the abstract's matches in the meeting's whole conference, and draws them as the meeting's papers, best first, naming the conferences the graph can show", async () => {
     const meeting = api({ status: "ok", connections: [connection("T1", "T3", 1), connection("T1", "T2", 2, { shared: ["technique"], kind: "core" })], judging: [] });
-    const view = await graphView("T1", deps({ meeting: meeting.client }));
+    const view = await graphView({ abstract: "T1" }, deps({ meeting: meeting.client }));
     expect(meeting.asked).toEqual(["T1"]);
     expect(view).toEqual({
       status: "ready",
@@ -116,7 +143,7 @@ describe("the graph of an abstract of the test set", () => {
   test("with no abstract named, or one the test set does not test, draws the first, the demo's fixed abstract", async () => {
     for (const named of [undefined, "T3", "nope"]) {
       const meeting = api();
-      const view = await graphView(named, deps({ meeting: meeting.client }));
+      const view = await graphView({ abstract: named }, deps({ meeting: meeting.client }));
       expect(meeting.asked).toEqual(["T1"]);
       expect(view).toMatchObject({ status: "ready", askers, graph: { abstract: { id: "T1" }, matches: [] } });
     }
@@ -124,26 +151,26 @@ describe("the graph of an abstract of the test set", () => {
 
   test("before a test set arrives, the only abstract to choose is the demo's fixed abstract", async () => {
     const meeting = api();
-    expect(await graphView(undefined, deps({ meeting: meeting.client, testSet: null }))).toMatchObject({ status: "ready", askers: [{ id: "T3", title: "Talk T3" }] });
+    expect(await graphView({}, deps({ meeting: meeting.client, testSet: null }))).toMatchObject({ status: "ready", askers: [{ id: "T3", title: "Talk T3" }] });
     expect(meeting.asked).toEqual(["T3"]);
   });
 
   test("with no abstract to show at all, says so, names the conferences, and asks nothing", async () => {
     const meeting = api();
-    expect(await graphView(undefined, deps({ meeting: meeting.client, testSet: null, fixed: null }))).toEqual({ status: "empty", conferences: LISTED });
+    expect(await graphView({}, deps({ meeting: meeting.client, testSet: null, fixed: null }))).toEqual({ status: "empty", conferences: LISTED });
     expect(meeting.asked).toEqual([]);
   });
 
   test("a match with a paper the meeting does not give is left out, and a paper the API lists twice keeps its first listing", async () => {
     const twice = { status: "ok" as const, connections: [connection("T1", "ELSEWHERE", 1), connection("T1", "T3", 2), connection("T1", "T3", 3)], judging: [] };
-    const view = await graphView("T1", deps({ meeting: api(twice).client }));
+    const view = await graphView({ abstract: "T1" }, deps({ meeting: api(twice).client }));
     expect(view.status === "ready" && view.graph.matches.map((m) => [m.id, m.score])).toEqual([["T3", 0.8]]);
   });
 
   test("says when the API is still judging, or cannot answer, naming the abstract", async () => {
     const judging = { status: "ok" as const, connections: [], judging: [{ basedOn: "T2", restriction: { type: "conference" as const } }] };
-    expect(await graphView("T2", deps({ meeting: api(judging).client }))).toEqual({ status: "judging", conferences: LISTED, askers, abstract: askers[1] });
-    expect(await graphView("T2", deps({ meeting: api({ status: "unavailable" }).client }))).toEqual({
+    expect(await graphView({ abstract: "T2" }, deps({ meeting: api(judging).client }))).toEqual({ status: "judging", conferences: LISTED, askers, abstract: askers[1] });
+    expect(await graphView({ abstract: "T2" }, deps({ meeting: api({ status: "unavailable" }).client }))).toEqual({
       status: "unavailable",
       conferences: LISTED,
       askers,

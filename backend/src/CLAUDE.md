@@ -226,7 +226,9 @@ Everything else is a lower level, written by Claude to carry out these specifica
    - **An abstract of the test set.** The abstracts to choose from are the latest test set's abstracts tested, or,
      before a test set arrives, the demo's fixed abstract; an abstract not among them gives the first, which is the
      demo's fixed abstract. The matching API is asked for the abstract's matches in the meeting's whole conference.
-     The answer also names the conferences the graph can show.
+     Another conference's abstracts to choose from are its own, asked about in its whole conference with its own key;
+     one with none has nothing to choose, and the API is not asked. The answer also names the conferences the graph
+     can show.
    - **A paper pasted in.** It is found among the chosen conference's papers: the one whose title is the pasted
      title, or else the one whose abstract holds the pasted text or is held in it, or else the one sharing most of
      its words with it, when they share at least two thirds; ignoring case, accents, spaces and punctuation. The
@@ -246,7 +248,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
     Advances papers of its 9 and 16 October 2026 issues, which the conference API holds as the conference
     `aaas-2027`, and ASCO's the 55 papers in ASCO journals of 2025 and 2026 that it holds as `asco-2027`; each paper
     is read from PubMed by its PubMed id, and each conference is asked about with its own key. Without that key, the
-    conference is still listed, and its matches are the answers the conference API gave earlier for it.
+    conference is still listed, and its matches are the answers the conference API gave earlier for it. ASCO's graph
+    opens on its demo's paper, 41616224; AAAS has no abstract of its own to open on.
     *How:* code alone: one list of the conferences other than the meeting's, each with its id, name, key setting and
     papers' PubMed ids, and the meeting's added first.
     *File:* `graph-conferences.ts`

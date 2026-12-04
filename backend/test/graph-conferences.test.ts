@@ -113,6 +113,12 @@ describe("the conferences the matches graph can show", () => {
     expect(asked).toEqual([[...asco.pubmedIds]]);
   });
 
+  test("ASCO opens on its demo's paper, 41616224, and AAAS on none, so it offers only pasting", () => {
+    const { list } = conferences();
+    expect(list[2]!.abstracts).toEqual(["41616224"]);
+    expect(list[1]!.abstracts).toEqual([]);
+  });
+
   test("ASCO is asked about with its own key, and without it its matches are the answers the API gave earlier", () => {
     savedFor.length = 0;
     const { list } = conferences({ url: "https://api.example.org", keys: { [AAAS_KEY]: "a".repeat(20) } });

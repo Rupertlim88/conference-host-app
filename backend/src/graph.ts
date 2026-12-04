@@ -6,6 +6,7 @@ import {
   PastedAbstractSchema,
   PastedAnswerSchema,
   type Graph,
+  type GraphInput,
   type GraphMatch,
   type GraphView,
   type PastedAbstract,
@@ -57,16 +58,23 @@ async function askersOf(deps: GraphDeps, papers: Map<string, Paper>) {
   return ids.flatMap((id) => (id && papers.has(id) ? [{ id, title: papers.get(id)!.title }] : []));
 }
 
-/** The graph of an abstract of the test set: its matches in the meeting's whole conference. One the test set does
- *  not test gives the first, the demo's fixed abstract. */
-export async function graphView(abstract: string | undefined, deps: GraphDeps): Promise<GraphView> {
+/** Another conference's own abstracts to choose from, only those among its papers, so each has its abstract. */
+const ownAbstracts = (conference: GraphConference, papers: Map<string, Paper>) =>
+  conference.abstracts.flatMap((id) => (papers.has(id) ? [{ id, title: papers.get(id)!.title }] : []));
+
+/** The graph of an abstract to choose from: its matches in its conference's whole conference. The meeting's are the
+ *  test set's abstracts, and another conference's its own; one not among them gives the first, which for the meeting's
+ *  is the demo's fixed abstract. */
+export async function graphView(input: GraphInput, deps: GraphDeps): Promise<GraphView> {
   const conferences = deps.conferences.map(({ id, name }) => ({ id, name }));
   const meeting = deps.conferences[0]!;
-  const papers = (await meeting.papers()) ?? new Map<string, Paper>();
-  const askers = await askersOf(deps, papers);
+  const conference = input.conference ? deps.conferences.find((c) => c.id === input.conference) : meeting;
+  if (!conference) throw new TRPCError({ code: "NOT_FOUND", message: "The graph cannot show that conference." });
+  const papers = (await conference.papers()) ?? new Map<string, Paper>();
+  const askers = conference === meeting ? await askersOf(deps, papers) : ownAbstracts(conference, papers);
   if (askers.length === 0) return { status: "empty", conferences };
-  const chosen = askers.find((a) => a.id === abstract) ?? askers[0]!;
-  const answer = await meeting.api.wholeConference(chosen.id);
+  const chosen = askers.find((a) => a.id === input.abstract) ?? askers[0]!;
+  const answer = await conference.api.wholeConference(chosen.id);
   if (answer.status === "unavailable") return { status: "unavailable", conferences, askers, abstract: chosen };
   if (!judged(answer)) return { status: "judging", conferences, askers, abstract: chosen };
   return { status: "ready", conferences, askers, graph: graphOf(papers.get(chosen.id)!, answer.connections, papers) };
@@ -136,7 +144,7 @@ export const graphRouter = router({
   view: viewerProcedure
     .input(GraphInputSchema)
     .output(GraphViewSchema)
-    .query(({ ctx, input }) => graphView(input.abstract, ctx)),
+    .query(({ ctx, input }) => graphView(input, ctx)),
   fromText: viewerProcedure
     .input(PastedAbstractSchema)
     .output(PastedAnswerSchema)
