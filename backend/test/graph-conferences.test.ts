@@ -67,11 +67,12 @@ afterEach(async () => {
 });
 
 describe("the conferences the matches graph can show", () => {
-  test("are the meeting's first, then AAAS's, each by its id at the conference API, with its name", () => {
+  test("are the meeting's first, then AAAS's, then ASCO's, each by its id at the conference API, with its name", () => {
     const { list } = conferences();
     expect(list.map(({ id, name }) => ({ id, name }))).toEqual([
       { id: "ams-2027", name: "AMS 2027 Annual Meeting" },
       { id: "aaas-2027", name: "AAAS: Science Advances, 9 and 16 October 2026" },
+      { id: "asco-2027", name: "ASCO: papers in ASCO journals, 2025 and 2026" },
     ]);
   });
 
@@ -100,6 +101,26 @@ describe("the conferences the matches graph can show", () => {
     expect(asked).toEqual([[...aaas.pubmedIds]]);
   });
 
+  test("ASCO's are its 55 papers in ASCO journals, read from PubMed by their ids", async () => {
+    const asco = OTHER_CONFERENCES.find((c) => c.id === "asco-2027")!;
+    expect(asco.pubmedIds).toHaveLength(55);
+    expect(new Set(asco.pubmedIds).size).toBe(55);
+    expect(asco.pubmedIds[0]).toBe("39303200");
+    expect(asco.pubmedIds).toContain("41616224");
+    expect(asco.pubmedIds.at(-1)).toBe("43024850");
+    const { list, asked } = conferences();
+    await list[2]!.papers();
+    expect(asked).toEqual([[...asco.pubmedIds]]);
+  });
+
+  test("ASCO is asked about with its own key, and without it its matches are the answers the API gave earlier", () => {
+    savedFor.length = 0;
+    const { list } = conferences({ url: "https://api.example.org", keys: { [AAAS_KEY]: "a".repeat(20) } });
+    expect(list[2]!.api).toBe(SAVED);
+    expect(savedFor).toEqual(["asco-2027"]);
+    expect(OTHER_CONFERENCES.find((c) => c.id === "asco-2027")!.keySetting).toBe("CONFERENCE_API_KEY_ASCO_2027");
+  });
+
   test("AAAS is asked about with its own key, at the matching API's address", async () => {
     const seen: { url: string; auth: string | undefined }[] = [];
     server = createServer((req, res) => {
@@ -120,7 +141,7 @@ describe("the conferences the matches graph can show", () => {
       const { list } = conferences(over);
       expect(list.map((c) => c.id)).toContain("aaas-2027");
       expect(list[1]!.api).toBe(SAVED);
-      expect(savedFor).toEqual(["aaas-2027"]);
+      expect(savedFor).toContain("aaas-2027");
     }
   });
 });

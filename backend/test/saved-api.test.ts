@@ -1,7 +1,7 @@
 import type { Connection } from "@repo/contracts/public";
 import { describe, expect, test } from "vitest";
 
-import { SAVED_ANSWERS, savedApi } from "../src/saved-api";
+import { SAVED_ANSWERS, savedApi, savedApiFor } from "../src/saved-api";
 
 const VERSION = "pv_8f3k2Qw9xLm0ZpT4vN7aBc";
 
@@ -51,5 +51,15 @@ describe("the answers the conference API gave earlier", () => {
 
   test("every answer kept for each conference fits the contract", () => {
     for (const answers of Object.values(SAVED_ANSWERS)) expect(() => savedApi(answers)).not.toThrow();
+  });
+
+  test("ASCO's demo abstract, 41616224, gets the matches the API gave for it, in its order", async () => {
+    const answer = await savedApiFor("asco-2027").wholeConference("41616224");
+    expect(answer.status).toBe("ok");
+    if (answer.status !== "ok") return;
+    expect(answer.connections.map((c) => [c.talks[1], c.score, c.kind])).toEqual([
+      ["42696691", 0.78, "unexpected"],
+      ["42550995", 0.65, "core"],
+    ]);
   });
 });

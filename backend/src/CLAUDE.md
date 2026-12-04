@@ -241,11 +241,12 @@ Everything else is a lower level, written by Claude to carry out these specifica
    whose body carries the text, for a pasted paper.
    *File:* `graph.ts`
 
-17. **The matches graph can show the meeting's conference and AAAS's, each with its own papers and key.** The
+17. **The matches graph can show the meeting's conference, AAAS's and ASCO's, each with its own papers and key.** The
     meeting's papers are the talks a send carries, asked about with the matching API's key. AAAS's are the 100 Science
     Advances papers of its 9 and 16 October 2026 issues, which the conference API holds as the conference
-    `aaas-2027`, each by its PubMed id, read from PubMed and asked about with AAAS's own key; without that key, AAAS
-    is still listed, and its matches are the answers the conference API gave earlier for it.
+    `aaas-2027`, and ASCO's the 55 papers in ASCO journals of 2025 and 2026 that it holds as `asco-2027`; each paper
+    is read from PubMed by its PubMed id, and each conference is asked about with its own key. Without that key, the
+    conference is still listed, and its matches are the answers the conference API gave earlier for it.
     *How:* code alone: one list of the conferences other than the meeting's, each with its id, name, key setting and
     papers' PubMed ids, and the meeting's added first.
     *File:* `graph-conferences.ts`

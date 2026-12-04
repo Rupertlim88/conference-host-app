@@ -1,4 +1,4 @@
-// The matches graph can show the meeting's conference and AAAS's, each with its own papers and key.
+// The matches graph can show the meeting's conference, AAAS's and ASCO's, each with its own papers and key.
 import type { TalkInput } from "@repo/contracts";
 import type { Society } from "@repo/host-contracts";
 
@@ -28,6 +28,20 @@ export const OTHER_CONFERENCES = [
     name: "AAAS: Science Advances, 9 and 16 October 2026",
     keySetting: "CONFERENCE_API_KEY_AAAS_2027",
     pubmedIds: [...range(42842643, 42842685), "42853912", ...range(42853914, 42853953), ...range(42873844, 42873859)],
+  },
+  {
+    id: "asco-2027",
+    name: "ASCO: papers in ASCO journals, 2025 and 2026",
+    keySetting: "CONFERENCE_API_KEY_ASCO_2027",
+    pubmedIds: [
+      "39303200", "39378392", "39393026", "39514826", "39571127", "39657078", "39671538", "39705615", "39761486",
+      "39772830", "40168636", "40179327", "40239134", "40294366", "40300120", "40479620", "40523209", "40577682",
+      "40623279", "40627813", "40644657", "40669018", "40690729", "40758955", "40789102", "40834324", "40924973",
+      "41086386", "41115255", "41115259", "41264897", "41329901", "41370738", "41411608", "41418080", "41494146",
+      "41512237", "41592271", "41616224", "41759057", "41791010", "42018969", "42090635", "42212672", "42218651",
+      "42218652", "42275626", "42284546", "42441924", "42497369", "42550995", "42696691", "42696696", "42771837",
+      "43024850",
+    ],
   },
 ] as const;
 

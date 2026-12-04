@@ -2,10 +2,11 @@
 import { MatchesSearchResponseSchema, type MatchesSearchResponse } from "@repo/contracts/public";
 
 import aaas2027 from "./saved-answers/aaas-2027.json";
+import asco2027 from "./saved-answers/asco-2027.json";
 import { unconfiguredApi, type ConferenceApi } from "./matching-api";
 
 /** The answers kept for each conference, by its id at the conference API, as their files hold them. */
-export const SAVED_ANSWERS: Record<string, unknown[]> = { "aaas-2027": aaas2027 };
+export const SAVED_ANSWERS: Record<string, unknown[]> = { "aaas-2027": aaas2027, "asco-2027": asco2027 };
 
 /** Each answer checked against the conference API's contract; one that does not fit stops the backend being built. */
 function checked(answers: unknown[]): MatchesSearchResponse[] {
