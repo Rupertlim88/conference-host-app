@@ -570,6 +570,884 @@
             "programmeVersion": "pv_demoLocalOhbm2027_0000"
           }
         ]
+      },
+      {
+        "talk": "41895546",
+        "title": "Decoding brain-heart dynamics: Effective connectivity predictors of heart rate variability.",
+        "connections": [
+          {
+            "talks": [
+              "41895546",
+              "40780573"
+            ],
+            "titles": [
+              "Decoding brain-heart dynamics: Effective connectivity predictors of heart rate variability.",
+              "Dynamic changes in orbitofrontal-hippocampal connectivity linked to cognitive map formation in humans."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.74,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study uses dynamic causal modelling, as this study does, to estimate each person's directed and self-connection strengths among regions and relates them to individual differences, in its case navigation performance and strategy preference. Its question is how regions interact to form and use cognitive maps during a task, not how the brain and heart regulate each other. It shows the same modelling tied to behaviour rather than to a bodily rhythm.",
+              "The other study estimates directed connections among brain regions with dynamic causal modelling, the same kind of technique this study uses, and tests how well each person's connection strengths predict heart rate variability. It asks how the brain and heart regulate each other at rest rather than how regions build and use a cognitive map. It shows the same modelling applied to resting data across 100 regions and tied to a bodily measure instead of behaviour."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find how several independently graded sources of task difficulty each affect performance and the activity of separate regions of a system.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find how a set of regions change their coordination with one another while an internal representation of a task space is formed and used.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find how several independently graded sources of task difficulty each affect performance and the activity of separate regions of a system.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find how a set of regions change their coordination with one another while an internal representation of a task space is formed and used.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much the directed couplings within each node set reveal about between-individual differences in the variability of a peripheral output that the network regulates.",
+                  "technique": "Photoplethysmography, an optical technique that measures changes in light absorbed by tissue, which records a periodic pulse signal from whose beat-to-beat timing variability metrics in the time, frequency and entropy domains are derived."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much the directed couplings within each node set reveal about between-individual differences in the variability of a peripheral output that the network regulates.",
+                  "technique": "Photoplethysmography, an optical technique that measures changes in light absorbed by tissue, which records a periodic pulse signal from whose beat-to-beat timing variability metrics in the time, frequency and entropy domains are derived."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Not stated."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "41895546",
+              "42052505"
+            ],
+            "titles": [
+              "Decoding brain-heart dynamics: Effective connectivity predictors of heart rate variability.",
+              "Causal mechanisms of individual differences in hemispheric lateralization of the face perception network: A DCM-PEB approach."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.7,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study uses dynamic causal modelling with group-level Bayesian analysis to relate each person's directed and self-inhibitory connection strengths to individual differences, as this study relates directed connections to heart rate variability. Its question, which network interactions explain how strongly one hemisphere dominates face processing, differs from this study's question about brain-heart regulation. The shared modelling makes its treatment of individual differences useful to compare.",
+              "The other study also estimates directed connection strengths with dynamic causal modelling and relates them to differences between people, in its case heart rate variability measured with a pulse sensor. It asks how the brain and heart regulate each other at rest, not what drives hemispheric dominance, and it predicts the outcome with cross-validated regression across 100 regions. It shows the same kind of modelling applied to a much larger network."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how much the directed couplings within each node set reveal about between-individual differences in the variability of a peripheral output that the network regulates.",
+                  "technique": "Photoplethysmography, an optical technique that measures changes in light absorbed by tissue, which records a periodic pulse signal from whose beat-to-beat timing variability metrics in the time, frequency and entropy domains are derived."
+                },
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much the directed couplings within each node set reveal about between-individual differences in the variability of a peripheral output that the network regulates.",
+                  "technique": "Photoplethysmography, an optical technique that measures changes in light absorbed by tissue, which records a periodic pulse signal from whose beat-to-beat timing variability metrics in the time, frequency and entropy domains are derived."
+                },
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                },
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "40800916",
+        "title": "Lesion-network mapping in task-dependent frequencies uncovers remote consequences of focal damage.",
+        "connections": [
+          {
+            "talks": [
+              "40800916",
+              "41110655"
+            ],
+            "titles": [
+              "Lesion-network mapping in task-dependent frequencies uncovers remote consequences of focal damage.",
+              "Resolving whole-brain alpha traveling waves across brain states."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.84,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study gets its main evidence the same way as this study: multichannel recording of electrical potentials at many surface sensors, analysed within a frequency band to resolve the spatial pattern of the underlying activity. Its question differs: it splits resting oscillations into travelling-wave components and relates them to changes of state, while this study asks whether focal damage removes selective responses at the lesion and at a remote site. Its decomposition shows another way to read spatial structure from the same kind of recording.",
+              "The other study gets its main evidence the same way as this study: multichannel recording of electrical potentials at many surface sensors, analysed by frequency band to find where in space the activity lies. It uses stimulus-evoked responses in one patient with a focal lesion to locate lost selective responses at the damaged site and at a remote, intact site, a question this study does not ask. It shows how the same kind of recording can map local and remote loss of function."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find where reduced signal power lies among the underlying sources and how steeply each source region's selective response falls as the stimulus is degraded step by step.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find whether the strength, direction and shape of separated propagating-wave components differ between a system's functional states and follow fast changes in its state.",
+                  "technique": "Multichannel surface electrode recording, which measures time-varying electrical potentials at many points across a surface to capture the spatial and temporal patterns of band-limited oscillations under a baseline condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the damaged region of a system loses its selective response, and in which frequency ranges.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find whether the strength, direction and shape of separated propagating-wave components differ between a system's functional states and follow fast changes in its state.",
+                  "technique": "Multichannel surface electrode recording, which measures time-varying electrical potentials at many points across a surface to capture the spatial and temporal patterns of band-limited oscillations under a baseline condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the damaged region of a system loses its selective response, and in which frequency ranges.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find how oscillatory activity recorded across a whole system separates into propagating-wave components, each with its own independent direction, whose combination reproduces the observed spreading patterns.",
+                  "technique": "Multichannel surface electrode recording, which measures time-varying electrical potentials at many points across a surface to capture the spatial and temporal patterns of band-limited oscillations under a baseline condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find where reduced signal power lies among the underlying sources and how steeply each source region's selective response falls as the stimulus is degraded step by step.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find how oscillatory activity recorded across a whole system separates into propagating-wave components, each with its own independent direction, whose combination reproduces the observed spreading patterns.",
+                  "technique": "Multichannel surface electrode recording, which measures time-varying electrical potentials at many points across a surface to capture the spatial and temporal patterns of band-limited oscillations under a baseline condition."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "40800916",
+              "42253605"
+            ],
+            "titles": [
+              "Lesion-network mapping in task-dependent frequencies uncovers remote consequences of focal damage.",
+              "Towards precision EEG connectomics: Evaluating the benefits of dense sampling."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.83,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study rests on the same kind of recording as this study: multichannel electrical potentials at many surface sensors, analysed through their rhythmic components. Its question is different: how reliably each measure of coupling between recording sites identifies individuals and group effects as more data are collected, and how passive signal mixing biases these measures. It does not study damage or remote loss of function.",
+              "The other study rests on the same kind of recording as this study: multichannel electrical potentials at many surface sensors, analysed through their rhythmic components. It uses stimulus-evoked responses in one patient with a focal lesion to locate where power and selective responses are lost, at the lesion and at a remote site, rather than measuring coupling between sites or its reliability. It shows a single-case, localising use of the same kind of recording."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find where reduced signal power lies among the underlying sources and how steeply each source region's selective response falls as the stimulus is degraded step by step.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find how the re-identification of individuals and the stability of group differences change for each coupling measure as the amount of recorded data grows.",
+                  "technique": "Multichannel surface-electrode recording of electrical potentials, repeated densely across several sessions per participant, which captures continuous time series of electrical activity at many sites for every individual."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the damaged region of a system loses its selective response, and in which frequency ranges.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find how the re-identification of individuals and the stability of group differences change for each coupling measure as the amount of recorded data grows.",
+                  "technique": "Multichannel surface-electrode recording of electrical potentials, repeated densely across several sessions per participant, which captures continuous time series of electrical activity at many sites for every individual."
+                }
+              ],
+              [
+                {
+                  "intent": "Find where reduced signal power lies among the underlying sources and how steeply each source region's selective response falls as the stimulus is degraded step by step.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find whether each way of measuring coupling between recorded signals tells individuals apart only because of passive signal mixing, and how strongly each is affected.",
+                  "technique": "Null-model forward simulation built on each individual's own geometry, which generates signals containing no true coupling so that apparent individual distinguishability arising only from passive signal mixing can be detected."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "40800916",
+              "40532932"
+            ],
+            "titles": [
+              "Lesion-network mapping in task-dependent frequencies uncovers remote consequences of focal damage.",
+              "Analgesic aftereffects of alpha high-definition transcranial alternating current stimulation over the DLPFC during experimental pain."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 3,
+            "score": 0.8,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study measures the same kind of evidence as this study: multichannel surface electrical recordings analysed as the strength of rhythmic activity in separate frequency bands for particular regions. Its question differs: whether an applied rhythmic stimulation changes a region's band-specific activity and lowers rated pain compared with a sham, while this study asks whether focal damage removes selective responses at the lesion and at a remote site. Its band-by-band comparison parallels how this study separates effects by frequency band.",
+              "The other study measures the same kind of evidence as this study: multichannel surface electrical recordings analysed as the strength of rhythmic activity in separate frequency bands for particular regions. It asks a different question, using stimulus-evoked responses in one patient with a focal lesion to find in which bands selective responses are lost at the damaged site and at an intact remote site. It shows the same band-by-band analysis applied to damage rather than to stimulation."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find where reduced signal power lies among the underlying sources and how steeply each source region's selective response falls as the stimulus is degraded step by step.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find which frequency bands of the targeted region's own rhythmic activity, including a band other than the one applied, the active stimulation changes from a resting baseline compared with an inert imitation.",
+                  "technique": "Non-invasive multichannel surface electrophysiological recording, which measures the strength of rhythmic electrical activity in separate frequency bands at a baseline and at later time points."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the damaged region of a system loses its selective response, and in which frequency ranges.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find which frequency bands of the targeted region's own rhythmic activity, including a band other than the one applied, the active stimulation changes from a resting baseline compared with an inert imitation.",
+                  "technique": "Non-invasive multichannel surface electrophysiological recording, which measures the strength of rhythmic electrical activity in separate frequency bands at a baseline and at later time points."
+                }
+              ],
+              [
+                {
+                  "intent": "Find where reduced signal power lies among the underlying sources and how steeply each source region's selective response falls as the stimulus is degraded step by step.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find whether an active rhythmic stimulation of a targeted region lowers the rated intensity of an induced sensation compared with an inert imitation, both while it is applied and after it ends.",
+                  "technique": "A self-report numeric rating scale, which records participants' own judgments of how intense a sensation is at repeated time points."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the damaged region of a system loses its selective response, and in which frequency ranges.",
+                  "technique": "Stimulus-evoked, high-density multichannel recording of surface electrical potentials, which measures the time-varying electrical activity that underlying sources produce at many surface sensors in response to controlled stimuli presented at graded levels of degradation."
+                },
+                {
+                  "intent": "Find whether an active rhythmic stimulation of a targeted region lowers the rated intensity of an induced sensation compared with an inert imitation, both while it is applied and after it ends.",
+                  "technique": "A self-report numeric rating scale, which records participants' own judgments of how intense a sensation is at repeated time points."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether, and in which frequency ranges, damage to one node of a network causes loss of selective function in intact nodes remote from the damage.",
+                  "technique": "Structural and functional magnetic resonance imaging, which noninvasively images internal anatomy and activity-related signal changes, giving reference maps of where damage lies and where remote function is lost."
+                },
+                {
+                  "intent": "Find which frequency bands of the targeted region's own rhythmic activity, including a band other than the one applied, the active stimulation changes from a resting baseline compared with an inert imitation.",
+                  "technique": "Non-invasive multichannel surface electrophysiological recording, which measures the strength of rhythmic electrical activity in separate frequency bands at a baseline and at later time points."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "40800742",
+        "title": "The efficacy of resting-state fMRI denoising pipelines for motion correction and behavioural prediction.",
+        "connections": [
+          {
+            "talks": [
+              "40800742",
+              "41878612"
+            ],
+            "titles": [
+              "The efficacy of resting-state fMRI denoising pipelines for motion correction and behavioural prediction.",
+              "The motion sensitivity and predictive utility of different estimates of interregional functional coupling in resting-state functional MRI."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.71,
+            "kind": "core",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study, but about measures of coupling between regional signals rather than cleaning pipelines: which option resists movement contamination while still predicting individuals' traits well. It scores each option the same way, with movement-connectivity correlations and cross-validated kernel ridge regression of many behavioural measures across two independent datasets. Its finding of a trade-off between motion resistance and prediction, with small differences in prediction, parallels this study's result.",
+              "The other study asks the same question as this study at an earlier step of the analysis: which cleaning pipeline resists movement contamination while still predicting individuals' traits. It scores each pipeline the same way, with motion quality-control metrics and kernel ridge regression of many behavioural measures across two independent datasets. It too finds a trade-off between motion reduction and prediction, with only modest differences in prediction, which complements this study's comparison of coupling measures."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations removes the contamination that subject movement leaves in recorded signals.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find whether the choice among alternative measures of dependence between paired activity signals materially changes the size of the associations they yield with individual outcomes.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations strengthens the relation between recorded signals and individuals' traits.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find whether the choice among alternative measures of dependence between paired activity signals materially changes the size of the associations they yield with individual outcomes.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether any cleaning operation both lowers movement-linked contamination and strengthens signal-trait relations at once, consistently across independent samples.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations strengthens the relation between recorded signals and individuals' traits.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether any cleaning operation both lowers movement-linked contamination and strengthens signal-trait relations at once, consistently across independent samples.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find whether the choice among alternative measures of dependence between paired activity signals materially changes the size of the associations they yield with individual outcomes.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations removes the contamination that subject movement leaves in recorded signals.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations strengthens the relation between recorded signals and individuals' traits.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how much information about individual differences in outcomes each of several alternative measures of dependence between paired activity signals retains.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether any cleaning operation both lowers movement-linked contamination and strengthens signal-trait relations at once, consistently across independent samples.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Frame-to-frame displacement estimation from an image time series, which gives how much each subject moved between successive frames and so each subject's overall movement level."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations strengthens the relation between recorded signals and individuals' traits.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Frame-to-frame displacement estimation from an image time series, which gives how much each subject moved between successive frames and so each subject's overall movement level."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far each of several cleaning operations removes the contamination that subject movement leaves in recorded signals.",
+                  "technique": "Functional magnetic resonance imaging recorded at rest and reused from existing archived datasets, which yields time series of activity-related signal at many points across an imaged volume."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Frame-to-frame displacement estimation from an image time series, which gives how much each subject moved between successive frames and so each subject's overall movement level."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "42675020",
+        "title": "Transient Elevation and Subsequent Normalization of Brain Age Gap During the Postpartum Period.",
+        "connections": [
+          {
+            "talks": [
+              "42675020",
+              "42400108"
+            ],
+            "titles": [
+              "Transient Elevation and Subsequent Normalization of Brain Age Gap During the Postpartum Period.",
+              "Early Adulthood Signatures of Motherhood in Brain Aging."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.71,
+            "kind": "core",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether going through motherhood shifts the brain's predicted age away from chronological age, which regions carry the shift, and whether it goes with cognitive performance. It uses the same technique, a learned model that predicts age from structural MRI. It finds a younger brain age in mothers years after childbirth in a large cross-sectional sample, which sets this study's transient elevation and normalization within the first postpartum year in a longer view.",
+              "The other study asks the same question as this study: whether motherhood shifts the brain's predicted age away from chronological age, which regions carry the shift, and whether it goes with cognition. It uses the same learned age prediction from structural MRI, but follows postpartum women and matched controls at about 3 and 12 months, finding an early elevation that normalizes. That trajectory shows the first year after childbirth, which a cross-sectional sample taken years later cannot show."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether how far a subject's structure departs from that expected for their age goes with their measured performance, symptoms and self-reported difficulties.",
+                  "technique": "Magnetic resonance imaging, which maps the internal structure of an object without cutting into it, from the radio signals that atomic nuclei give off in a strong magnetic field."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether how far a subject's structure departs from that expected for their age goes with their measured performance, symptoms and self-reported difficulties.",
+                  "technique": "Magnetic resonance imaging, which maps the internal structure of an object without cutting into it, from the radio signals that atomic nuclei give off in a strong magnetic field."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which group of structural features most selectively carries the exposed group's early departure from the reference and whether its share later returns to the reference.",
+                  "technique": "Magnetic resonance imaging, which maps the internal structure of an object without cutting into it, from the radio signals that atomic nuclei give off in a strong magnetic field."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which group of structural features most selectively carries the exposed group's early departure from the reference and whether its share later returns to the reference.",
+                  "technique": "Magnetic resonance imaging, which maps the internal structure of an object without cutting into it, from the radio signals that atomic nuclei give off in a strong magnetic field."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a structural change seen early in an exposed group, judged against matched unexposed subjects observed at the same intervals, is temporary and adaptive or lasting.",
+                  "technique": "Repeated-measures longitudinal observation with a matched control group, which tracks how each subject's measured quantities change between an early and a late timepoint, compared with a reference group observed at the same intervals."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a structural change seen early in an exposed group, judged against matched unexposed subjects observed at the same intervals, is temporary and adaptive or lasting.",
+                  "technique": "Repeated-measures longitudinal observation with a matched control group, which tracks how each subject's measured quantities change between an early and a late timepoint, compared with a reference group observed at the same intervals."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether how far a subject's structure departs from that expected for their age goes with their measured performance, symptoms and self-reported difficulties.",
+                  "technique": "Standardized cognitive performance testing, which scores how well each individual holds and manipulates information over short intervals."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether how far a subject's structure departs from that expected for their age goes with their measured performance, symptoms and self-reported difficulties.",
+                  "technique": "Standardized cognitive performance testing, which scores how well each individual holds and manipulates information over short intervals."
+                },
+                {
+                  "intent": "Find whether people who have gone through a given life transition already show a lower apparent age of an organ, as a whole and part by part, at an earlier life stage than the one where such a difference has been reported.",
+                  "technique": "Structural magnetic resonance imaging, which non-invasively produces three-dimensional images of the internal anatomy of a living subject, from which the sizes and shapes of its parts can be measured."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "42052505",
+        "title": "Causal mechanisms of individual differences in hemispheric lateralization of the face perception network: A DCM-PEB approach.",
+        "connections": [
+          {
+            "talks": [
+              "42052505",
+              "40780573"
+            ],
+            "titles": [
+              "Causal mechanisms of individual differences in hemispheric lateralization of the face perception network: A DCM-PEB approach.",
+              "Dynamic changes in orbitofrontal-hippocampal connectivity linked to cognitive map formation in humans."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.82,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: which directed influences between regions of a network, and each region's regulation of itself, account for differences between individuals. It links these strengths to performance and preferred strategy, where this study links them to how strongly one side of the network dominates. In both, the strength of a region's self-connection turns out to matter, so the other study shows the same kind of question answered for a behavioural outcome.",
+              "The other study asks the same question as this study: which directed influences between regions of a network, and each region's regulation of itself, account for differences between individuals. It explains individual differences in how strongly one side of a two-sided network dominates, where this study explains differences in performance and preferred strategy. It too finds that a region's self-connection matters, and it also tests whether the explaining influences lie within regions or between them."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether each individual's directed and self-regulating connection strengths among a set of regions account for differences in performance and preferred strategy.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how several independently graded sources of task difficulty each affect performance and the activity of separate regions of a system.",
+                  "technique": "Task-based functional magnetic resonance imaging, which records changes in blood-oxygenation signals across a volume over time while subjects perform a task, to map which regions become more or less active under each task condition."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "42052505",
+              "41895546"
+            ],
+            "titles": [
+              "Causal mechanisms of individual differences in hemispheric lateralization of the face perception network: A DCM-PEB approach.",
+              "Decoding brain-heart dynamics: Effective connectivity predictors of heart rate variability."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.7,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study also estimates directed connection strengths with dynamic causal modelling and relates them to differences between people, in its case heart rate variability measured with a pulse sensor. It asks how the brain and heart regulate each other at rest, not what drives hemispheric dominance, and it predicts the outcome with cross-validated regression across 100 regions. It shows the same kind of modelling applied to a much larger network.",
+              "The other study uses dynamic causal modelling with group-level Bayesian analysis to relate each person's directed and self-inhibitory connection strengths to individual differences, as this study relates directed connections to heart rate variability. Its question, which network interactions explain how strongly one hemisphere dominates face processing, differs from this study's question about brain-heart regulation. The shared modelling makes its treatment of individual differences useful to compare."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how much the directed couplings within each node set reveal about between-individual differences in the variability of a peripheral output that the network regulates.",
+                  "technique": "Photoplethysmography, an optical technique that measures changes in light absorbed by tissue, which records a periodic pulse signal from whose beat-to-beat timing variability metrics in the time, frequency and entropy domains are derived."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how much the directed couplings within each node set reveal about between-individual differences in the variability of a peripheral output that the network regulates.",
+                  "technique": "Photoplethysmography, an optical technique that measures changes in light absorbed by tissue, which records a periodic pulse signal from whose beat-to-beat timing variability metrics in the time, frequency and entropy domains are derived."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how strongly each unit of a two-sided network influences the others and inhibits itself in each individual, and how a condition changes these influences.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how the variability of the regulated peripheral output in turn drives activity in each region of the regulating network.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which influences within and between units of a two-sided network account for individual differences in how strongly one side dominates, and whether they lie within the units or between them.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find the directed coupling strengths among the parts of a core, an extended and an outside set of nodes from their observed resting activity.",
+                  "technique": "Functional magnetic resonance imaging, which records time series of activity-related signal changes at many locations across the imaged volume while the subject is at rest."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "40851912",
+        "title": "Cortical travelling waves relate to variation in personality traits.",
+        "connections": [
+          {
+            "talks": [
+              "40851912",
+              "41110655"
+            ],
+            "titles": [
+              "Cortical travelling waves relate to variation in personality traits.",
+              "Resolving whole-brain alpha traveling waves across brain states."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.89,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study gets its main result the same way as this study: it records resting scalp electrical activity at many sensors and decomposes the alpha oscillations into travelling waves with their own strength and direction, using its own decomposition method rather than a three-dimensional Fourier transform. Its question differs, since it relates wave components to cognitive states and sedation rather than to stable personality traits. Its rotational, longitudinal and horizontal components are another way to measure the waves this study relates to traits.",
+              "The other study gets its main result the same way as this study: it records resting scalp electrical activity at many sensors and measures how strongly alpha oscillations travel in each direction, here with a three-dimensional Fourier transform. Its question differs, since it relates wave strength to stable personality traits across 300 people rather than to changes in brain state. It shows that the direction of travelling waves also differs between individuals in ways linked to traits."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether how strongly each individual's resting activity propagates in each direction across an extended tissue covaries across individuals with their scores on stable dispositions.",
+                  "technique": "Multichannel surface electrophysiological recording, which measures how electrical potentials vary over time across an array of sensor sites."
+                },
+                {
+                  "intent": "Find whether the strength, direction and shape of separated propagating-wave components differ between a system's functional states and follow fast changes in its state.",
+                  "technique": "Multichannel surface electrode recording, which measures time-varying electrical potentials at many points across a surface to capture the spatial and temporal patterns of band-limited oscillations under a baseline condition."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether how strongly each individual's resting activity propagates in each direction across an extended tissue covaries across individuals with their scores on stable dispositions.",
+                  "technique": "Multichannel surface electrophysiological recording, which measures how electrical potentials vary over time across an array of sensor sites."
+                },
+                {
+                  "intent": "Find how oscillatory activity recorded across a whole system separates into propagating-wave components, each with its own independent direction, whose combination reproduces the observed spreading patterns.",
+                  "technique": "Multichannel surface electrode recording, which measures time-varying electrical potentials at many points across a surface to capture the spatial and temporal patterns of band-limited oscillations under a baseline condition."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
       }
     ]
   }

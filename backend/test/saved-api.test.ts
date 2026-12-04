@@ -72,4 +72,9 @@ describe("the answers the conference API gave earlier", () => {
       ["41878612", 0.66, "unexpected"],
     ]);
   });
+
+  test("OHBM's saved answers hold all three parts the API session sent: a paper of the last part gets its matches", async () => {
+    const answer = await savedApiFor("ohbm-2027").wholeConference("40851912");
+    expect(answer).toMatchObject({ status: "ok", connections: [{ talks: ["40851912", "41110655"], score: 0.89 }] });
+  });
 });
