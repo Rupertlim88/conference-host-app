@@ -16,7 +16,9 @@ const askers = [
 const conferences = [
   { id: "ams-2027", name: "AMS 2027 Annual Meeting" },
   { id: "aaas-2027", name: "AAAS: Science Advances" },
+  { id: "asco-2027", name: "ASCO: papers in ASCO journals" },
 ];
+const ASCO_PAPER = { id: "P9", title: "Circulating tumour DNA after surgery" };
 const graphOf = (id) => ({
   abstract: { id, title: askers.find((a) => a.id === id).title, text: `The abstract of ${id}.` },
   talks: 12,
@@ -64,7 +66,17 @@ after(async () => {
 beforeEach(async () => {
   seen = [];
   answers = {
-    "graph.view": [(input) => ({ status: "ready", conferences, askers, graph: graphOf(JSON.parse(input).abstract ?? "T1") })],
+    "graph.view": [
+      (input) => {
+        const asked = JSON.parse(input);
+        if (asked.conference === "aaas-2027") return { status: "empty", conferences };
+        if (asked.conference === "asco-2027") {
+          const graph = { abstract: { ...ASCO_PAPER, text: "Tumour DNA in blood." }, talks: 54, matches: [match("P8", { title: "Breast cancer ctDNA" })] };
+          return { status: "ready", conferences, askers: [ASCO_PAPER], graph };
+        }
+        return { status: "ready", conferences, askers, graph: graphOf(asked.abstract ?? "T1") };
+      },
+    ],
   };
   page?.context().close();
   const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
@@ -89,7 +101,7 @@ test("opens on the demo's fixed abstract with its matches, offers the test set's
   await until(async () => (await panelText()).includes("2 matches among 12 talks"), "the abstract's summary");
   assert.match(await panelText(), /The abstract[\s\S]*Hail over Colorado[\s\S]*The abstract of T1\.[\s\S]*Its matches[\s\S]*Talk T3[\s\S]*Talk T4/);
   assert.deepEqual(await page.locator("#asker option").allTextContents(), ["Hail over Colorado", "Lake-effect snow"]);
-  assert.deepEqual(await page.locator("#conference option").allTextContents(), ["AMS 2027 Annual Meeting", "AAAS: Science Advances"]);
+  assert.deepEqual(await page.locator("#conference option").allTextContents(), ["AMS 2027 Annual Meeting", "AAAS: Science Advances", "ASCO: papers in ASCO journals"]);
   assert.equal(await page.locator("#conference").inputValue(), "ams-2027");
   assert.equal(await page.locator("#subject").textContent(), "Hail over Colorado");
   assert.match(await page.locator("#counts").textContent(), /2 matches · 12 talks · 1 different field/);
@@ -157,6 +169,7 @@ test("another conference offers only pasting, sends its own id with the text, an
   await page.goto(`${base}/graph`);
   await until(async () => (await panelText()).includes("Its matches"), "the first graph");
   await page.locator("#conference").selectOption("aaas-2027");
+  await until(async () => (await panelText()).includes("Paste an abstract"), "the paste form");
   assert.equal(await page.getByRole("button", { name: "From the test set" }).isVisible(), false);
   assert.equal(await page.locator("#asker").isVisible(), false);
   assert.match(await panelText(), /Paste an abstract[\s\S]*one of AAAS: Science Advances's papers/);
@@ -170,6 +183,17 @@ test("another conference offers only pasting, sends its own id with the text, an
   await until(async () => (await panelText()).includes("Hail over Colorado"), "the test set's abstract");
   assert.equal(await page.getByRole("button", { name: "From the test set" }).isVisible(), true);
   assert.equal(await page.locator("#asker").isVisible(), true);
+});
+
+test("a conference with an abstract of its own opens straight on its graph, asked about with the conference's id", async () => {
+  await page.goto(`${base}/graph`);
+  await until(async () => (await panelText()).includes("Its matches"), "the first graph");
+  await page.locator("#conference").selectOption("asco-2027");
+  await until(async () => (await panelText()).includes("1 match among 54 talks"), "ASCO's paper's graph");
+  assert.match(await panelText(), /Circulating tumour DNA after surgery[\s\S]*Breast cancer ctDNA/);
+  assert.deepEqual(seen.filter((s) => s.request === "graph.view").map((s) => JSON.parse(new URL(s.address, base).searchParams.get("input"))).at(-1), { conference: "asco-2027" });
+  assert.equal(await page.locator("#asker").isVisible(), true);
+  assert.equal(await page.getByRole("button", { name: "Paste an abstract" }).isVisible(), true);
 });
 
 test("a text that is none of the conference's papers is said to be so, and the text comes back to edit", async () => {

@@ -58,8 +58,9 @@ Everything else is a lower level, written by Claude to carry out these specifica
    *How:* code alone: zod's own conversion to JSON Schema, run by a command, and a test that compares each file with it.
    *File:* `json-schema/`
 
-7. **The matches graph's two requests have fixed forms.** Asking for the graph of an abstract of the test set names
-   the abstract, or none for the demo's fixed abstract; pasting an abstract names the conference, or none for the
+7. **The matches graph's two requests have fixed forms.** Asking for the graph of an abstract to choose from names
+   the conference, or none for the meeting's, and the abstract, or none for the first, which for the meeting's is the
+   demo's fixed abstract; pasting an abstract names the conference, or none for the
    meeting's, and sends a title, which may be left out, and a text, within the limits the conference API's
    contract sets for them. The answer for an abstract of the test set names the conferences the graph can show, each
    with its id and name, the first being the meeting's, and the abstracts to choose from, and is the graph, the

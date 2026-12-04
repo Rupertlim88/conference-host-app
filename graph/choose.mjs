@@ -16,8 +16,9 @@ export function cleanText(text) {
 }
 
 /** Wires the header's controls to the picture: the conference list; for the meeting's conference, the test set's
- *  abstracts, each drawn when chosen, or the paste form; for any other, only the paste form. A pasted paper is sent
- *  with its conference. Only the latest choice is drawn; an earlier one still being asked about stops. */
+ *  abstracts, each drawn when chosen, or the paste form; for any other, its own abstracts the same way when it has
+ *  some, or else only the paste form. A pasted paper is sent with its conference. Only the latest choice is drawn; an
+ *  earlier one still being asked about stops. */
 export function start(picture, fetcher = fetch) {
   const conferenceList = document.getElementById("conference");
   const modes = document.querySelector(".modes");
@@ -84,7 +85,9 @@ export function start(picture, fetcher = fetch) {
     const mine = ++latest;
     stopClock();
     pasting(false);
-    const answer = await untilJudged(() => askHost("graph.view", id ? { abstract: id } : {}, { fetcher }), {
+    modes.hidden = false;
+    const asked = { ...(meetingChosen() ? {} : { conference }), ...(id ? { abstract: id } : {}) };
+    const answer = await untilJudged(() => askHost("graph.view", asked, { fetcher }), {
       stillWanted: () => mine === latest,
       onJudging: (judging) => {
         offerConferences(judging.conferences);
@@ -103,6 +106,9 @@ export function start(picture, fetcher = fetch) {
     } else if (answer.status === "unavailable") {
       offer(answer.askers, answer.abstract.id);
       picture.note(answer.abstract.title, "The matching API could not answer", "Nothing was drawn. Try again in a moment.", again);
+    } else if (answer.status === "empty" && !meetingChosen()) {
+      modes.hidden = true;
+      showForm();
     } else if (answer.status === "empty") {
       picture.note("No abstract yet", "No abstract yet", "The demo holds no abstract to match yet.");
     } else {
@@ -195,9 +201,7 @@ export function start(picture, fetcher = fetch) {
 
   conferenceList.addEventListener("change", () => {
     conference = conferenceList.value;
-    modes.hidden = !meetingChosen();
-    if (meetingChosen()) showAbstract(asker.value || abstractInAddress(location.search));
-    else showForm();
+    showAbstract(meetingChosen() ? abstractInAddress(location.search) : undefined);
   });
   fromTestSet.addEventListener("click", () => showAbstract(asker.value || abstractInAddress(location.search)));
   paste.addEventListener("click", showForm);

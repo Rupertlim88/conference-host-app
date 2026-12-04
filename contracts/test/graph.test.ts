@@ -23,6 +23,8 @@ describe("asking for the graph of an abstract of the test set", () => {
     expect(GraphInputSchema.parse({ abstract: "498388" })).toEqual({ abstract: "498388" });
     expect(GraphInputSchema.parse({})).toEqual({});
     expect(GraphInputSchema.safeParse({ abstract: "../etc" }).success).toBe(false);
+    expect(GraphInputSchema.parse({ conference: "asco-2027", abstract: "41616224" })).toEqual({ conference: "asco-2027", abstract: "41616224" });
+    expect(GraphInputSchema.safeParse({ conference: "../asco" }).success).toBe(false);
   });
 
   test("is answered with the conferences the graph can show, the abstracts to choose from and the graph", () => {

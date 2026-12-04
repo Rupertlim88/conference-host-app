@@ -4,8 +4,9 @@ import { z } from "zod";
 
 import { Id } from "./programme";
 
-/** The graph of an abstract of the test set: the abstract, or none for the demo's fixed abstract. */
-export const GraphInputSchema = z.strictObject({ abstract: Id.optional() });
+/** The graph of an abstract to choose from: the conference, or none for the meeting's, and the abstract, or none for
+ *  the first, which for the meeting's is the demo's fixed abstract. */
+export const GraphInputSchema = z.strictObject({ conference: ConferenceIdSchema.optional(), abstract: Id.optional() });
 export type GraphInput = z.infer<typeof GraphInputSchema>;
 
 /** A paper's abstract pasted in: the conference, or none for the equipped UI's, a text, and a title that may be left

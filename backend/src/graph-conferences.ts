@@ -13,6 +13,8 @@ export interface GraphConference {
   name: string;
   api: ConferenceApi;
   papers(): Promise<Map<string, Paper> | null>;
+  /** The conference's own abstracts to choose from, the first opened on; the meeting's come from the test set. */
+  abstracts: readonly string[];
 }
 
 const MEETING_NAMES: Record<Society, string> = { ams: "AMS 2027 Annual Meeting" };
@@ -27,12 +29,14 @@ export const OTHER_CONFERENCES = [
     id: "aaas-2027",
     name: "AAAS: Science Advances, 9 and 16 October 2026",
     keySetting: "CONFERENCE_API_KEY_AAAS_2027",
+    abstracts: [],
     pubmedIds: [...range(42842643, 42842685), "42853912", ...range(42853914, 42853953), ...range(42873844, 42873859)],
   },
   {
     id: "asco-2027",
     name: "ASCO: papers in ASCO journals, 2025 and 2026",
     keySetting: "CONFERENCE_API_KEY_ASCO_2027",
+    abstracts: ["41616224"],
     pubmedIds: [
       "39303200", "39378392", "39393026", "39514826", "39571127", "39657078", "39671538", "39705615", "39761486",
       "39772830", "40168636", "40179327", "40239134", "40294366", "40300120", "40479620", "40523209", "40577682",
@@ -70,14 +74,16 @@ export function graphConferences(opts: {
     name: MEETING_NAMES[opts.society],
     api: opts.api,
     papers: () => meetingPapers(opts.store),
+    abstracts: [],
   };
-  const others = OTHER_CONFERENCES.map(({ id, name, keySetting, pubmedIds }): GraphConference => {
+  const others = OTHER_CONFERENCES.map(({ id, name, keySetting, pubmedIds, abstracts }): GraphConference => {
     const key = opts.keys[keySetting];
     return {
       id,
       name,
       api: opts.url && key ? conferenceApi({ url: opts.url, key, conference: id }) : opts.saved(id),
       papers: () => opts.pubmed.papers([...pubmedIds]),
+      abstracts,
     };
   });
   return [meeting, ...others];
