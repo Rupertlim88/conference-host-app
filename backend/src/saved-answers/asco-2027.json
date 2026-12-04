@@ -1,0 +1,1027 @@
+[
+  {
+    "abstracts": [
+      {
+        "talk": "41616224",
+        "title": "Tissue-Free Circulating Tumor DNA Assay and Patient Outcome in a Phase III Trial of FOLFOX-Based Adjuvant Chemotherapy (Alliance N0147).",
+        "connections": [
+          {
+            "talks": [
+              "41616224",
+              "42696691"
+            ],
+            "titles": [
+              "Tissue-Free Circulating Tumor DNA Assay and Patient Outcome in a Phase III Trial of FOLFOX-Based Adjuvant Chemotherapy (Alliance N0147).",
+              "Clinical Relevance of Post-Treatment Circulating Tumor DNA Detection in Early Breast Cancer Using a Tissue-Free Epigenomic Assay: A 2-Year Landmark Analysis."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.78,
+            "kind": "unexpected",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether finding a trace marker of leftover disease in a sample taken after treatment predicts later recurrence and death. It uses the same kind of reference-free methylation assay on cell-free DNA, read about two years after adjuvant chemotherapy rather than straight after surgery, and adds sensitivity and specificity for later distant recurrence.",
+              "The other study asks the same question as this study: whether a trace marker of leftover disease, detected after treatment, predicts how soon recurrence and death follow. It uses the same kind of reference-free methylation assay on cell-free DNA, taken after surgery and before adjuvant chemotherapy in a much larger cohort, and adds adjustment for known risk factors, the marker's amount and the mutations it carries."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find which individuals still carry residual disease after removal of its primary source, by detecting source-marked material in a sample taken before further treatment without reference to the removed tissue.",
+                  "technique": "A reference-free assay that reads chemical marks on genetic material, which detects whether material from a particular source is present in a mixed sample without a matched sample of that source."
+                },
+                {
+                  "intent": "Find how strongly a marker's status at a fixed point after an intervention is associated with the time until later events.",
+                  "technique": "Epigenomic profiling of cell-free DNA in a fluid sample, which detects, without needing a reference sample from the source tissue, whether trace DNA carrying a source-specific methylation signature is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find which individuals still carry residual disease after removal of its primary source, by detecting source-marked material in a sample taken before further treatment without reference to the removed tissue.",
+                  "technique": "A reference-free assay that reads chemical marks on genetic material, which detects whether material from a particular source is present in a mixed sample without a matched sample of that source."
+                },
+                {
+                  "intent": "Find how reliably a marker, read at a fixed time after an intervention without a reference sample from the source, picks out the cases that later have the event of interest and leaves out those that do not.",
+                  "technique": "Epigenomic profiling of cell-free DNA in a fluid sample, which detects, without needing a reference sample from the source tissue, whether trace DNA carrying a source-specific methylation signature is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far the presence and amount of residual disease marker predict each individual's hazard of later recurrence and death independently of known risk factors.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how strongly a marker's status at a fixed point after an intervention is associated with the time until later events.",
+                  "technique": "Epigenomic profiling of cell-free DNA in a fluid sample, which detects, without needing a reference sample from the source tissue, whether trace DNA carrying a source-specific methylation signature is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far the presence and amount of residual disease marker predict each individual's hazard of later recurrence and death independently of known risk factors.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find how reliably a marker, read at a fixed time after an intervention without a reference sample from the source, picks out the cases that later have the event of interest and leaves out those that do not.",
+                  "technique": "Epigenomic profiling of cell-free DNA in a fluid sample, which detects, without needing a reference sample from the source tissue, whether trace DNA carrying a source-specific methylation signature is present."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          },
+          {
+            "talks": [
+              "41616224",
+              "42550995"
+            ],
+            "titles": [
+              "Tissue-Free Circulating Tumor DNA Assay and Patient Outcome in a Phase III Trial of FOLFOX-Based Adjuvant Chemotherapy (Alliance N0147).",
+              "Evaluating the Prognostic Impact of IDH Mutations in Intrahepatic Cholangiocarcinoma."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.65,
+            "kind": "core",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether a marker predicts recurrence and death on its own once other risk factors are allowed for, and finds that its marker does not once co-occurring high-risk mutations are counted. Its marker is a tumour mutation found by sequencing, not leftover disease detected by a blood assay, so the two get their evidence in different ways.",
+              "The other study asks the same question as this study: whether a marker predicts recurrence and death on its own after adjusting for other risk factors, and finds that its marker does. Its marker is tumour DNA left in blood after surgery, detected by a methylation-based assay rather than by sequencing tumour mutations, so the two get their evidence in different ways."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find which individuals still carry residual disease after removal of its primary source, by detecting source-marked material in a sample taken before further treatment without reference to the removed tissue.",
+                  "technique": "A reference-free assay that reads chemical marks on genetic material, which detects whether material from a particular source is present in a mixed sample without a matched sample of that source."
+                },
+                {
+                  "intent": "Find whether carrying a given marker bears on the time to an adverse event on its own, apart from other co-occurring factors that also bear on that time.",
+                  "technique": "Massively parallel (next-generation) DNA sequencing, which reads many fragments of genetic material at once to find which sequence variants, such as point mutations and deletions, each sample carries."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how far the presence and amount of residual disease marker predict each individual's hazard of later recurrence and death independently of known risk factors.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether carrying a given marker bears on the time to an adverse event on its own, apart from other co-occurring factors that also bear on that time.",
+                  "technique": "Massively parallel (next-generation) DNA sequencing, which reads many fragments of genetic material at once to find which sequence variants, such as point mutations and deletions, each sample carries."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "41411608",
+        "title": "Timing of Adjuvant Chemotherapy After Gastrectomy in Patients With Stage II to III Gastric Cancer: A Target Trial Emulation Study.",
+        "connections": [
+          {
+            "talks": [
+              "41411608",
+              "43024850"
+            ],
+            "titles": [
+              "Timing of Adjuvant Chemotherapy After Gastrectomy in Patients With Stage II to III Gastric Cancer: A Target Trial Emulation Study.",
+              "Dasatinib Dose Optimization With Weekend Drug Holiday for Improved Tolerability in Chronic Myeloid Leukemia (DasaHIT): A German Chronic Myeloid Leukemia Alliance Randomized Trial."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.61,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether a departure from standard treatment timing, here planned weekend breaks in dosing, is worse than the standard by less than a preset margin at a fixed time point, and in which patients. It answers it with a randomized trial, where this study emulates one from observational data, so it shows how the same kind of question is settled by random assignment.",
+              "The other study asks the same question as this study: whether relaxing the standard treatment schedule, here by starting later, is worse than the standard by less than a preset margin on a fixed-time outcome, checked across patient groups. It answers it by emulating a trial in observational records with weighting, where this study randomly assigns patients, so the techniques differ while the question is shared."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a later start is worse than an earlier start by less than a margin of harm fixed in advance.",
+                  "technique": "Longitudinal time-to-event follow-up with administrative censoring, which records whether and when each individual has the outcome event from a defined start point until a fixed cut-off date."
+                },
+                {
+                  "intent": "Find whether a schedule with regular planned interruptions in use reaches a fixed-time outcome in a share of cases that falls short of uninterrupted use by less than a margin set in advance, and in which setting this holds.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a later start is worse than an earlier start by less than a margin of harm fixed in advance.",
+                  "technique": "Longitudinal time-to-event follow-up with administrative censoring, which records whether and when each individual has the outcome event from a defined start point until a fixed cut-off date."
+                },
+                {
+                  "intent": "Find whether regular planned interruptions in use change how often unwanted effects occur, and how those affected report their well-being, compared with uninterrupted use.",
+                  "technique": "Adverse-event monitoring with composite scoring, which records the unwanted effects each participant experiences and combines them into a single cumulative index."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "40690729",
+        "title": "Response-Adapted Surgical and Radiotherapy De-Escalation in Resectable Cutaneous Squamous Cell Cancer Using Pembrolizumab: The De-Squamate Study.",
+        "connections": [
+          {
+            "talks": [
+              "40690729",
+              "41264897"
+            ],
+            "titles": [
+              "Response-Adapted Surgical and Radiotherapy De-Escalation in Resectable Cutaneous Squamous Cell Cancer Using Pembrolizumab: The De-Squamate Study.",
+              "Immune Checkpoint Inhibitors for Mismatch Repair-Deficient Gastroesophageal Adenocarcinoma: Outcomes and Feasibility of Nonoperative Management at Mayo Clinic."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.71,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether cases whose condition a preceding treatment has fully cleared can safely skip the operation that would otherwise follow. It answers it by reviewing past cases in one institution's records, where this study enrols patients prospectively and decides who skips local treatment by metabolic imaging and biopsies, so its outcomes after skipping the operation are a direct point of comparison. The two do not share a main technique.",
+              "The other study asks the same question as this study: whether cases whose condition a preceding treatment has fully cleared can safely skip the operation that would otherwise follow. It tests this prospectively, with a predefined rule for who skips surgery and radiotherapy based on metabolic imaging and biopsies, where this study looks back at institutional records, so it shows how the same choice can be built into a trial. The two do not share a main technique."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether cases that fail the first response check show no surviving abnormality in the removed tissue, so that a further adjuvant intervention can be omitted.",
+                  "technique": "Histopathological examination of surgically removed specimens, which shows whether any residual abnormal tissue remains in the excised material."
+                },
+                {
+                  "intent": "Find whether leaving out the operation is feasible for cases whose condition the preceding treatment has fully cleared.",
+                  "technique": "Retrospective cohort record review, which finds past cases that meet set inclusion criteria in one institution's records and extracts what was recorded about their treatment, outcomes and follow-up."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether cases that meet a criterion of complete response, confirmed by two independent signals after a preceding intervention, can forgo the local interventions otherwise planned.",
+                  "technique": "Positron emission tomography with a radiolabeled tracer, which maps where a radioactive tracer is taken up inside a body to show whether metabolic activity remains at a target site."
+                },
+                {
+                  "intent": "Find whether leaving out the operation is feasible for cases whose condition the preceding treatment has fully cleared.",
+                  "technique": "Retrospective cohort record review, which finds past cases that meet set inclusion criteria in one institution's records and extracts what was recorded about their treatment, outcomes and follow-up."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether cases that fail the first response check show no surviving abnormality in the removed tissue, so that a further adjuvant intervention can be omitted.",
+                  "technique": "Histopathological examination of surgically removed specimens, which shows whether any residual abnormal tissue remains in the excised material."
+                },
+                {
+                  "intent": "Find how often a treatment given ahead of a possible operation, in a subtype of cases already known to respond to it, removes all detectable signs of the condition, keeps cases free of events over time and causes harm.",
+                  "technique": "Retrospective cohort record review, which finds past cases that meet set inclusion criteria in one institution's records and extracts what was recorded about their treatment, outcomes and follow-up."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether cases that meet a criterion of complete response, confirmed by two independent signals after a preceding intervention, can forgo the local interventions otherwise planned.",
+                  "technique": "Positron emission tomography with a radiolabeled tracer, which maps where a radioactive tracer is taken up inside a body to show whether metabolic activity remains at a target site."
+                },
+                {
+                  "intent": "Find how often a treatment given ahead of a possible operation, in a subtype of cases already known to respond to it, removes all detectable signs of the condition, keeps cases free of events over time and causes harm.",
+                  "technique": "Retrospective cohort record review, which finds past cases that meet set inclusion criteria in one institution's records and extracts what was recorded about their treatment, outcomes and follow-up."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the proportion of cases given a defined preceding intervention that reach a complete response by either of two non-overlapping checks.",
+                  "technique": "A prospective multicenter interventional trial, which gives a defined intervention on a fixed schedule to enrolled participants and records their outcomes."
+                },
+                {
+                  "intent": "Find how often a treatment given ahead of a possible operation, in a subtype of cases already known to respond to it, removes all detectable signs of the condition, keeps cases free of events over time and causes harm.",
+                  "technique": "Retrospective cohort record review, which finds past cases that meet set inclusion criteria in one institution's records and extracts what was recorded about their treatment, outcomes and follow-up."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the proportion of cases given a defined preceding intervention that reach a complete response by either of two non-overlapping checks.",
+                  "technique": "A prospective multicenter interventional trial, which gives a defined intervention on a fixed schedule to enrolled participants and records their outcomes."
+                },
+                {
+                  "intent": "Find whether leaving out the operation is feasible for cases whose condition the preceding treatment has fully cleared.",
+                  "technique": "Retrospective cohort record review, which finds past cases that meet set inclusion criteria in one institution's records and extracts what was recorded about their treatment, outcomes and follow-up."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "39657078",
+        "title": "Remote Symptom Monitoring of Patients With Advanced Lung Cancer (The ProWide Study): A Randomized Controlled Trial.",
+        "connections": [
+          {
+            "talks": [
+              "39657078",
+              "41115255"
+            ],
+            "titles": [
+              "Remote Symptom Monitoring of Patients With Advanced Lung Cancer (The ProWide Study): A Randomized Controlled Trial.",
+              "Addition of Carboplatin to Sequential Taxane-Anthracycline Neoadjuvant Chemotherapy in Triple-Negative Breast Cancer: A Phase III Randomized Controlled Trial."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.82,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study gets its main result the same way as this study: it randomly assigns participants to an added intervention or to standard practice alone, follows them for years and compares how long each arm stays alive and event-free with hazard ratios. Its question differs, since it tests whether an added drug lengthens survival, while this study tests a self-report monitoring loop.",
+              "The other study gets its main result the same way as this study: a randomized comparison of an add-on against standard practice alone, with years of follow-up and time-to-event analysis giving hazard ratios for survival. What it adds is a loop in which patients rate their own symptoms weekly and a rating above a threshold triggers a phone contact, rather than an added drug, so the two ask different questions."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether adding to usual practice a loop, in which participants regularly rate their own complaints and a rating above a threshold triggers a prompt contact, lengthens participants' survival compared with usual practice alone.",
+                  "technique": "Longitudinal follow-up for time-to-event analysis, which records how long participants in each group survive over the observation period."
+                },
+                {
+                  "intent": "Find whether the added intervention meets the prespecified criteria for judging benefit on the primary end point and on the secondary end points.",
+                  "technique": "Prospective longitudinal follow-up with time-to-event recording, which records whether and when each participant experiences the defined events in each group."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether adding to usual practice a loop, in which participants regularly rate their own complaints and a rating above a threshold triggers a prompt contact, lengthens participants' survival compared with usual practice alone.",
+                  "technique": "Longitudinal follow-up for time-to-event analysis, which records how long participants in each group survive over the observation period."
+                },
+                {
+                  "intent": "Find whether adding a further intervention to a standard sequence of interventions lengthens the time participants remain free of defined events and alive.",
+                  "technique": "Prospective longitudinal follow-up with time-to-event recording, which records whether and when each participant experiences the defined events in each group."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "42284546",
+        "title": "Phenotyping Prostate Cancer in a National Health System Using Large Language Models.",
+        "connections": [
+          {
+            "talks": [
+              "42284546",
+              "42441924"
+            ],
+            "titles": [
+              "Phenotyping Prostate Cancer in a National Health System Using Large Language Models.",
+              "Large Language Models to Extract Cancer Staging Data From Clinical Documentation at Scale."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.76,
+            "kind": "unexpected",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: how accurately a pretrained large language model can turn the free text of routine clinical documents into structured values for set target variables. It also extracts with a large language model and scores the output against human-labelled test sets, but it adapts the model by supervised fine-tuning on about 700 annotated notes rather than by prompting with a few examples. Its staging results across five cancers give a direct point of comparison for this study's prompt-based approach.",
+              "The other study asks the same question as this study: how accurately a pretrained large language model can turn the free text of routine clinical documents into structured values for set target variables. It also extracts with a large language model and scores the output against labelled test sets, but it steers general-purpose models with prompts and a few worked examples instead of fine-tuning on annotated notes. Its results across many pathology and radiology report types, with ambiguous wording as the main source of error, show what can be reached without task-specific training."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a pretrained general-purpose language system, steered by instructions and a few worked examples, can extract set target values from the unstructured free text of routinely kept records better than hand-written rule-based methods.",
+                  "technique": "Secondary use of routinely kept records, which assembles a large body of unstructured free-text documents, written by others across many sites over a long period, for later analysis."
+                },
+                {
+                  "intent": "Find whether a learned system can extract attribute values from free-text documents across a large collection of them.",
+                  "technique": "Keyword and metadata search, a form of information retrieval, which finds the relevant free-text documents within a large document collection."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a pretrained general-purpose language system, steered by instructions and a few worked examples, can extract set target values from the unstructured free text of routinely kept records better than hand-written rule-based methods.",
+                  "technique": "Secondary use of routinely kept records, which assembles a large body of unstructured free-text documents, written by others across many sites over a long period, for later analysis."
+                },
+                {
+                  "intent": "Find how precisely a learned system, adapted from general knowledge of text using a small hand-labelled sample, can turn the free text of documents into structured, linked attribute values for several kinds of a condition.",
+                  "technique": "Manual annotation of a document sample by human coders, which produces gold-standard labels of the target attributes for training models and testing their outputs."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "40168636",
+        "title": "Foundation Model for Predicting Prognosis and Adjuvant Therapy Benefit From Digital Pathology in GI Cancers.",
+        "connections": [
+          {
+            "talks": [
+              "40168636",
+              "40239134"
+            ],
+            "titles": [
+              "Foundation Model for Predicting Prognosis and Adjuvant Therapy Benefit From Digital Pathology in GI Cancers.",
+              "Development and Validation of an Artificial Intelligence Digital Pathology Biomarker to Predict Benefit of Long-Term Hormonal Therapy and Radiotherapy in Men With High-Risk Prostate Cancer Across Multiple Phase III Trials."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.72,
+            "kind": "unexpected",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether a score learned from routine slide images picks out the patients who gain from more treatment and those who do not, and it also finds the score prognostic. It gets its answer the same way, with machine learning on digitized whole-slide images and a treatment-by-score interaction test. It differs in drawing on randomized trials rather than observational cohorts, which shows how such a score can be validated as predictive of treatment benefit.",
+              "The other study asks the same question as this study: whether a score learned from routine slide images separates patients who benefit from added treatment from those who do not. It uses the same kind of technique, machine learning on digitized whole-slide images, building first a self-supervised foundation model and then survival models validated across several cohorts. Its treatment-benefit test uses observational cohorts rather than randomized trials."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how well a risk score derived from subjects' routine specimen images orders their time to an adverse event in independent groups and adds information beyond established factors.",
+                  "technique": "Supervised fine-tuning of a pretrained deep neural network on images linked to follow-up time-to-event outcomes, with validation on separate held-out cohorts, which finds how well an image-derived risk score orders subjects by time to event, as measured by concordance index, and separates high-risk from low-risk groups."
+                },
+                {
+                  "intent": "Find whether a marker learned from baseline images combined with routine measurements can estimate how much more each subject benefits from a longer rather than a shorter course of an intervention in avoiding a later event.",
+                  "technique": "Multimodal machine learning on pooled data from earlier randomized controlled trials, combining digitized images with tabular covariates, which learns to predict from each subject's baseline data how much one intervention lowers the risk of a later event compared with another."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a predicted risk score identifies which subjects show an outcome benefit associated with receiving an added treatment.",
+                  "technique": "Subgroup and treatment-by-subgroup interaction analysis of observational treatment records with time-to-event outcomes, which finds whether the association between receiving an intervention and the outcome differs between predicted risk groups."
+                },
+                {
+                  "intent": "Find whether, in a separate randomized sample kept out of training, the marker's output predicts which subjects have the later event lowered by the longer rather than the shorter course of the intervention, with deaths without the event counted as competing outcomes.",
+                  "technique": "External validation on held-out data from a separate earlier randomized controlled trial, using competing-risks regression and cumulative incidence analysis with a marker-by-treatment interaction test, which finds whether an intervention's effect on time to an event differs between subjects the model classes as marker-positive and those it classes as marker-negative."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether recurring visual features learned from a very large collection of unlabeled images, without outcome labels, can serve as a reusable basis for predicting subjects' outcomes.",
+                  "technique": "Self-supervised representation learning on a large corpus of unlabeled high-resolution images tiled into small patches, which learns general-purpose image features from the images alone without outcome labels."
+                },
+                {
+                  "intent": "Find whether a marker learned from baseline images combined with routine measurements can estimate how much more each subject benefits from a longer rather than a shorter course of an intervention in avoiding a later event.",
+                  "technique": "Multimodal machine learning on pooled data from earlier randomized controlled trials, combining digitized images with tabular covariates, which learns to predict from each subject's baseline data how much one intervention lowers the risk of a later event compared with another."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a predicted risk score identifies which subjects show an outcome benefit associated with receiving an added treatment.",
+                  "technique": "Subgroup and treatment-by-subgroup interaction analysis of observational treatment records with time-to-event outcomes, which finds whether the association between receiving an intervention and the outcome differs between predicted risk groups."
+                },
+                {
+                  "intent": "Find whether a marker learned from baseline images combined with routine measurements can estimate how much more each subject benefits from a longer rather than a shorter course of an intervention in avoiding a later event.",
+                  "technique": "Multimodal machine learning on pooled data from earlier randomized controlled trials, combining digitized images with tabular covariates, which learns to predict from each subject's baseline data how much one intervention lowers the risk of a later event compared with another."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how well a risk score derived from subjects' routine specimen images orders their time to an adverse event in independent groups and adds information beyond established factors.",
+                  "technique": "Supervised fine-tuning of a pretrained deep neural network on images linked to follow-up time-to-event outcomes, with validation on separate held-out cohorts, which finds how well an image-derived risk score orders subjects by time to event, as measured by concordance index, and separates high-risk from low-risk groups."
+                },
+                {
+                  "intent": "Find whether, in a separate randomized sample kept out of training, the marker's output predicts which subjects have the later event lowered by the longer rather than the shorter course of the intervention, with deaths without the event counted as competing outcomes.",
+                  "technique": "External validation on held-out data from a separate earlier randomized controlled trial, using competing-risks regression and cumulative incidence analysis with a marker-by-treatment interaction test, which finds whether an intervention's effect on time to an event differs between subjects the model classes as marker-positive and those it classes as marker-negative."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether recurring visual features learned from a very large collection of unlabeled images, without outcome labels, can serve as a reusable basis for predicting subjects' outcomes.",
+                  "technique": "Self-supervised representation learning on a large corpus of unlabeled high-resolution images tiled into small patches, which learns general-purpose image features from the images alone without outcome labels."
+                },
+                {
+                  "intent": "Find whether, in a separate randomized sample kept out of training, the marker's output predicts which subjects have the later event lowered by the longer rather than the shorter course of the intervention, with deaths without the event counted as competing outcomes.",
+                  "technique": "External validation on held-out data from a separate earlier randomized controlled trial, using competing-risks regression and cumulative incidence analysis with a marker-by-treatment interaction test, which finds whether an intervention's effect on time to an event differs between subjects the model classes as marker-positive and those it classes as marker-negative."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          },
+          {
+            "talks": [
+              "40168636",
+              "41329901"
+            ],
+            "titles": [
+              "Foundation Model for Predicting Prognosis and Adjuvant Therapy Benefit From Digital Pathology in GI Cancers.",
+              "FLIPI24: A Modern Prognostic Model and Clinical Trial Enrichment Tool for Newly Diagnosed Follicular Lymphoma."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.64,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether a score computed at diagnosis from routine data sorts patients into high- and low-risk groups for a later adverse event in independent cohorts, better than existing prognostic tools. It builds its score from age and four blood values with pooled cohort data, where this study learns its score from slide images with deep learning, so the questions match but the techniques do not.",
+              "The other study asks the same question as this study: whether a risk score computed at diagnosis separates high- and low-risk patients for a later adverse event in independent cohorts and adds to existing prognostic factors. It derives its score from slide images with a self-supervised foundation model and fine-tuned deep learning, where this study uses age and blood values, showing that routine tissue images can serve as another source for such a score."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how well a risk score derived from subjects' routine specimen images orders their time to an adverse event in independent groups and adds information beyond established factors.",
+                  "technique": "Supervised fine-tuning of a pretrained deep neural network on images linked to follow-up time-to-event outcomes, with validation on separate held-out cohorts, which finds how well an image-derived risk score orders subjects by time to event, as measured by concordance index, and separates high-risk from low-risk groups."
+                },
+                {
+                  "intent": "Find whether a subject's risk of an adverse event within a fixed short horizon can be inferred at baseline from age and a few routine laboratory measurements.",
+                  "technique": "Individual participant data pooling, which combines record-level data from several existing observational cohort studies into one data set for fitting and internally validating a risk prediction model."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a predicted risk score identifies which subjects show an outcome benefit associated with receiving an added treatment.",
+                  "technique": "Subgroup and treatment-by-subgroup interaction analysis of observational treatment records with time-to-event outcomes, which finds whether the association between receiving an intervention and the outcome differs between predicted risk groups."
+                },
+                {
+                  "intent": "Find whether a subject's risk of an adverse event within a fixed short horizon can be inferred at baseline from age and a few routine laboratory measurements.",
+                  "technique": "Individual participant data pooling, which combines record-level data from several existing observational cohort studies into one data set for fitting and internally validating a risk prediction model."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a predicted risk score identifies which subjects show an outcome benefit associated with receiving an added treatment.",
+                  "technique": "Subgroup and treatment-by-subgroup interaction analysis of observational treatment records with time-to-event outcomes, which finds whether the association between receiving an intervention and the outcome differs between predicted risk groups."
+                },
+                {
+                  "intent": "Find whether risk groups assigned at baseline also separate long-term overall and condition-specific survival.",
+                  "technique": "External validation by secondary analysis of record-level data from an independent prospective cohort study and randomized controlled trials, which tests whether a prediction model's risk groups separate observed outcomes in data it was not built on."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how well a risk score derived from subjects' routine specimen images orders their time to an adverse event in independent groups and adds information beyond established factors.",
+                  "technique": "Supervised fine-tuning of a pretrained deep neural network on images linked to follow-up time-to-event outcomes, with validation on separate held-out cohorts, which finds how well an image-derived risk score orders subjects by time to event, as measured by concordance index, and separates high-risk from low-risk groups."
+                },
+                {
+                  "intent": "Find whether risk groups assigned at baseline also separate long-term overall and condition-specific survival.",
+                  "technique": "External validation by secondary analysis of record-level data from an independent prospective cohort study and randomized controlled trials, which tests whether a prediction model's risk groups separate observed outcomes in data it was not built on."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether recurring visual features learned from a very large collection of unlabeled images, without outcome labels, can serve as a reusable basis for predicting subjects' outcomes.",
+                  "technique": "Self-supervised representation learning on a large corpus of unlabeled high-resolution images tiled into small patches, which learns general-purpose image features from the images alone without outcome labels."
+                },
+                {
+                  "intent": "Find whether a subject's risk of an adverse event within a fixed short horizon can be inferred at baseline from age and a few routine laboratory measurements.",
+                  "technique": "Individual participant data pooling, which combines record-level data from several existing observational cohort studies into one data set for fitting and internally validating a risk prediction model."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "39705615",
+        "title": "Time Toxicity of Systemic Anticancer Therapy for Metastatic Lung Cancer in Routine Clinical Practice: A Nationwide Cohort Study.",
+        "connections": [
+          {
+            "talks": [
+              "39705615",
+              "41759057"
+            ],
+            "titles": [
+              "Time Toxicity of Systemic Anticancer Therapy for Metastatic Lung Cancer in Routine Clinical Practice: A Nationwide Cohort Study.",
+              "Income Inequalities in Breast Cancer Survival Among Formally Employed Women in Colombia: A Cohort Study."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.74,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study gets its evidence the same way as this study: it builds a nationwide retrospective cohort from routinely collected administrative records that give each person's recorded care and death over follow-up. It asks a different question, how much survival differs with income once other characteristics are held fixed, rather than how many days treatment takes up. Its way of defining cases from coded records may still be useful for registry-based work like this study.",
+              "The other study also builds a nationwide retrospective cohort from routinely collected administrative records, using each person's dated contacts with the care system and deaths over a year of follow-up. Its question differs from this study's: it measures how many days after starting treatment are spent in physical contact with care, not how survival varies with income. It shows another outcome that the same kind of records can give."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find what cumulative proportion of individuals who start an intervention die within a fixed follow-up period after starting it.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find which individuals in routinely kept records truly belong to the class of cases under study.",
+                  "technique": "Secondary analysis of routinely collected administrative records in a retrospective cohort design, which identifies the individuals who meet a case definition from coded entries and recorded procedures spread over time."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what share and number of lived days an intervention takes up through in-person contact with a service system after it starts, and how many days are left free, among everyone starting it in routine practice, overall and by subtype and kind of intervention.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find how much the hazard of an adverse outcome over a fixed follow-up period differs between individuals at higher and lower levels of resources once the characteristics that differ with resource level are held fixed.",
+                  "technique": "Extraction of individual-level variables from routinely collected administrative records, which gives each individual's value of the exposure attribute at the start of follow-up in standard units."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what share and number of lived days an intervention takes up through in-person contact with a service system after it starts, and how many days are left free, among everyone starting it in routine practice, overall and by subtype and kind of intervention.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find how large the gap in an adverse outcome is between the bottom and the top of a whole ordered distribution of individuals, as both a ratio and a difference.",
+                  "technique": "Extraction of individual-level variables from routinely collected administrative records, which gives each individual's value of the exposure attribute at the start of follow-up in standard units."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what cumulative proportion of individuals who start an intervention die within a fixed follow-up period after starting it.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find how large the gap in an adverse outcome is between the bottom and the top of a whole ordered distribution of individuals, as both a ratio and a difference.",
+                  "technique": "Extraction of individual-level variables from routinely collected administrative records, which gives each individual's value of the exposure attribute at the start of follow-up in standard units."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what share and number of lived days an intervention takes up through in-person contact with a service system after it starts, and how many days are left free, among everyone starting it in routine practice, overall and by subtype and kind of intervention.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find which individuals in routinely kept records truly belong to the class of cases under study.",
+                  "technique": "Secondary analysis of routinely collected administrative records in a retrospective cohort design, which identifies the individuals who meet a case definition from coded entries and recorded procedures spread over time."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what cumulative proportion of individuals who start an intervention die within a fixed follow-up period after starting it.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find how much the hazard of an adverse outcome over a fixed follow-up period differs between individuals at higher and lower levels of resources once the characteristics that differ with resource level are held fixed.",
+                  "technique": "Extraction of individual-level variables from routinely collected administrative records, which gives each individual's value of the exposure attribute at the start of follow-up in standard units."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          },
+          {
+            "talks": [
+              "39705615",
+              "42696696"
+            ],
+            "titles": [
+              "Time Toxicity of Systemic Anticancer Therapy for Metastatic Lung Cancer in Routine Clinical Practice: A Nationwide Cohort Study.",
+              "Characterizing Time Toxicity in Lung Cancer Clinical Trials: Development and Application of a Novel Time Burden Metric."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.64,
+            "kind": "core",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: how much of a person's time taking part in a course of treatment demands, including the number of days with contact with care. It answers it from the schedules written in trial protocols, where this study counts the contact days actually recorded in registries for everyone treated in routine practice. Together they show the planned and the observed time burden of treatment.",
+              "The other study asks the same question as this study: how much of a person's time taking part in a course of treatment demands, counted as days with physical contact with care. It measures it from contacts actually recorded in national registries for all patients starting treatment in routine practice, where this study estimates it from the activities that protocols schedule in advance. It offers an observed counterpart to the planned burden this study derives."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find what share and number of lived days an intervention takes up through in-person contact with a service system after it starts, and how many days are left free, among everyone starting it in routine practice, overall and by subtype and kind of intervention.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find how much total time taking part in a planned programme demands, worked out from the activities and frequencies its plan schedules in advance.",
+                  "technique": "Document analysis of publicly available records, which extracts from each document's schedule the required activities and how often each is scheduled."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what cumulative proportion of individuals who start an intervention die within a fixed follow-up period after starting it.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find how much total time taking part in a planned programme demands, worked out from the activities and frequencies its plan schedules in advance.",
+                  "technique": "Document analysis of publicly available records, which extracts from each document's schedule the required activities and how often each is scheduled."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what cumulative proportion of individuals who start an intervention die within a fixed follow-up period after starting it.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find whether the time that taking part demands differs between plans made in an earlier period and plans made in a later period.",
+                  "technique": "Document analysis of publicly available records, which extracts from each document's schedule the required activities and how often each is scheduled."
+                }
+              ],
+              [
+                {
+                  "intent": "Find what share and number of lived days an intervention takes up through in-person contact with a service system after it starts, and how many days are left free, among everyone starting it in routine practice, overall and by subtype and kind of intervention.",
+                  "technique": "Secondary analysis of administrative registry records kept by others, which retrieves each individual's dated in-person contacts with a service system over the follow-up period."
+                },
+                {
+                  "intent": "Find whether the time that taking part demands differs between plans made in an earlier period and plans made in a later period.",
+                  "technique": "Document analysis of publicly available records, which extracts from each document's schedule the required activities and how often each is scheduled."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "43024850",
+        "title": "Dasatinib Dose Optimization With Weekend Drug Holiday for Improved Tolerability in Chronic Myeloid Leukemia (DasaHIT): A German Chronic Myeloid Leukemia Alliance Randomized Trial.",
+        "connections": [
+          {
+            "talks": [
+              "43024850",
+              "41411608"
+            ],
+            "titles": [
+              "Dasatinib Dose Optimization With Weekend Drug Holiday for Improved Tolerability in Chronic Myeloid Leukemia (DasaHIT): A German Chronic Myeloid Leukemia Alliance Randomized Trial.",
+              "Timing of Adjuvant Chemotherapy After Gastrectomy in Patients With Stage II to III Gastric Cancer: A Target Trial Emulation Study."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.61,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether relaxing the standard treatment schedule, here by starting later, is worse than the standard by less than a preset margin on a fixed-time outcome, checked across patient groups. It answers it by emulating a trial in observational records with weighting, where this study randomly assigns patients, so the techniques differ while the question is shared.",
+              "The other study asks the same question as this study: whether a departure from standard treatment timing, here planned weekend breaks in dosing, is worse than the standard by less than a preset margin at a fixed time point, and in which patients. It answers it with a randomized trial, where this study emulates one from observational data, so it shows how the same kind of question is settled by random assignment."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a schedule with regular planned interruptions in use reaches a fixed-time outcome in a share of cases that falls short of uninterrupted use by less than a margin set in advance, and in which setting this holds.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether a later start is worse than an earlier start by less than a margin of harm fixed in advance.",
+                  "technique": "Longitudinal time-to-event follow-up with administrative censoring, which records whether and when each individual has the outcome event from a defined start point until a fixed cut-off date."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether regular planned interruptions in use change how often unwanted effects occur, and how those affected report their well-being, compared with uninterrupted use.",
+                  "technique": "Adverse-event monitoring with composite scoring, which records the unwanted effects each participant experiences and combines them into a single cumulative index."
+                },
+                {
+                  "intent": "Find whether a later start is worse than an earlier start by less than a margin of harm fixed in advance.",
+                  "technique": "Longitudinal time-to-event follow-up with administrative censoring, which records whether and when each individual has the outcome event from a defined start point until a fixed cut-off date."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "39761486",
+        "title": "Randomized Trial of Enhanced Versus Standard Navigation to Promote Timely Initiation of Adjuvant Radiotherapy for Head and Neck Cancer.",
+        "connections": [
+          {
+            "talks": [
+              "39761486",
+              "41791010"
+            ],
+            "titles": [
+              "Randomized Trial of Enhanced Versus Standard Navigation to Promote Timely Initiation of Adjuvant Radiotherapy for Head and Neck Cancer.",
+              "Impact of Patient Navigation on Time to Treatment Among Patients With GI Cancers at Rwanda Military Referral and Teaching Hospital."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.7,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether an intervention that personally guides patients through care shortens the wait before the treatment they need begins. It answers it by comparing records from before and after the programme started, with a time-series analysis, where this study randomizes patients to enhanced or usual navigation. Its finding in a low-resource setting complements this study's trial evidence for the same kind of intervention.",
+              "The other study asks the same question as this study: whether an intervention that guides patients through care shortens the wait before their needed treatment begins. It tests an enhanced form of navigation against standard navigation in a randomized trial, measuring both on-time starts and the time to start and complete treatment. This gives randomized evidence for the kind of effect this study observed by comparing records before and after a programme began."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether the enhanced care-delivery intervention, compared with the usual one, shortens the time participants take to start and to complete the follow-on treatment after the preceding procedure.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether an intervention that guides each case through a process, introduced on a known date, shortens the time each case waits between the two recorded events that bound that process.",
+                  "technique": "Retrospective record abstraction, which extracts dated entries from existing case records to measure the elapsed time between two recorded events for each case."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether an enhanced care-delivery intervention, compared with the usual one, raises the proportion of participants who begin a follow-on treatment within a recommended deadline after the preceding procedure.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether an intervention that guides each case through a process, introduced on a known date, shortens the time each case waits between the two recorded events that bound that process.",
+                  "technique": "Retrospective record abstraction, which extracts dated entries from existing case records to measure the elapsed time between two recorded events for each case."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "39393026",
+        "title": "Adjuvant Nivolumab in High-Risk Muscle-Invasive Urothelial Carcinoma: Expanded Efficacy From CheckMate 274.",
+        "connections": [
+          {
+            "talks": [
+              "39393026",
+              "39303200"
+            ],
+            "titles": [
+              "Adjuvant Nivolumab in High-Risk Muscle-Invasive Urothelial Carcinoma: Expanded Efficacy From CheckMate 274.",
+              "Adjuvant Nivolumab for Localized Renal Cell Carcinoma at High Risk of Recurrence After Nephrectomy: Part B of the Randomized, Placebo-Controlled, Phase III CheckMate 914 Trial."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.85,
+            "kind": "core",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether a treatment given after surgical removal of the disease, compared with an inert placebo, delays its return in patients at high risk of recurrence. It answers it with the same kind of randomized, placebo-controlled trial, judged on time free of disease return. Its primary end point was not met, which gives a contrasting result to this study's lasting benefit.",
+              "The other study asks the same question as this study: whether a treatment given after surgical removal of the disease, compared with an inert placebo, delays its return in patients at high risk of recurrence. It uses the same kind of randomized, placebo-controlled trial and reports a lasting benefit in disease-free and overall survival at longer follow-up, where this study did not meet its primary end point."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a treatment given after surgical removal of the disease, compared with an inert comparison, lowers the rate over time of disease return and death over longer follow-up, in the whole population and in subgroups defined by the presence of the treatment's target and by the site where the disease began.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether adding a single agent after an initial intervention lengthens event-free time, compared with an inactive control, in subjects at high risk of a later adverse event.",
+                  "technique": "A randomized placebo-controlled trial, which assigns subjects by chance in a fixed ratio to an active intervention, an inactive control or a combined intervention so that differences in later outcomes between the groups can be attributed to the intervention."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the results on a treatment's benefits and harms meet the criterion for it to be standard practice for high-risk cases after surgical removal of the disease.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether adding a single agent after an initial intervention lengthens event-free time, compared with an inactive control, in subjects at high risk of a later adverse event.",
+                  "technique": "A randomized placebo-controlled trial, which assigns subjects by chance in a fixed ratio to an active intervention, an inactive control or a combined intervention so that differences in later outcomes between the groups can be attributed to the intervention."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a treatment given after surgical removal of the disease, compared with an inert comparison, lowers the rate over time of disease return and death over longer follow-up, in the whole population and in subgroups defined by the presence of the treatment's target and by the site where the disease began.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether adding a single agent after an initial intervention lengthens event-free time, compared with an inactive control, in subjects at high risk of a later adverse event.",
+                  "technique": "Blinded independent central outcome adjudication, which has assessors unaware of group assignment judge from collected records whether and when each subject experienced the outcome event, giving the time each subject remained event-free."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the results on a treatment's benefits and harms meet the criterion for it to be standard practice for high-risk cases after surgical removal of the disease.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether adding a single agent after an initial intervention lengthens event-free time, compared with an inactive control, in subjects at high risk of a later adverse event.",
+                  "technique": "Blinded independent central outcome adjudication, which has assessors unaware of group assignment judge from collected records whether and when each subject experienced the outcome event, giving the time each subject remained event-free."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          },
+          {
+            "talks": [
+              "39393026",
+              "40479620"
+            ],
+            "titles": [
+              "Adjuvant Nivolumab in High-Risk Muscle-Invasive Urothelial Carcinoma: Expanded Efficacy From CheckMate 274.",
+              "Phase III Trial of Pirtobrutinib Versus Idelalisib/Rituximab or Bendamustine/Rituximab in Covalent Bruton Tyrosine Kinase Inhibitor-Pretreated Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma (BRUIN CLL-321)."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.73,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study uses the same kind of technique as this study: a randomized controlled trial that compares time to disease events and death between arms. Its question differs, since it tests a new agent against active alternatives in disease that has relapsed after earlier treatment, not a treatment given after surgery against placebo to prevent the disease's return. It is relevant for its trial method, not its aim.",
+              "The other study uses the same kind of technique as this study: a randomized controlled trial that compares time to disease events and death between arms. Its question differs, since it asks whether a treatment given after surgical removal of the disease prevents its return compared with an inert placebo, not whether a new agent beats active alternatives in relapsed disease. It is relevant for its trial method, not its aim."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a treatment given after surgical removal of the disease, compared with an inert comparison, lowers the rate over time of disease return and death over longer follow-up, in the whole population and in subgroups defined by the presence of the treatment's target and by the site where the disease began.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether the intervention meets the single deciding criterion set in advance, as judged by independent reviewers, against the alternative interventions, and how it compares with them on further measures of benefit and harm.",
+                  "technique": "A stratified randomized controlled trial, which assigns participants by chance in a fixed ratio, within strata defined by baseline factors, to an intervention or a comparator and follows their outcomes so the arms can be compared without allocation bias."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the results on a treatment's benefits and harms meet the criterion for it to be standard practice for high-risk cases after surgical removal of the disease.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether the intervention meets the single deciding criterion set in advance, as judged by independent reviewers, against the alternative interventions, and how it compares with them on further measures of benefit and harm.",
+                  "technique": "A stratified randomized controlled trial, which assigns participants by chance in a fixed ratio, within strata defined by baseline factors, to an intervention or a comparator and follows their outcomes so the arms can be compared without allocation bias."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          },
+          {
+            "talks": [
+              "39393026",
+              "40623279"
+            ],
+            "titles": [
+              "Adjuvant Nivolumab in High-Risk Muscle-Invasive Urothelial Carcinoma: Expanded Efficacy From CheckMate 274.",
+              "Lisocabtagene Maraleucel Versus Standard of Care for Second-Line Relapsed/Refractory Large B-Cell Lymphoma: 3-Year Follow-Up From the Randomized, Phase III TRANSFORM Study."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 3,
+            "score": 0.66,
+            "kind": "unexpected",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether a treatment's advantage seen at a randomized trial's first analysis lasts over longer follow-up and reaches overall survival. It uses the same kind of technique, a randomized controlled trial comparing time-to-event outcomes between arms, though against standard care rather than placebo and with many patients crossing over between arms.",
+              "The other study asks the same question as this study: whether a treatment's advantage seen at a randomized trial's first analysis lasts over longer follow-up and reaches overall survival. It uses the same kind of technique, a randomized controlled trial comparing time-to-event outcomes between arms, but tests a treatment given after surgery against placebo and reports overall survival for the first time."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether the results on a treatment's benefits and harms meet the criterion for it to be standard practice for high-risk cases after surgical removal of the disease.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether an intervention's advantage over the standard approach and its harms, after extended observation, support judging it an effective option with potential for lasting cure at its stage of use.",
+                  "technique": "Prospective longitudinal follow-up of a cohort, which records when each subject experiences each defined event or switches group, yielding time-to-event data."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a treatment given after surgical removal of the disease, compared with an inert comparison, lowers the rate over time of disease return and death over longer follow-up, in the whole population and in subgroups defined by the presence of the treatment's target and by the site where the disease began.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find how long subjects given an intervention remain free of defined events, of worsening and of death compared with randomly allocated subjects given the standard approach, over an extended period of observation.",
+                  "technique": "Prospective longitudinal follow-up of a cohort, which records when each subject experiences each defined event or switches group, yielding time-to-event data."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          },
+          {
+            "talks": [
+              "39393026",
+              "40294366"
+            ],
+            "titles": [
+              "Adjuvant Nivolumab in High-Risk Muscle-Invasive Urothelial Carcinoma: Expanded Efficacy From CheckMate 274.",
+              "Hematopoietic Stem Cell Transplantation Outcomes for High-Risk AML: A Report From the Children's Oncology Group."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 4,
+            "score": 0.61,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: whether an added treatment given once the disease has been cleared lowers its return and lengthens disease-free survival in patients at high risk of recurrence. It answers it by pooling records from two completed trials and comparing patients who did and did not receive the added treatment, where this study randomizes patients to the treatment or placebo.",
+              "The other study asks the same question as this study: whether an added treatment given once the disease has been cleared lowers its return and lengthens disease-free survival in patients at high risk of recurrence. It answers it with a randomized, placebo-controlled trial, where this study compares treated and untreated patients from pooled trial records, so it shows how the same question is tested by random assignment."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a treatment given after surgical removal of the disease, compared with an inert comparison, lowers the rate over time of disease return and death over longer follow-up, in the whole population and in subgroups defined by the presence of the treatment's target and by the site where the disease began.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether adding an intensive consolidating treatment changes later recurrence and recurrence-free survival among subjects placed in a newly defined adverse-risk class.",
+                  "technique": "Pooled individual-participant data analysis, which combines subject-level records from separate completed studies to compare later time-to-event outcomes between subjects who received different interventions."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the results on a treatment's benefits and harms meet the criterion for it to be standard practice for high-risk cases after surgical removal of the disease.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find which subjects from earlier studies belong to a newly defined adverse-risk class when the properties that now define that class are applied to their records.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether the results on a treatment's benefits and harms meet the criterion for it to be standard practice for high-risk cases after surgical removal of the disease.",
+                  "technique": "A randomized, double-blind, placebo-controlled experiment, which assigns subjects at random to an intervention or an inert comparison, with neither subjects nor investigators knowing the assignment, and yields outcome data for each group."
+                },
+                {
+                  "intent": "Find whether adding an intensive consolidating treatment changes later recurrence and recurrence-free survival among subjects placed in a newly defined adverse-risk class.",
+                  "technique": "Pooled individual-participant data analysis, which combines subject-level records from separate completed studies to compare later time-to-event outcomes between subjects who received different interventions."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalAsco2027_0000"
+          }
+        ]
+      }
+    ]
+  }
+]

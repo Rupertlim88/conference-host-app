@@ -66,7 +66,7 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
     await expect(anon.graph.fromText({ text: "Ozone after storms." })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
 
     const c = caller({});
-    expect(await c.graph.view({})).toMatchObject({ status: "unavailable", conferences: [{ id: "ams-2027" }, { id: "aaas-2027" }], abstract: { id: expect.any(String) } });
+    expect(await c.graph.view({})).toMatchObject({ status: "unavailable", conferences: [{ id: "ams-2027" }, { id: "aaas-2027" }, { id: "asco-2027" }], abstract: { id: expect.any(String) } });
     expect(await c.graph.fromText({ text: "Ozone after storms." })).toEqual({ status: "unknown" });
     await expect(c.graph.fromText({ conference: "isscr-2027", text: "Ozone after storms." })).rejects.toMatchObject({ code: "NOT_FOUND" });
     await expect(c.graph.fromText({ text: "   " })).rejects.toMatchObject({ code: "BAD_REQUEST" });
