@@ -24,7 +24,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
    matching API's address. From the settings it builds one backend: the store, the matching API for the meeting's
    conference (or none, when no address is set), the matches graph's conferences, sign-in, the keep-alive, the
    tester's requests, and one router joining the attendee app's, the consoles' and the
-   matches graph's requests. A page's caller answers as the guest the page has already looked up, without looking them up again.
+   matches graph's requests. The web app is served only the matches graph's requests; the attendee app's and the
+   consoles' stay, for a UI brought back from the archive. A page's caller answers as the guest the page has already looked up, without looking them up again.
    The developer console is told only the API's address, without any query
    or credentials, and whether a key is set: never the key. An unexpected error in a request from the browser is logged
    on the server. On Vercel, each request stays awake until the database connections it used have closed.

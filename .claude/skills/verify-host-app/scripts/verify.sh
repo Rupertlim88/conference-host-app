@@ -27,7 +27,7 @@ fail() { echo "FAIL: $*"; exit 1; }
 ok() { echo "ok: $*"; }
 
 load_env() {
-  [ -f "$APP_DIR/.env.local" ] || fail "$(field dir)/.env.local is missing. Its settings are listed in $(field dir)/README.md."
+  [ -f "$APP_DIR/.env.local" ] || fail "$(field dir)/.env.local is missing. Its settings are listed in the host app's README."
   set -a
   # shellcheck disable=SC1091
   . "$APP_DIR/.env.local"
@@ -146,12 +146,12 @@ launch() {
   api_wanted && api_cli seed-matches "$(field conference)" placeholder >/dev/null
 
   echo "building $SOCIETY"
-  (cd "$ROOT" && npm run build --workspace="$SOCIETY") >"$RUN/build-$SOCIETY.log" 2>&1 ||
+  (cd "$ROOT" && npm run build --workspace="$(field dir)") >"$RUN/build-$SOCIETY.log" 2>&1 ||
     { tail -30 "$RUN/build-$SOCIETY.log"; fail "build failed"; }
 
   # The demo hides the UI behind the matches graph; the skill drives the UI, so it shows it.
-  start_group "$APP_PID" "$RUN/app-$SOCIETY.log" "$APP_DIR" env HOST_SHOW_UI=true "$ROOT/node_modules/.bin/next" start --port "$PORT"
-  wait_for "http://localhost:$PORT/sign-in" 200 || { tail -20 "$RUN/app-$SOCIETY.log"; fail "$SOCIETY did not answer on port $PORT"; }
+  start_group "$APP_PID" "$RUN/app-$SOCIETY.log" "$APP_DIR" "$ROOT/node_modules/.bin/next" start --port "$PORT"
+  wait_for "http://localhost:$PORT/" 200 || { tail -20 "$RUN/app-$SOCIETY.log"; fail "$SOCIETY did not answer on port $PORT"; }
   echo "READY $SOCIETY http://localhost:$PORT (process group $(cat "$APP_PID"))"
 }
 
@@ -160,8 +160,8 @@ doctor() {
   trust_api
   owned "$APP_PID" "$PORT" && ok "$SOCIETY listens on $PORT, started by this skill" ||
     fail "nothing this skill started listens on $PORT. Run: verify.sh launch $SOCIETY"
-  curl -s "http://localhost:$PORT/sign-in" | grep -q "$NAME" && ok "the sign-in page names $NAME" ||
-    fail "http://localhost:$PORT/sign-in does not name $NAME; another app may hold the port"
+  curl -s "http://localhost:$PORT/" | grep -q "$NAME" && ok "the sign-in page names $NAME" ||
+    fail "http://localhost:$PORT/ does not name $NAME; another app may hold the port"
   local talks
   talks=$(cd "$ROOT" && node --input-type=module -e "
     import postgres from 'postgres';

@@ -1,4 +1,4 @@
-# Host the AMS app on Vercel and Supabase
+# Host the matches graph on Vercel and Supabase
 
 This guide puts the host app online on free tiers. One Supabase project holds the data, and the app is a Vercel Hobby project. The owner does every step that creates an account, a project or a secret, in each service's own dashboard. Secrets go straight into those dashboards, never into the repository or a chat.
 
@@ -11,11 +11,11 @@ You need these:
 - a Vercel access token, saved once as the conference API repository's `VERCEL_TOKEN` secret, so its key workflow can hand this project its key (section 5)
 - this repository on your machine, with `npm install` done, for the one-off load
 
-A key lasts the number of days it is issued for, at most a year. When it expires, the related-talks panels and the programme sends stop until the key workflow hands over a new one (section 5).
+A key lasts the number of days it is issued for, at most a year. When it expires, the graph's matches for AMS and the tester's sends stop until the key workflow hands over a new one (section 5).
 
 ## 1. Create the database
 
-1. In Supabase, create a project on the free plan, in West US (Oregon). The app's functions run beside it, in Portland, Oregon (`pdx1`), as `ui/apps/ams/vercel.json` sets: every click asks the database several times in a row, so the two must be close. If the database is ever in another region, set `regions` in that file to the Vercel region nearest it.
+1. In Supabase, create a project on the free plan, in West US (Oregon). The app's functions run beside it, in Portland, Oregon (`pdx1`), as `graph/vercel.json` sets: every request asks the database several times in a row, so the two must be close. If the database is ever in another region, set `regions` in that file to the Vercel region nearest it.
 2. Open **Connect** and copy two connection strings, each with the database password filled in:
    - the **transaction pooler** string (port 6543), which the app uses
    - the **session pooler** string (port 5432), which you use from your machine
@@ -48,7 +48,7 @@ Import the repository:
 
 | Project setting | Value |
 | --- | --- |
-| Root Directory | `ui/apps/ams` |
+| Root Directory | `graph` |
 | Framework Preset | Next.js |
 | Node.js Version | 24.x |
 | Include files outside the root directory | on |
@@ -78,12 +78,12 @@ The app checks every setting when it starts and names each one that is wrong. Se
 ## 6. Deploy and send the programme
 
 1. Deploy the project to production.
-2. Sign in to the app, open **Organiser console**, then **Send to API**, and press **Send programme**, then **Send now**. The page reports how many talks it sent.
+2. The programme reaches the conference API when the tester sends a test set (below). No page sends it.
 
 ## 7. Check that it works
 
-1. On the app's address, sign in with a Google account, open a talk, and check that **Related talks** lists talks.
-2. Open **Developer console** and press **Test connection**. It says **Connection works**.
+1. On the app's address, sign in with a Google account. The matches graph opens, on the demo's fixed abstract, and draws its matches.
+2. Choose **Paste an abstract**, paste one of the conference's papers, and check that its matches are drawn.
 3. In the Vercel project, open **Schedules**, then **Cron Jobs**. `/api/keep-alive` runs daily at 06:00 UTC, at any minute within that hour. Its log shows status 200. Supabase pauses a free project that goes unused, and this daily database read keeps the project in use.
 
 ## Let a tester send test sets
@@ -98,7 +98,7 @@ Each request carries `Authorization: Bearer <TESTER_TOKEN>`. Without the right t
 | Request | What it does | Answers |
 | --- | --- | --- |
 | `GET /api/programme-map` | Lists every time block, session and conference of AMS's whole published programme, with their talks. Breaks are left out. A time block is every session that starts at the same time that day, and a joint session's talk is listed under each of its conferences. | 200 with the map, or 503 before the whole programme is loaded. |
-| `POST /api/test-set`, with `{"conference": "ams-2027", "askers": [...], "talks": [...], "layout": {...}}` | Holds exactly those talks, with every session and conference kept, fixes the demo to the first asker, then sends the programme as **Send programme** does. Organisers' edits go, and stars and notes stay. The optional `layout`, in the programme map's shapes (`timeBlocks`, `sessions` and `conferences`), says where Our improvements place the talks; the matching API gets them placed that way, and AMS's meeting app keeps AMS's placement. | 202 with `{"sentProgrammeVersion": "pv_..."}`. 400, with a plain message, for another conference, an empty list, an id AMS does not publish as a talk, an asker that is not among the talks or has no abstract, or a layout that disagrees with itself or names a session or conference AMS does not publish. 409 while another send runs and 502 when the send fails; the talks are held either way, so post again. |
+| `POST /api/test-set`, with `{"conference": "ams-2027", "askers": [...], "talks": [...], "layout": {...}}` | Holds exactly those talks, with every session and conference kept, fixes the demo to the first asker, then sends the programme to the conference API. Organisers' edits go, and stars and notes stay. The optional `layout`, in the programme map's shapes (`timeBlocks`, `sessions` and `conferences`), says where the talks are placed; the matching API and the report get them placed that way. | 202 with `{"sentProgrammeVersion": "pv_..."}`. 400, with a plain message, for another conference, an empty list, an id AMS does not publish as a talk, an asker that is not among the talks or has no abstract, or a layout that disagrees with itself or names a session or conference AMS does not publish. 409 while another send runs and 502 when the send fails; the talks are held either way, so post again. |
 | `GET /api/recommendations?abstract=<id>` | For an asker of the stored test set, gives each place around it (`related`, `conference_outside`, `conference_inside`, `day`, `time_block`, `session`): the held talks it chooses from, the talks it shows visitors, every verdict the matching API gave on those talks, and the talks with no verdict. | 200 with the report, 404 for an abstract the stored test set does not test, or 502 when the matching API cannot answer. |
 
 ## Change the schema later
@@ -114,5 +114,5 @@ HOST_DATABASE_URL='<session pooler string>' npm run migrate --workspace=@repo/ho
 ## Limits
 
 - Google sign-in works only on the production addresses, because the client lists only those callbacks. Preview deployments show the sign-in page but cannot complete it.
-- A programme send stops at its 5-minute deadline, which is also the longest a Hobby function may run (300 seconds). A send to the local conference API took about 2 seconds.
-- Anyone who signs in can edit the programme, send it and reset it, by the owner's decision. **Reset to published programme** in the developer console, then **Send programme again**, restores the demo.
+- A test set's send stops at its 5-minute deadline, which is also the longest a Hobby function may run (300 seconds). A send to the local conference API took about 2 seconds.
+- Anyone with a Google account can sign in and use the matches graph, by the owner's decision. Nothing a signed-in visitor can call edits or sends the programme.

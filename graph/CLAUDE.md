@@ -14,9 +14,11 @@ Everything else is a lower level, written by Claude to carry out these specifica
 ## The user's specification of the matches graph
 
 The matches graph draws the matching API's matches for one abstract, for any conference it can show: an abstract of
-the tester's test set, or a paper's abstract pasted in. It is one page, with a sign-in page of its own, which the host app serves at the demo address; in the browser it asks the host app's backend
-for the matches, as the UI does, and it uses none of the host app's code. It looks clean and professional, since it
-is shown to professional societies, in the look the user chose.
+the tester's test set, or a paper's abstract pasted in. It is the host app's front end: one page, with a sign-in page
+of its own, served at the demo address by the graph's own small web app, which hands every request it answers to the
+host app's backend and answers nothing else. In the browser the page asks the backend for the matches, and the page
+uses none of the host app's code. It looks clean and professional, since it is shown to professional societies, in the
+look the user chose.
 
 ### Asking the host app
 
@@ -26,8 +28,8 @@ is shown to professional societies, in the look the user chose.
    request every 30 seconds, as the conference API's contract asks, and stops once the person has moved on to
    something else. Each answer is checked for its form before it is used; a lapsed sign-in, a refusal or an answer
    that is not one is reported as such, never drawn.
-   *How:* code alone, in the browser: `fetch` to the host app's own tRPC requests, the ones the UI's requests go
-   through, on the page's own address.
+   *How:* code alone, in the browser: `fetch` to the host app's own tRPC requests, which the graph's app hands to the
+   backend, on the page's own address.
    *File:* `ask.mjs`
 
 ### Drawing it
@@ -57,8 +59,8 @@ is shown to professional societies, in the look the user chose.
 ### Choosing what it shows
 
 5. **The header chooses what the graph shows: the conference, and an abstract of the test set or a paper's abstract pasted in.**
-   A list chooses the conference among those the host app says the graph can show, the equipped UI's first; the
-   equipped UI's offers both ways, and any other only pasting. A segmented control switches between the two. From
+   A list chooses the conference among those the host app says the graph can show, the meeting's first; the
+   meeting's offers both ways, and any other only pasting. A segmented control switches between the two. From
    the test set, a list offers the test set's abstracts tested, the demo's fixed abstract first, and choosing one
    draws its matches. Pasting, the panel holds a form for a title, which may be left out, and an abstract, within the
    conference API's limits, with any control character, such as one copied from a PDF, made a space; sending it with
@@ -81,8 +83,8 @@ is shown to professional societies, in the look the user chose.
    digits, and flat controls whose keyboard focus shows a blue outline. It carries no data of its own: everything it
    shows comes from the host app. Screen readers get the matches as a list that is not shown, saying how many matches
    there are among how many talks, or that there are none, and are told when the matching API is judging.
-   *How:* code alone: one HTML page with its drawing inline, built by a tool into one string, which the AMS UI serves
-   at its own address to signed-in guests.
+   *How:* code alone: one HTML page with its drawing inline, built by a tool into one string, which the graph's app
+   serves at the demo address to signed-in guests.
    *File:* `page.mjs`
 
 7. **A visitor who has not signed in gets the graph's own sign-in page, in the graph's look.** It shows the

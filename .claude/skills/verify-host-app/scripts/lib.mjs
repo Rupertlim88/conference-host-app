@@ -1,9 +1,9 @@
-// Facts about each host app, and the parser for look.mts. `node lib.mjs <society> <field>`
+// Facts about the host app, and the parser for look.mts. `node lib.mjs <society> <field>`
 // prints one field, so the shell scripts read the same facts.
 import { fileURLToPath } from "node:url";
 
 const APPS = {
-  ams: { dir: "ui/apps/ams", port: 3001, name: "Isobar Meetings 2027", conference: "ams-2027", schema: "ams2027", sampleTalk: "493803" },
+  ams: { dir: "graph", port: 3001, name: "Matches graph", conference: "ams-2027", schema: "ams2027", sampleTalk: "493803" },
 };
 
 export function appFor(society) {

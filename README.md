@@ -1,6 +1,8 @@
 # Conference host app
 
-A demo conference system: for the American Meteorological Society's 2027 Annual Meeting, Isobar Meetings, with an attendee app, an organiser console and a developer console; and, beside it, one front-end demo of each other society's conference site. The app gets its talk matches from the conference API over HTTP, as any outside conference system would. It has no other link to the conference API.
+A demo conference system for the American Meteorological Society's 2027 Annual Meeting, shown through the matches graph: one abstract's matches from the conference API, drawn in 3D. The app gets its matches from the conference API over HTTP, as any outside conference system would. It has no other link to the conference API.
+
+The UIs the app had, the AMS app with its organiser and developer consoles and one front-end demo of each other society's conference site, are kept in `archived-ui/` to read and to restore from. Nothing there is installed, built, tested or deployed.
 
 ## What it needs to run by itself
 
@@ -15,23 +17,32 @@ This repo began as a copy of the host app from ConferenceApp. These were added s
 
 | Folder | What it holds |
 | --- | --- |
-| `ui/apps/ams` | The AMS app, in Next.js |
-| `ui/apps/<id>` | One self-contained front-end demo per society (`aaas`, `asco`, `ohbm`, …); `ui/equipped` names the equipped UI, set with `npm run equip -- <id>` |
+| `graph` | `@repo/matches-graph`: the front end. The matches graph's page, and the small Next.js app that serves it at `/` and hands every request to the backend |
 | `backend` | `@repo/host-backend`: the tRPC routers, and the client that calls the conference API |
 | `data/store` | `@repo/host-store`: the Postgres schema, migrations and the programme loader |
 | `data/programmes/ams2027` | AMS's published programme, public fields only |
 | `contracts` | `@repo/host-contracts`: what passes between the host app's parts |
 | `conference-api-contract` | `@repo/contracts`: a copy of the conference API's contract, which the backend uses to build and check its calls |
-| `graph` | `@repo/matches-graph`: the matches graph, one abstract's matches drawn as a 3D page |
+| `archived-ui` | The retired UIs, their CLAUDE.md files and their tools, as they were |
 | `tooling` | Shared ESLint and TypeScript settings |
 
 ## Connecting to a conference API
 
-To run against a conference API on your own computer, set these in the app's `.env.local` (see the app's README for the full list):
+To run on your own computer, set these in `graph/.env.local`, which git ignores:
 
-- `CONFERENCE_API_URL`: the API's address.
-- `CONFERENCE_API_KEY`: a key for the conference `ams-2027` from that local API's `issue-key` command.
-- `CONFERENCE_API_KEY_AAAS_2027` (optional): a key for the conference `aaas-2027`, which the matches graph uses for AAAS's papers. Without it, AAAS is still listed in the graph and its matches show as unavailable.
+| Setting | Meaning |
+|---|---|
+| `HOST_SOCIETY` | `ams` |
+| `HOST_DATABASE_URL` | the host app's Postgres |
+| `BETTER_AUTH_SECRET` | at least 32 random characters |
+| `BETTER_AUTH_URL` | the app's address, such as http://localhost:3001 |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in; without them the sign-in page says sign-in cannot start |
+| `CONFERENCE_API_URL`, `CONFERENCE_API_KEY` | the conference API's address, and a key for the conference `ams-2027` from that local API's `issue-key` command |
+| `CONFERENCE_API_KEY_AAAS_2027` | optional: a key for the conference `aaas-2027`, for the matches graph's AAAS papers. Without it, AAAS is still listed, and its matches are the answers the conference API gave earlier, if any are kept |
+| `CRON_SECRET` | optional locally: the secret Vercel's daily cron sends to `/api/keep-alive`; without it, the route answers 401 |
+| `TESTER_TOKEN` | optional: the secret, at least 32 characters, that the tester sends to its three requests; without it, those answer 503. `HOSTING.md` describes them |
+
+Then run `npm run dev`, and open http://localhost:3001.
 
 The hosted app gets its key only from the conference API's key workflow, which hands it straight to Vercel ([HOSTING.md](HOSTING.md), section 5).
 
@@ -44,7 +55,7 @@ npm run sync --workspace=@repo/host-backend
 
 ## The matches graph
 
-The demo address opens straight to the matches graph, at `/graph`, and shows nothing of any UI: every other page of the AMS app, its sign-in included, sends the visitor to the graph. A visitor who has not signed in gets the graph's own sign-in page, in the graph's look. To see the AMS UI, on your own computer or in checks, set `HOST_SHOW_UI=true`; the verify skill and the end-to-end tests set it themselves. The page draws one abstract's matches in 3D: the abstract is a pale-gold star in the middle, and each match the matching API gave sits around it, blue for the same field and amber for another. Choosing a match frames it beside the abstract and shows its abstract and why the two meet, in the API's words.
+The demo address, `/`, is the matches graph, and nothing else is served there but sign-in, the tester's three requests and the daily keep-alive: every other address is not found, and `/graph` redirects to `/`. A visitor who has not signed in gets the graph's own sign-in page, in the graph's look. The backend serves the page only the graph's two requests. The page draws one abstract's matches in 3D: the abstract is a pale-gold star in the middle, and each match the matching API gave sits around it, blue for the same field and amber for another. Choosing a match frames it beside the abstract and shows its abstract and why the two meet, in the API's words.
 
 The header chooses the conference and what the graph shows. The conferences are AMS's, the meeting the demo holds, and AAAS's: the 100 Science Advances papers of 9 and 16 October 2026, which the backend reads from PubMed by id and keeps for a day. The backend asks the matching API about each conference with that conference's own key.
 
@@ -53,7 +64,7 @@ The header chooses the conference and what the graph shows. The conferences are 
 
 While the API is still judging, the page shows how long it has waited and asks again every 30 seconds. The page holds no data of its own: it asks the backend's `graph.view` and `graph.fromText` requests, on the address that serves it. The fonts come from Google Fonts, with the device's own fonts behind them.
 
-The graph's code lives in `graph/` and uses none of the host app's code; `npm run boundaries` fails if it does. The app serves the page as one built string, `graph/page.built.mjs`, because its bundler renames the code the page inlines. After changing the graph, run `npm run graph-page`; the graph's tests fail while the built page is out of date. Its browser tests need Chromium: set `CHROMIUM_PATH` when Playwright's own copy is not installed.
+The page's own files in `graph/` use none of the host app's code; only the app's routes, in `graph/app/`, call the backend. The app serves the page as one built string, `graph/page.built.mjs`, because its bundler renames the code the page inlines. After changing the graph, run `npm run graph-page`; the graph's tests fail while the built page is out of date. Its browser tests need Chromium: set `CHROMIUM_PATH` when Playwright's own copy is not installed.
 
 ## Checks
 
@@ -64,7 +75,7 @@ npm run test:scripts && npm run deps:check
 uv run pytest
 ```
 
-The store and backend database tests run only when `HOST_TEST_DATABASE_URL` and `HOST_BACKEND_TEST_DATABASE_URL` point at a Postgres database. The end-to-end tests (`npm run e2e --workspace=ams`) need a running conference API with the society's programme sent and matches stored.
+The store and backend database tests run only when `HOST_TEST_DATABASE_URL` and `HOST_BACKEND_TEST_DATABASE_URL` point at a Postgres database. The graph app's end-to-end tests (`npm run e2e --workspace=graph`) build their backend from `graph/.env.local`, so they need its database; they start the built app themselves.
 
 ## The conference API's contract
 
