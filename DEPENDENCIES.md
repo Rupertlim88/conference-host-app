@@ -49,7 +49,15 @@ and `backend/verification/pinned-tools.json`. Do not edit by hand: change the ma
 | @repo/host-store | tsx | ^4.23.13 | 4.23.13 | dev |
 | @repo/host-store | typescript | ~5.9.3 | 5.9.3 | dev |
 | @repo/host-store | vitest | ^4.1.11 | 4.1.11 | dev |
+| @repo/matches-graph | next | 16.3.2 | 16.3.2 | runtime |
+| @repo/matches-graph | react | 19.2.8 | 19.2.8 | runtime |
+| @repo/matches-graph | react-dom | 19.2.8 | 19.2.8 | runtime |
+| @repo/matches-graph | @next/env | ^16.3.2 | 16.3.2 | dev |
 | @repo/matches-graph | @playwright/test | ^1.62.1 | 1.62.1 | dev |
+| @repo/matches-graph | @types/node | 26.3.0 | 26.3.0 | dev |
+| @repo/matches-graph | @types/react | 19.2.18 | 19.2.18 | dev |
+| @repo/matches-graph | eslint | 10.9.1 | 10.9.1 | dev |
+| @repo/matches-graph | typescript | ~5.9.3 | 5.9.3 | dev |
 | @repo/contracts | zod | ^4.6.7 | 4.6.7 | runtime |
 | @repo/contracts | @types/node | 26.3.0 | 26.3.0 | dev |
 | @repo/contracts | eslint | 10.9.1 | 10.9.1 | dev |

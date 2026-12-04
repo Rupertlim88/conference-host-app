@@ -130,6 +130,10 @@ export const appRouter = router({ organiser: organiserRouter, developer: develop
 
 export type AppRouter = typeof appRouter;
 
+/** The requests the web app serves: only the matches graph's. The attendee app's and the consoles' stay in the
+ *  router above, for a UI brought back from the archive, but no front end is served them. */
+export const graphApiRouter = router({ graph: graphRouter });
+
 export const createHostCaller = createCallerFactory(appRouter);
 /** The router called directly, as server components use it. */
 export type HostCaller = ReturnType<typeof createHostCaller>;
@@ -184,7 +188,7 @@ function build(env: Record<string, string | undefined>) {
       fetchRequestHandler({
         endpoint: "/api/trpc",
         req,
-        router: appRouter,
+        router: graphApiRouter,
         createContext: async () => ({ store, organiser, log, demo, testSets, api, settings, conferences, viewer: await viewer(req.headers) }),
         onError({ path, error }) {
           if (error.code === "INTERNAL_SERVER_ERROR") console.error(`tRPC error on ${path ?? "?"}:`, error);

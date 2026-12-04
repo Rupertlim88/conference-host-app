@@ -1,6 +1,8 @@
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { describe, expect, test } from "vitest";
 
-import { readConfig, safeApiAddress } from "../src/server";
+import type { Context } from "../src/gate";
+import { graphApiRouter, readConfig, safeApiAddress } from "../src/server";
 
 const base = {
   HOST_SOCIETY: "ams",
@@ -77,5 +79,30 @@ describe("safeApiAddress", () => {
   test("keeps the origin and path and drops credentials, query and fragment", () => {
     expect(safeApiAddress("https://user:secret@api.example.org/base/?key=abc#x")).toBe("https://api.example.org/base/");
     expect(safeApiAddress("http://127.0.0.1:8787")).toBe("http://127.0.0.1:8787/");
+  });
+});
+
+describe("the requests the front end is served", () => {
+  const guest = { id: "u1", name: "Guest", email: "guest@example.org", image: null };
+
+  /** One request from a signed-in guest through the router the web app serves. */
+  async function ask(path: string) {
+    const res = await fetchRequestHandler({
+      endpoint: "/api/trpc",
+      req: new Request(`http://localhost/api/trpc/${path}`),
+      router: graphApiRouter,
+      createContext: async () => ({ viewer: guest }) as unknown as Context,
+    });
+    return (await res.json()) as { error?: { data: { code: string } } };
+  }
+
+  test("are only the matches graph's two requests", () => {
+    expect(Object.keys(graphApiRouter._def.procedures).sort()).toEqual(["graph.fromText", "graph.view"]);
+  });
+
+  test("never include the consoles' or the attendee app's, even for a signed-in guest", async () => {
+    for (const path of ["developer.settings", "organiser.papers", "talks.get", "viewer"]) {
+      expect((await ask(path)).error?.data.code, path).toBe("NOT_FOUND");
+    }
   });
 });
