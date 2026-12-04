@@ -1,3 +1,5 @@
+// Every answer the graph's app gives carries the security headers.
+
 /** Sent with every response: no MIME sniffing, no full referrers to other sites, no framing, HTTPS only. */
 const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
