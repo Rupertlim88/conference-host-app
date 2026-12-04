@@ -62,4 +62,14 @@ describe("the answers the conference API gave earlier", () => {
       ["42550995", 0.65, "core"],
     ]);
   });
+
+  test("OHBM's demo abstract, 40843025, gets the matches the API gave for it, in its order", async () => {
+    const answer = await savedApiFor("ohbm-2027").wholeConference("40843025");
+    expect(answer.status).toBe("ok");
+    if (answer.status !== "ok") return;
+    expect(answer.connections.map((c) => [c.talks[1], c.score, c.kind])).toEqual([
+      ["42253605", 0.68, "unexpected"],
+      ["41878612", 0.66, "unexpected"],
+    ]);
+  });
 });

@@ -1,0 +1,576 @@
+[
+  {
+    "abstracts": [
+      {
+        "talk": "40843025",
+        "title": "How much is \"enough\"? Considerations for functional connectivity reliability in pediatric naturalistic fMRI.",
+        "connections": [
+          {
+            "talks": [
+              "40843025",
+              "42253605"
+            ],
+            "titles": [
+              "How much is \"enough\"? Considerations for functional connectivity reliability in pediatric naturalistic fMRI.",
+              "Towards precision EEG connectomics: Evaluating the benefits of dense sampling."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.68,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: how much data each person must contribute before connectivity estimates become reliable, using densely sampled passive-viewing recordings from children and adults over four sessions. It answers it with scalp EEG and fingerprinting-style identifiability, where this study uses fMRI with test-retest correlations and ICC, and it finds reliability still improving up to 25 to 30 minutes. The two give guidance on data quantity from different recording methods.",
+              "The other study asks the same question as this study: how much data each person must contribute before connectivity estimates become reliable, in children and adults recorded densely over four passive-viewing sessions. It uses fMRI and finds that children need nearly twice the post-censoring scan time of adults, only partly because of head motion, where this study uses EEG and must also deal with volume conduction. Its results are a direct comparison point for this study's findings on data quantity."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how much retained recording time each of two subject groups needs before repeated estimates of how strongly paired signals covary reach comparable consistency.",
+                  "technique": "Repeated time-resolved magnetic resonance imaging, which non-invasively records signal changes throughout the interior of a subject over long acquisitions in several sessions under different conditions."
+                },
+                {
+                  "intent": "Find how the re-identification of individuals and the stability of group differences change for each coupling measure as the amount of recorded data grows.",
+                  "technique": "Multichannel surface-electrode recording of electrical potentials, repeated densely across several sessions per participant, which captures continuous time series of electrical activity at many sites for every individual."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much retained recording time each of two subject groups needs before repeated estimates of how strongly paired signals covary reach comparable consistency.",
+                  "technique": "Repeated time-resolved magnetic resonance imaging, which non-invasively records signal changes throughout the interior of a subject over long acquisitions in several sessions under different conditions."
+                },
+                {
+                  "intent": "Find whether each way of measuring coupling between recorded signals tells individuals apart only because of passive signal mixing, and how strongly each is affected.",
+                  "technique": "Null-model forward simulation built on each individual's own geometry, which generates signals containing no true coupling so that apparent individual distinguishability arising only from passive signal mixing can be detected."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "40843025",
+              "41878612"
+            ],
+            "titles": [
+              "How much is \"enough\"? Considerations for functional connectivity reliability in pediatric naturalistic fMRI.",
+              "The motion sensitivity and predictive utility of different estimates of interregional functional coupling in resting-state functional MRI."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.66,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study uses the same way of working as this study: it estimates functional connectivity between regions from fMRI time series and then tests how good those estimates are. Its question differs, though: it compares ten coupling measures and one effective-connectivity measure for how much head motion contaminates them and how well they predict behaviour, rather than how much scan time reliability requires. Both treat head motion as a threat to connectivity estimates.",
+              "The other study uses the same way of working as this study: it computes functional connectivity between regions from fMRI time series and evaluates how well those estimates hold up. It asks a different question, how much scan time children and adults need before connectivity becomes reliable across sessions, using long, repeated recordings rather than large existing datasets. It also finds that head motion only partly explains why children need more data."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how much retained recording time each of two subject groups needs before repeated estimates of how strongly paired signals covary reach comparable consistency.",
+                  "technique": "Repeated time-resolved magnetic resonance imaging, which non-invasively records signal changes throughout the interior of a subject over long acquisitions in several sessions under different conditions."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much retained recording time each of two subject groups needs before repeated estimates of how strongly paired signals covary reach comparable consistency.",
+                  "technique": "Repeated time-resolved magnetic resonance imaging, which non-invasively records signal changes throughout the interior of a subject over long acquisitions in several sessions under different conditions."
+                },
+                {
+                  "intent": "Find whether the choice among alternative measures of dependence between paired activity signals materially changes the size of the associations they yield with individual outcomes.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much retained recording time each of two subject groups needs before repeated estimates of how strongly paired signals covary reach comparable consistency.",
+                  "technique": "Repeated time-resolved magnetic resonance imaging, which non-invasively records signal changes throughout the interior of a subject over long acquisitions in several sessions under different conditions."
+                },
+                {
+                  "intent": "Find how much information about individual differences in outcomes each of several alternative measures of dependence between paired activity signals retains.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how much retained recording time each of two subject groups needs before repeated estimates of how strongly paired signals covary reach comparable consistency.",
+                  "technique": "Repeated time-resolved magnetic resonance imaging, which non-invasively records signal changes throughout the interior of a subject over long acquisitions in several sessions under different conditions."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Frame-to-frame displacement estimation from an image time series, which gives how much each subject moved between successive frames and so each subject's overall movement level."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "42253609",
+        "title": "Data-driven subtyping and staging of ALS: A multicenter, longitudinal, deformation-based morphometry study.",
+        "connections": [
+          {
+            "talks": [
+              "42253609",
+              "40467053"
+            ],
+            "titles": [
+              "Data-driven subtyping and staging of ALS: A multicenter, longitudinal, deformation-based morphometry study.",
+              "Elucidating Development Trajectories of Brain Functional Abnormalities in Major Depressive Disorder Utilizing a Data-Driven Disease Progression Model."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.73,
+            "kind": "core",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: which distinct sequences of regional abnormality a cross-sectional patient sample contains, and which sequence and stage each patient belongs to. It uses the same kind of data-driven progression model, fed with resting-state low-frequency signal amplitudes rather than deformation-based volume scores. It does not check its assignments over follow-up visits or against survival, which this study does.",
+              "The other study asks the same question as this study: which distinct sequences of regional abnormality a cross-sectional patient sample contains, and which sequence and stage each patient belongs to. It applies the same kind of data-driven progression model to deformation-based regional volume scores instead of resting-state signal amplitudes. It also checks over follow-up visits that the assignments stay consistent and links subtypes to clinical decline and survival, showing how such trajectories can be validated."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find the distinct ordered sequences of regional abnormality that a single snapshot of regional measures across affected individuals contains, and the sequence and stage each individual belongs to.",
+                  "technique": "Deformation-based morphometry, which registers each image to a common template and uses the local deformation of that mapping to measure regional volume differences, expressed here as standardized scores relative to comparison participants."
+                },
+                {
+                  "intent": "Find whether individuals who share one label follow distinct sequences in which regional measures depart from normal, and what sequence of change each resulting subgroup follows.",
+                  "technique": "Resting-state magnetic resonance imaging with spectral analysis of the recorded time series, which measures how strongly each region's spontaneous signal fluctuates at low frequencies."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether each individual's inferred group and stage assignments stay consistent with the expected order of change when the same individuals are measured again later.",
+                  "technique": "Longitudinal image-based morphometry repeated at follow-up visits, which measures how regional volumes change over time within the same individuals."
+                },
+                {
+                  "intent": "Find whether individuals who share one label follow distinct sequences in which regional measures depart from normal, and what sequence of change each resulting subgroup follows.",
+                  "technique": "Resting-state magnetic resonance imaging with spectral analysis of the recorded time series, which measures how strongly each region's spontaneous signal fluctuates at low frequencies."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the inferred groups and stages differ in their structural, functional, cognitive and survival profiles at one time point and over time.",
+                  "technique": "Repeated clinician-administered ordinal functional rating together with spirometry, which track changes in each individual's functional ability and breathing capacity across visits."
+                },
+                {
+                  "intent": "Find whether individuals who share one label follow distinct sequences in which regional measures depart from normal, and what sequence of change each resulting subgroup follows.",
+                  "technique": "Resting-state magnetic resonance imaging with spectral analysis of the recorded time series, which measures how strongly each region's spontaneous signal fluctuates at low frequencies."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the inferred groups and stages differ in their structural, functional, cognitive and survival profiles at one time point and over time.",
+                  "technique": "Not stated."
+                },
+                {
+                  "intent": "Find whether individuals who share one label follow distinct sequences in which regional measures depart from normal, and what sequence of change each resulting subgroup follows.",
+                  "technique": "Resting-state magnetic resonance imaging with spectral analysis of the recorded time series, which measures how strongly each region's spontaneous signal fluctuates at low frequencies."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "42609916",
+        "title": "Data quality biases normative models derived from fetal brain MRI.",
+        "connections": [
+          {
+            "talks": [
+              "42609916",
+              "40682494"
+            ],
+            "titles": [
+              "Data quality biases normative models derived from fetal brain MRI.",
+              "Using Extreme Value Statistics to Reconceptualize Psychopathology as Extreme Deviations From a Normative Reference Model."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.64,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study uses the same main technique as this study, normative modelling of imaging-derived measures, and concentrates on the tails of the reference distribution, where this study found the bias from lower-quality data to be strongest. Its question differs: it builds a framework from extreme value statistics to model extreme deviations, whereas this study measures how data quality distorts the fitted centiles.",
+              "The other study fits normative models to brain structure measures, as this study does, and examines the centiles they yield. Its question differs: it asks how including lower-quality scans biases those centiles, and finds the strongest bias in the outer centiles, particularly the lower tail. That is a finding about the same tails of the reference distribution that this study sets out to model."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how the deviation in estimated percentiles that lower-quality data adds differs across the percentiles of the distribution and across the separate measures being modelled.",
+                  "technique": "Magnetic resonance imaging, which uses strong magnetic fields and radio-frequency signals to image the internal structure of an object without opening it, giving images from which the sizes of several internal structures can be measured."
+                },
+                {
+                  "intent": "Find how the largest departures of individuals from a reference distribution of several measures can be modelled, including how those measures become extreme together.",
+                  "technique": "Normative modelling, which estimates the expected reference distribution of a measure across a group and scores how far each individual deviates from it."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the deviation in estimated percentiles that lower-quality data adds differs across the percentiles of the distribution and across the separate measures being modelled.",
+                  "technique": "Magnetic resonance imaging, which uses strong magnetic fields and radio-frequency signals to image the internal structure of an object without opening it, giving images from which the sizes of several internal structures can be measured."
+                },
+                {
+                  "intent": "Find how an individual's extreme departures from a reference distribution can be used to estimate that individual's risk and detect atypicality.",
+                  "technique": "Normative modelling, which estimates the expected reference distribution of a measure across a group and scores how far each individual deviates from it."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how admitting data of progressively lower quality changes a model's estimated distribution percentiles relative to those fitted only on the highest-quality data, separately from the effect of how many observations are used.",
+                  "technique": "Standardized visual quality rating by human inspectors, which scores each acquired image on a continuous scale according to how well its quality meets a fixed set of protocol criteria."
+                },
+                {
+                  "intent": "Find how the largest departures of individuals from a reference distribution of several measures can be modelled, including how those measures become extreme together.",
+                  "technique": "Normative modelling, which estimates the expected reference distribution of a measure across a group and scores how far each individual deviates from it."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how admitting data of progressively lower quality changes a model's estimated distribution percentiles relative to those fitted only on the highest-quality data, separately from the effect of how many observations are used.",
+                  "technique": "Standardized visual quality rating by human inspectors, which scores each acquired image on a continuous scale according to how well its quality meets a fixed set of protocol criteria."
+                },
+                {
+                  "intent": "Find how an individual's extreme departures from a reference distribution can be used to estimate that individual's risk and detect atypicality.",
+                  "technique": "Normative modelling, which estimates the expected reference distribution of a measure across a group and scores how far each individual deviates from it."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "42609916",
+              "41878612"
+            ],
+            "titles": [
+              "Data quality biases normative models derived from fetal brain MRI.",
+              "The motion sensitivity and predictive utility of different estimates of interregional functional coupling in resting-state functional MRI."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.56,
+            "kind": "unexpected",
+            "shared": [
+              "intent"
+            ],
+            "descriptions": [
+              "The other study asks a question close to this study's: how strongly a known data-quality problem, head motion, biases the estimates derived from brain scans. It compares several measures of coupling between regional activity signals for their sensitivity to motion and their power to predict behaviour, where this study varies how strictly low-quality scans are excluded from normative models. Its techniques differ, using functional time series and automated motion estimates rather than structural images and visual quality ratings.",
+              "The other study asks a question close to this study's: how strongly a known data-quality problem biases the estimates derived from brain scans, here the inclusion of lower-quality fetal scans in normative models. It varies how strictly scans are excluded by visual quality ratings and finds biased centiles, rather than comparing measures for their sensitivity to motion. Its techniques differ, using structural images and normative modelling rather than functional time series and motion estimates."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find how the deviation in estimated percentiles that lower-quality data adds differs across the percentiles of the distribution and across the separate measures being modelled.",
+                  "technique": "Magnetic resonance imaging, which uses strong magnetic fields and radio-frequency signals to image the internal structure of an object without opening it, giving images from which the sizes of several internal structures can be measured."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the deviation in estimated percentiles that lower-quality data adds differs across the percentiles of the distribution and across the separate measures being modelled.",
+                  "technique": "Magnetic resonance imaging, which uses strong magnetic fields and radio-frequency signals to image the internal structure of an object without opening it, giving images from which the sizes of several internal structures can be measured."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Frame-to-frame displacement estimation from an image time series, which gives how much each subject moved between successive frames and so each subject's overall movement level."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how admitting data of progressively lower quality changes a model's estimated distribution percentiles relative to those fitted only on the highest-quality data, separately from the effect of how many observations are used.",
+                  "technique": "Standardized visual quality rating by human inspectors, which scores each acquired image on a continuous scale according to how well its quality meets a fixed set of protocol criteria."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Frame-to-frame displacement estimation from an image time series, which gives how much each subject moved between successive frames and so each subject's overall movement level."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the deviation in estimated percentiles that lower-quality data adds differs across the percentiles of the distribution and across the separate measures being modelled.",
+                  "technique": "Magnetic resonance imaging, which uses strong magnetic fields and radio-frequency signals to image the internal structure of an object without opening it, giving images from which the sizes of several internal structures can be measured."
+                },
+                {
+                  "intent": "Find how much information about individual differences in outcomes each of several alternative measures of dependence between paired activity signals retains.",
+                  "technique": "Not stated."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how admitting data of progressively lower quality changes a model's estimated distribution percentiles relative to those fitted only on the highest-quality data, separately from the effect of how many observations are used.",
+                  "technique": "Standardized visual quality rating by human inspectors, which scores each acquired image on a continuous scale according to how well its quality meets a fixed set of protocol criteria."
+                },
+                {
+                  "intent": "Find how strongly each of several alternative measures of dependence between paired activity signals carries a known confounding source of variation into its estimates.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how the deviation in estimated percentiles that lower-quality data adds differs across the percentiles of the distribution and across the separate measures being modelled.",
+                  "technique": "Magnetic resonance imaging, which uses strong magnetic fields and radio-frequency signals to image the internal structure of an object without opening it, giving images from which the sizes of several internal structures can be measured."
+                },
+                {
+                  "intent": "Find whether the choice among alternative measures of dependence between paired activity signals materially changes the size of the associations they yield with individual outcomes.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how admitting data of progressively lower quality changes a model's estimated distribution percentiles relative to those fitted only on the highest-quality data, separately from the effect of how many observations are used.",
+                  "technique": "Standardized visual quality rating by human inspectors, which scores each acquired image on a continuous scale according to how well its quality meets a fixed set of protocol criteria."
+                },
+                {
+                  "intent": "Find whether the choice among alternative measures of dependence between paired activity signals materially changes the size of the associations they yield with individual outcomes.",
+                  "technique": "Time-resolved magnetic resonance imaging, reused from existing independent datasets, which records how the signal in each of many regions of a subject changes over time and so yields regional activity time series."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "39742983",
+        "title": "The effect of L-dopa and DBS on cortical oscillations in Parkinson's disease analyzed by hidden Markov model algorithm.",
+        "connections": [
+          {
+            "talks": [
+              "39742983",
+              "40180002"
+            ],
+            "titles": [
+              "The effect of L-dopa and DBS on cortical oscillations in Parkinson's disease analyzed by hidden Markov model algorithm.",
+              "Facilitating cognitive neuroscience research with 80-sensor optically pumped magnetometer magnetoencephalography (OPM-MEG)."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.75,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study tests whether a newer type of magnetometer array gives the same results as the established type, not how treatments change recurring states of activity, so the two do not share a question. Both, however, get their evidence by magnetoencephalography, recording the weak magnetic fields of neural currents, including resting activity and beta-band power. Its finding that the newer sensors reproduce power distributions, beta power changes and recurring resting patterns bears on how recordings like this study's can be made.",
+              "This study validates a new magnetometer array against the established one, while the other study asks how two Parkinson's treatments change recurring states of cortical activity and beta-band power, so the questions differ. Both rest on magnetoencephalography, recording the weak magnetic fields of neural currents as continuous multichannel time series. The other study is a clinical use of the same kind of recording, analysing oscillatory power and recurring states much as this study compares them across systems."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find the recurring transient states among which a system's continuously recorded activity switches, and how those states change over time.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find whether a new measuring instrument yields results comparable to those of an established instrument, at both the sensor level and the reconstructed-source level, across a range of tasks and measures.",
+                  "technique": "Multichannel optically pumped magnetometry with event-related averaging, which records weak magnetic fields over a whole surface with a dense sensor array and extracts the waveforms of responses time-locked to repeated stimuli."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how each of two different interventions changes how a system occupies its recurring states and how much power its frequency-specific oscillations carry.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find whether a new measuring instrument yields results comparable to those of an established instrument, at both the sensor level and the reconstructed-source level, across a range of tasks and measures.",
+                  "technique": "Multichannel optically pumped magnetometry with event-related averaging, which records weak magnetic fields over a whole surface with a dense sensor array and extracts the waveforms of responses time-locked to repeated stimuli."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          },
+          {
+            "talks": [
+              "39742983",
+              "41733392"
+            ],
+            "titles": [
+              "The effect of L-dopa and DBS on cortical oscillations in Parkinson's disease analyzed by hidden Markov model algorithm.",
+              "Dynamic Functional Connectivity, Major Depression, and Suicidal Ideation in Children."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 2,
+            "score": 0.74,
+            "kind": "core",
+            "shared": [
+              "intent",
+              "technique"
+            ],
+            "descriptions": [
+              "The other study asks the same question as this study: how a condition changes the time spent in, and switching between, recurring hidden states of continuously recorded brain activity. It answers it with the same technique, a hidden Markov model fitted to the recordings, reading out dwell time and state switching much as this study reads out fractional occupancy, lifetime and interval times. It compares children with and without depression in resting functional MRI, where this study compares treatment off and on in magnetoencephalography.",
+              "The other study asks the same question as this study: how a clinical factor changes how long brain activity stays in recurring hidden states and how often it moves between them. It uses the same technique, a hidden Markov model fitted to continuous recordings, and reads out comparable measures of occupancy and state lifetime. It applies them to the effects of two treatments in magnetoencephalography of Parkinson's disease and ties state changes to symptom scores, showing the approach within the same people before and after an intervention."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find the recurring transient states among which a system's continuously recorded activity switches, and how those states change over time.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find which of a system's recurring configurations at rest a condition makes more or less persistent.",
+                  "technique": "Clinical diagnostic assessment, which classifies each participant by whether they currently meet the criteria for a condition and whether a particular symptom is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the recurring transient states among which a system's continuously recorded activity switches, and how those states change over time.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find whether having a condition or one of its symptoms is linked to switching less often between a system's recurring configurations at rest, with and without correction for participant movement.",
+                  "technique": "Clinical diagnostic assessment, which classifies each participant by whether they currently meet the criteria for a condition and whether a particular symptom is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how each of two different interventions changes how a system occupies its recurring states and how much power its frequency-specific oscillations carry.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find which of a system's recurring configurations at rest a condition makes more or less persistent.",
+                  "technique": "Clinical diagnostic assessment, which classifies each participant by whether they currently meet the criteria for a condition and whether a particular symptom is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how each of two different interventions changes how a system occupies its recurring states and how much power its frequency-specific oscillations carry.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find whether having a condition or one of its symptoms is linked to switching less often between a system's recurring configurations at rest, with and without correction for participant movement.",
+                  "technique": "Clinical diagnostic assessment, which classifies each participant by whether they currently meet the criteria for a condition and whether a particular symptom is present."
+                }
+              ],
+              [
+                {
+                  "intent": "Find the recurring transient states among which a system's continuously recorded activity switches, and how those states change over time.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find the recurring configurations a system passes through at rest, and the order in which they occur, that reproduce across two separate recordings of the same individuals.",
+                  "technique": "Functional magnetic resonance imaging, which uses magnetic fields and radio waves to record time series of activity-related signal changes at many points throughout a volume of tissue."
+                }
+              ],
+              [
+                {
+                  "intent": "Find how each of two different interventions changes how a system occupies its recurring states and how much power its frequency-specific oscillations carry.",
+                  "technique": "Biomagnetic recording with an array of highly sensitive magnetometers, which measures the weak magnetic fields produced by internal electrical currents as continuous multichannel time series under paired conditions without and with an intervention."
+                },
+                {
+                  "intent": "Find the recurring configurations a system passes through at rest, and the order in which they occur, that reproduce across two separate recordings of the same individuals.",
+                  "technique": "Functional magnetic resonance imaging, which uses magnetic fields and radio waves to record time series of activity-related signal changes at many points throughout a volume of tissue."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      },
+      {
+        "talk": "40883999",
+        "title": "Glymphatic, Structural, and Cognitive Changes During Breast Cancer Chemotherapy: A Longitudinal MRI Study.",
+        "connections": [
+          {
+            "talks": [
+              "40883999",
+              "42772708"
+            ],
+            "titles": [
+              "Glymphatic, Structural, and Cognitive Changes During Breast Cancer Chemotherapy: A Longitudinal MRI Study.",
+              "Developmental inflection in glymphatic system-related MRI parameters during childhood: DTI-ALPS index and choroid plexus volume analyses in a retrospective clinical cohort."
+            ],
+            "restriction": {
+              "type": "conference"
+            },
+            "rank": 1,
+            "score": 0.76,
+            "kind": "unexpected",
+            "shared": [
+              "technique"
+            ],
+            "descriptions": [
+              "The other study measures two of the same imaging indices this study uses, a diffusion tensor index of water movement along perivascular spaces and choroid plexus volume, in a cohort of more than 500 children. It asks how these indices change with age and whether they move together, while this study asks how chemotherapy changes them within the same patients over time. Its finding that the two indices vary independently fits this study's result that choroid plexus volume rose while the diffusion index did not change.",
+              "The other study uses the same pair of imaging indices as this study, the diffusion tensor index along perivascular spaces and choroid plexus volume, alongside further clearance and tissue measures. It follows adult patients over three scans during chemotherapy, where this study models age trajectories across a retrospective cohort of children, so the questions differ. It shows the same indices tracking a treatment within individuals, with choroid plexus volume rising while the diffusion index stayed unchanged."
+            ],
+            "methods": [
+              [
+                {
+                  "intent": "Find whether a treatment course shifts an organ's fluid-clearance measures, its tissue volume fractions and the person's reported mental state and cognition away from each person's own pre-treatment level.",
+                  "technique": "Repeated multiparametric magnetic resonance imaging, which combines structural and diffusion-weighted image contrasts to measure the volumes of internal structures, the fraction of fluid-filled spaces and the direction-dependent diffusion of molecules within tissue at several time points."
+                },
+                {
+                  "intent": "Find whether two measures of a system's state vary together once their shared dependence on age and overall size is removed.",
+                  "technique": "Multi-site magnetic resonance imaging with diffusion tensor imaging, which maps the direction-dependent diffusion of molecules within tissue and measures the volumes of internal structures for each subject."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether individuals' changes in the clearance system's measures, tissue volumes and reported symptoms co-vary over time, and which change comes before which.",
+                  "technique": "Repeated multiparametric magnetic resonance imaging, which combines structural and diffusion-weighted image contrasts to measure the volumes of internal structures, the fraction of fluid-filled spaces and the direction-dependent diffusion of molecules within tissue at several time points."
+                },
+                {
+                  "intent": "Find how each of two measures of a system's state changes with age across development, including the age at which each measure's rate of change shifts.",
+                  "technique": "Multi-site magnetic resonance imaging with diffusion tensor imaging, which maps the direction-dependent diffusion of molecules within tissue and measures the volumes of internal structures for each subject."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether individuals' changes in the clearance system's measures, tissue volumes and reported symptoms co-vary over time, and which change comes before which.",
+                  "technique": "Repeated multiparametric magnetic resonance imaging, which combines structural and diffusion-weighted image contrasts to measure the volumes of internal structures, the fraction of fluid-filled spaces and the direction-dependent diffusion of molecules within tissue at several time points."
+                },
+                {
+                  "intent": "Find whether two measures of a system's state vary together once their shared dependence on age and overall size is removed.",
+                  "technique": "Multi-site magnetic resonance imaging with diffusion tensor imaging, which maps the direction-dependent diffusion of molecules within tissue and measures the volumes of internal structures for each subject."
+                }
+              ],
+              [
+                {
+                  "intent": "Find whether a treatment course shifts an organ's fluid-clearance measures, its tissue volume fractions and the person's reported mental state and cognition away from each person's own pre-treatment level.",
+                  "technique": "Repeated multiparametric magnetic resonance imaging, which combines structural and diffusion-weighted image contrasts to measure the volumes of internal structures, the fraction of fluid-filled spaces and the direction-dependent diffusion of molecules within tissue at several time points."
+                },
+                {
+                  "intent": "Find how each of two measures of a system's state changes with age across development, including the age at which each measure's rate of change shifts.",
+                  "technique": "Multi-site magnetic resonance imaging with diffusion tensor imaging, which maps the direction-dependent diffusion of molecules within tissue and measures the volumes of internal structures for each subject."
+                }
+              ]
+            ],
+            "programmeVersion": "pv_demoLocalOhbm2027_0000"
+          }
+        ]
+      }
+    ]
+  }
+]
