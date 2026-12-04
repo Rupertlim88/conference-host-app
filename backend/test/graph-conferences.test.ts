@@ -73,6 +73,7 @@ describe("the conferences the matches graph can show", () => {
       { id: "ams-2027", name: "AMS 2027 Annual Meeting" },
       { id: "aaas-2027", name: "AAAS: Science Advances, 9 and 16 October 2026" },
       { id: "asco-2027", name: "ASCO: papers in ASCO journals, 2025 and 2026" },
+      { id: "ohbm-2027", name: "OHBM: papers in brain-mapping journals, 2025 and 2026" },
     ]);
   });
 
@@ -113,6 +114,20 @@ describe("the conferences the matches graph can show", () => {
     expect(asked).toEqual([[...asco.pubmedIds]]);
   });
 
+  test("OHBM's are its 55 papers in brain-mapping journals, read from PubMed by their ids, and it opens on 40843025", async () => {
+    const ohbm = OTHER_CONFERENCES.find((c) => c.id === "ohbm-2027")!;
+    expect(ohbm.pubmedIds).toHaveLength(55);
+    expect(new Set(ohbm.pubmedIds).size).toBe(55);
+    expect(ohbm.pubmedIds[0]).toBe("39638082");
+    expect(ohbm.pubmedIds.at(-1)).toBe("43035155");
+    expect(ohbm.keySetting).toBe("CONFERENCE_API_KEY_OHBM_2027");
+    const { list, asked } = conferences();
+    expect(list[3]!.abstracts).toEqual(["40843025"]);
+    expect(ohbm.pubmedIds).toContain("40843025");
+    await list[3]!.papers();
+    expect(asked).toEqual([[...ohbm.pubmedIds]]);
+  });
+
   test("ASCO opens on its demo's paper, 41616224, and AAAS on none, so it offers only pasting", () => {
     const { list } = conferences();
     expect(list[2]!.abstracts).toEqual(["41616224"]);
@@ -123,7 +138,7 @@ describe("the conferences the matches graph can show", () => {
     savedFor.length = 0;
     const { list } = conferences({ url: "https://api.example.org", keys: { [AAAS_KEY]: "a".repeat(20) } });
     expect(list[2]!.api).toBe(SAVED);
-    expect(savedFor).toEqual(["asco-2027"]);
+    expect(savedFor).toContain("asco-2027");
     expect(OTHER_CONFERENCES.find((c) => c.id === "asco-2027")!.keySetting).toBe("CONFERENCE_API_KEY_ASCO_2027");
   });
 

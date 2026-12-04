@@ -243,13 +243,14 @@ Everything else is a lower level, written by Claude to carry out these specifica
    whose body carries the text, for a pasted paper.
    *File:* `graph.ts`
 
-17. **The matches graph can show the meeting's conference, AAAS's and ASCO's, each with its own papers and key.** The
-    meeting's papers are the talks a send carries, asked about with the matching API's key. AAAS's are the 100 Science
-    Advances papers of its 9 and 16 October 2026 issues, which the conference API holds as the conference
-    `aaas-2027`, and ASCO's the 55 papers in ASCO journals of 2025 and 2026 that it holds as `asco-2027`; each paper
-    is read from PubMed by its PubMed id, and each conference is asked about with its own key. Without that key, the
-    conference is still listed, and its matches are the answers the conference API gave earlier for it. ASCO's graph
-    opens on its demo's paper, 41616224; AAAS has no abstract of its own to open on.
+17. **The matches graph can show the meeting's conference, AAAS's, ASCO's and OHBM's, each with its own papers and key.**
+    The meeting's papers are the talks a send carries, asked about with the matching API's key. AAAS's are the 100
+    Science Advances papers of its 9 and 16 October 2026 issues, which the conference API holds as the conference
+    `aaas-2027`; ASCO's the 55 papers in ASCO journals of 2025 and 2026 that it holds as `asco-2027`; and OHBM's the
+    55 papers in brain-mapping journals of 2025 and 2026 that it holds as `ohbm-2027`. Each paper is read from PubMed
+    by its PubMed id, and each conference is asked about with its own key. Without that key, the conference is still
+    listed, and its matches are the answers the conference API gave earlier for it. ASCO's graph opens on its demo's
+    paper, 41616224, and OHBM's on its demo's paper, 40843025; AAAS has no abstract of its own to open on.
     *How:* code alone: one list of the conferences other than the meeting's, each with its id, name, key setting and
     papers' PubMed ids, and the meeting's added first.
     *File:* `graph-conferences.ts`
