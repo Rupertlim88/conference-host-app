@@ -1,0 +1,702 @@
+{
+ "conference": {
+  "id": "bakingtech-2026",
+  "name": "BakingTECH 2026",
+  "edition": "2026",
+  "timeZone": "America/Chicago",
+  "days": [
+   "2026-02-16",
+   "2026-02-17",
+   "2026-02-18",
+   "2026-02-19"
+  ],
+  "venue": "Sheraton Grand Chicago Riverwalk",
+  "city": "Chicago, Illinois",
+  "source": "https://asbe.org/bakingtech2026/schedule/"
+ },
+ "tracks": [
+  {
+   "id": "t1",
+   "name": "Pre-Conference Workshops",
+   "description": "Hands-on workshops and the Milling & Baking Division meeting on Monday, booked on their own."
+  },
+  {
+   "id": "t2",
+   "name": "General Sessions",
+   "description": "Mainstage sessions for every attendee."
+  },
+  {
+   "id": "t3",
+   "name": "Technical Breakouts",
+   "description": "Twenty short technical sessions, run four at a time."
+  },
+  {
+   "id": "t4",
+   "name": "Ideation Labs",
+   "description": "Collaborative discussion sessions alongside the breakouts."
+  },
+  {
+   "id": "t5",
+   "name": "ASB Next! Stage",
+   "description": "Live podcast recordings and BakeTALK presentations in the hotel lobby."
+  },
+  {
+   "id": "t6",
+   "name": "Formulation Floor",
+   "description": "The table-top exhibit floor of ingredient and equipment suppliers."
+  },
+  {
+   "id": "t7",
+   "name": "Networking & Events",
+   "description": "Receptions, meals, dinners and evening events."
+  },
+  {
+   "id": "t8",
+   "name": "ASB Meetings",
+   "description": "Board and committee meetings."
+  }
+ ],
+ "sessions": [
+  {
+   "id": "s01",
+   "title": "Workshop: Sensory 101",
+   "type": "Workshop",
+   "trackIds": [
+    "t1"
+   ],
+   "day": "2026-02-16",
+   "start": "2026-02-16T08:00:00-06:00",
+   "end": "2026-02-16T11:00:00-06:00",
+   "room": "",
+   "description": null
+  },
+  {
+   "id": "s02",
+   "title": "Milling & Baking Spring Technical Meeting",
+   "type": "Workshop",
+   "trackIds": [
+    "t1"
+   ],
+   "day": "2026-02-16",
+   "start": "2026-02-16T08:30:00-06:00",
+   "end": "2026-02-16T15:30:00-06:00",
+   "room": "",
+   "description": null
+  },
+  {
+   "id": "s03",
+   "title": "Workshop: FSPCA Preventive Controls 2.0 – Updates for PCQI Qualified Individuals",
+   "type": "Workshop",
+   "trackIds": [
+    "t1"
+   ],
+   "day": "2026-02-16",
+   "start": "2026-02-16T13:00:00-06:00",
+   "end": "2026-02-16T17:00:00-06:00",
+   "room": "",
+   "description": null
+  },
+  {
+   "id": "s04",
+   "title": "ASB Board Meeting",
+   "type": "Meeting",
+   "trackIds": [
+    "t8"
+   ],
+   "day": "2026-02-16",
+   "start": "2026-02-16T15:30:00-06:00",
+   "end": "2026-02-16T17:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s05",
+   "title": "Society of Bakery Women Networking Reception",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-16",
+   "start": "2026-02-16T17:30:00-06:00",
+   "end": "2026-02-16T19:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s06",
+   "title": "ASB Committee Meetings",
+   "type": "Meeting",
+   "trackIds": [
+    "t8"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T07:30:00-06:00",
+   "end": "2026-02-17T15:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s07",
+   "title": "Society of Bakery Women Brunch",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T08:30:00-06:00",
+   "end": "2026-02-17T10:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s08",
+   "title": "Young Professionals' Event",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T14:00:00-06:00",
+   "end": "2026-02-17T15:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s09",
+   "title": "ASB Next! Stage: Podcast #1",
+   "type": "Podcast",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T14:30:00-06:00",
+   "end": "2026-02-17T15:00:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s10",
+   "title": "ASB Next! Stage: Podcast #2",
+   "type": "Podcast",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T15:00:00-06:00",
+   "end": "2026-02-17T15:30:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s11",
+   "title": "Ambassador & First Time Attendee Meet-up",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T15:30:00-06:00",
+   "end": "2026-02-17T16:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s12",
+   "title": "Opening Reception: Backyard BBQ Bash",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T17:00:00-06:00",
+   "end": "2026-02-17T18:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s13",
+   "title": "Small Group Dinners",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-17",
+   "start": "2026-02-17T18:30:00-06:00",
+   "end": "2026-02-17T22:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s14",
+   "title": "KSU/FSU Alumni Breakfast",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T07:15:00-06:00",
+   "end": "2026-02-18T08:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s15",
+   "title": "Opening General Session",
+   "type": "General session",
+   "trackIds": [
+    "t2"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T08:30:00-06:00",
+   "end": "2026-02-18T10:15:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s16",
+   "title": "ASB Next! Stage: Podcast #3",
+   "type": "Podcast",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T10:00:00-06:00",
+   "end": "2026-02-18T10:30:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s17",
+   "title": "Formulation Floor Open",
+   "type": "Formulation Floor",
+   "trackIds": [
+    "t6"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T10:30:00-06:00",
+   "end": "2026-02-18T12:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s18",
+   "title": "Hall of Fame Luncheon",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T12:30:00-06:00",
+   "end": "2026-02-18T14:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s19",
+   "title": "ASB Next! Stage: BakeTALK #1",
+   "type": "BakeTALK",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T14:10:00-06:00",
+   "end": "2026-02-18T14:30:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s20",
+   "title": "Ideation Lab #1",
+   "type": "Ideation lab",
+   "trackIds": [
+    "t4"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T14:10:00-06:00",
+   "end": "2026-02-18T14:45:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s21",
+   "title": "Technical Breakout Sessions #1 - #4",
+   "type": "Technical breakout",
+   "trackIds": [
+    "t3"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T14:10:00-06:00",
+   "end": "2026-02-18T14:45:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s22",
+   "title": "ASB Next! Stage: BakeTALK #2",
+   "type": "BakeTALK",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T14:55:00-06:00",
+   "end": "2026-02-18T15:15:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s23",
+   "title": "Ideation Lab #2",
+   "type": "Ideation lab",
+   "trackIds": [
+    "t4"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T14:55:00-06:00",
+   "end": "2026-02-18T15:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s24",
+   "title": "Technical Breakout Sessions #5 - #8",
+   "type": "Technical breakout",
+   "trackIds": [
+    "t3"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T14:55:00-06:00",
+   "end": "2026-02-18T15:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s25",
+   "title": "ASB Next! Stage: BakeTALK #3",
+   "type": "BakeTALK",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T15:40:00-06:00",
+   "end": "2026-02-18T16:00:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s26",
+   "title": "Ideation Lab #3",
+   "type": "Ideation lab",
+   "trackIds": [
+    "t4"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T15:40:00-06:00",
+   "end": "2026-02-18T16:15:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s27",
+   "title": "Technical Breakout Sessions #9 - #12",
+   "type": "Technical breakout",
+   "trackIds": [
+    "t3"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T15:40:00-06:00",
+   "end": "2026-02-18T16:15:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s28",
+   "title": "Formulation Floor Open with Networking Reception",
+   "type": "Formulation Floor",
+   "trackIds": [
+    "t6"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T16:15:00-06:00",
+   "end": "2026-02-18T17:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s29",
+   "title": "ASB Next! Stage: Podcast #4",
+   "type": "Podcast",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T17:30:00-06:00",
+   "end": "2026-02-18T18:00:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s30",
+   "title": "Young Professionals' Networking Event - Spin Chicago",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-18",
+   "start": "2026-02-18T19:00:00-06:00",
+   "end": "2026-02-18T21:00:00-06:00",
+   "room": "Spin Chicago",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s31",
+   "title": "General Session",
+   "type": "General session",
+   "trackIds": [
+    "t2"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T08:30:00-06:00",
+   "end": "2026-02-19T10:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s32",
+   "title": "Formulation Floor Open",
+   "type": "Formulation Floor",
+   "trackIds": [
+    "t6"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T10:15:00-06:00",
+   "end": "2026-02-19T13:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s33",
+   "title": "ASB Next! Stage: Podcast #5",
+   "type": "Podcast",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T12:00:00-06:00",
+   "end": "2026-02-19T12:30:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s34",
+   "title": "Networking Lunch",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T12:30:00-06:00",
+   "end": "2026-02-19T14:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s35",
+   "title": "Past President/Chair Luncheon",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T12:30:00-06:00",
+   "end": "2026-02-19T14:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s36",
+   "title": "ASB Next! Stage: BakeTALK #1",
+   "type": "BakeTALK",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T14:00:00-06:00",
+   "end": "2026-02-19T14:20:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s37",
+   "title": "Ideation Lab #4",
+   "type": "Ideation lab",
+   "trackIds": [
+    "t4"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T14:00:00-06:00",
+   "end": "2026-02-19T14:35:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s38",
+   "title": "Technical Breakout Sessions #13 - #16",
+   "type": "Technical breakout",
+   "trackIds": [
+    "t3"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T14:00:00-06:00",
+   "end": "2026-02-19T14:35:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s39",
+   "title": "ASB Next! Stage: BakeTALK #5",
+   "type": "BakeTALK",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T14:50:00-06:00",
+   "end": "2026-02-19T15:10:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s40",
+   "title": "Technical Breakout Sessions #17 - #20",
+   "type": "Technical breakout",
+   "trackIds": [
+    "t3"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T14:50:00-06:00",
+   "end": "2026-02-19T15:25:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s41",
+   "title": "Ideation Lab #5",
+   "type": "Ideation lab",
+   "trackIds": [
+    "t4"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T14:55:00-06:00",
+   "end": "2026-02-19T15:30:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s42",
+   "title": "ASB Board Meeting",
+   "type": "Meeting",
+   "trackIds": [
+    "t8"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T15:30:00-06:00",
+   "end": "2026-02-19T17:00:00-06:00",
+   "room": "",
+   "description": null,
+   "detailsPublic": false
+  },
+  {
+   "id": "s43",
+   "title": "ASB Next! Stage: Podcast #6",
+   "type": "Podcast",
+   "trackIds": [
+    "t5"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T15:30:00-06:00",
+   "end": "2026-02-19T16:00:00-06:00",
+   "room": "ASB Next! Stage",
+   "description": "The ASB Next! Stage, new for 2026, joins the Podcast and BakeTALK stages in one hub in the hotel lobby near registration: 30-minute live podcast recordings and 20-minute BakeTALK presentations."
+  },
+  {
+   "id": "s44",
+   "title": "Closing Event - Redhead Piano Bar",
+   "type": "Networking",
+   "trackIds": [
+    "t7"
+   ],
+   "day": "2026-02-19",
+   "start": "2026-02-19T17:00:00-06:00",
+   "end": "2026-02-19T19:00:00-06:00",
+   "room": "Redhead Piano Bar",
+   "description": "BakingTECH closes with a night out at Chicago's Redhead Piano Bar, with live entertainment, drinks and light bites. Tickets are limited."
+  }
+ ],
+ "talks": [
+  {
+   "id": "k1",
+   "sessionId": "s02",
+   "title": "From Lab to Loaf: Translating Grain Science for Baking Excellence",
+   "authors": [
+    {
+     "name": "Cereals & Grains Association Milling & Baking Division"
+    }
+   ],
+   "start": "2026-02-16T08:30:00-06:00",
+   "abstract": "This premier annual event brings together experts from across the grain science, milling, and baking industries, creating a forum to share scientific advancements, discuss industry challenges, and explore innovative solutions. This one-day event features technical presentations, industry updates, and a dynamic roundtable discussion focused on analytical methods and their relevance to modern baking and milling processes. The meeting also highlights student research and fosters cross-sector dialogue to drive progress in quality, functionality, and sustainability."
+  },
+  {
+   "id": "k2",
+   "sessionId": "s01",
+   "title": "Sensory Training 101 – Elevating Quality Through the Five Senses",
+   "authors": [
+    {
+     "name": "Nora Bricker",
+     "affiliation": "New Horizons Baking Co."
+    }
+   ],
+   "start": "2026-02-16T08:00:00-06:00",
+   "abstract": "Discover how to fine-tune your senses to ensure exceptional product quality. In this hands-on workshop, you'll explore the science and structure of sensory evaluation, learning how sight, smell, taste, texture, and even sound influence the baking experience. Gain practical skills to identify and describe key product attributes, strengthen your quality assurance process, and enhance product development outcomes. Perfect for commercial bakers looking to sharpen their sensory expertise and deliver consistent, high-quality results by confirming that products meet established specifications."
+  },
+  {
+   "id": "k3",
+   "sessionId": "s03",
+   "title": "FSPCA Preventive Controls 2.0 – Updates for PCQI Qualified Individuals",
+   "authors": [
+    {
+     "name": "Mark Weighner",
+     "affiliation": "VeriCuda"
+    }
+   ],
+   "start": "2026-02-16T13:00:00-06:00",
+   "abstract": "PCQI 2.0 is here—and it's reshaping how food manufacturers approach compliance. This session breaks down the key updates from PCQI 1.2 to 2.0, what they mean for your operations, and how to ensure your Food Safety Plan meets the latest regulatory expectations. You'll learn how to strengthen hazard analysis, environmental monitoring, supply chain controls, and allergen management while leveraging new digital tools that enhance efficiency and audit readiness. Walk away with clear guidance on implementing required updates, improving your preventive controls, and preparing your organization for FDA expectations in 2025 and beyond."
+  }
+ ]
+}
