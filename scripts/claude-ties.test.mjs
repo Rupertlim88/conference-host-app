@@ -143,23 +143,40 @@ test("every rule and every file not yet tied is listed, and a rule with no mark 
 
 test("a Next.js entry file and a command-line script count with the file they hand over to", () => {
   const r = check(repo({
-    "ui/ams/CLAUDE.md": lowest([]),
-    "ui/ams/app/(app)/talks/[id]/page.tsx": "export { default } from '@/features/talk';\n",
-    "ui/ams/app/layout.tsx": "",
-    "ui/ams/app/(app)/error.tsx": "",
-    "ui/ams/app/(app)/loading.tsx": "",
-    "ui/ams/app/not-found.tsx": "",
-    "ui/ams/app/manifest.ts": "",
-    "ui/ams/app/api/trpc/[trpc]/route.ts": "",
-    "ui/ams/app/global-error.tsx": "",
-    "ui/ams/app/icon.svg": "<svg/>",
-    "ui/ams/app/apple-icon.png": "",
-    "ui/ams/proxy.ts": "export function proxy(request) { return graphOnly(request); }\n",
+    "graph/CLAUDE.md": lowest([]),
+    "graph/app/route.ts": "",
+    "graph/app/graph/route.ts": "",
+    "graph/app/api/trpc/[trpc]/route.ts": "",
+    "graph/app/talks/[id]/page.tsx": "export { default } from '@/features/talk';\n",
+    "graph/app/layout.tsx": "",
+    "graph/app/error.tsx": "",
+    "graph/app/loading.tsx": "",
+    "graph/app/not-found.tsx": "",
+    "graph/app/global-error.tsx": "",
+    "graph/app/manifest.ts": "",
+    "graph/app/icon.svg": "<svg/>",
+    "graph/app/apple-icon.png": "",
     "backend/src/cli/sync.ts": "",
     "data/store/src/migrate-cli.ts": "",
-    "ui/ams/app/stray.tsx": "// Stray.\n",
+    "graph/app/stray.ts": "// Stray.\n",
   }));
-  assert.deepEqual(r.untiedFiles, ["ui/ams/app/stray.tsx"]);
+  assert.deepEqual(r.untiedFiles, ["graph/app/stray.ts"]);
+});
+
+test("the archived UIs are not counted: their CLAUDE.md files, rules and files are left as they were", () => {
+  const r = check(repo({
+    "CLAUDE.md": "# Global\n",
+    "archived-ui/CLAUDE.md": "# The UIs\n",
+    "archived-ui/apps/ams/CLAUDE.md": lowest([rule(2, "Talks show their abstracts.", "`gone.tsx`"), "3. **Every page has a menu.** Text."]),
+    "archived-ui/apps/ams/stray.tsx": "// Stray.\n",
+    "archived-ui/apps/ams/proxy.ts": "",
+    "part/CLAUDE.md": lowest([rule(2, "Steps run in order.", "`runner.ts`")]),
+    "part/runner.ts": "// Steps run in order.\n",
+  }));
+  assert.deepEqual(r.broken, []);
+  assert.deepEqual(r.untiedRules, []);
+  assert.deepEqual(r.unmarkedRules, []);
+  assert.deepEqual(r.untiedFiles, []);
 });
 
 test("an index file that only gathers its folder's code is not counted; one with code of its own is", () => {
@@ -177,9 +194,8 @@ test("files that only set up the tools, files a tool builds, overviews, docs, to
     "package.json": "{}", "package-lock.json": "{}", "turbo.json": "{}", "tsconfig.json": "{}", ".gitignore": "",
     ".npmrc": "", ".python-version": "", "pyproject.toml": "", "uv.lock": "", "DEPENDENCIES.md": "# Deps\n",
     "HOSTING.md": "# Hosting\n", "README.md": "# Readme\n",
-    "ui/ams/next.config.js": "", "ui/ams/postcss.config.mjs": "", "ui/ams/eslint.config.js": "", "ui/ams/vitest.config.ts": "",
-    "ui/ams/playwright.config.ts": "", "ui/ams/components.json": "{}", "ui/ams/vercel.json": "{}", "ui/ams/next-env.d.ts": "",
-    "ui/ams/i18n/request.ts": "", "ui/ams/e2e/ams.e2e.ts": "",
+    "graph/next.config.mjs": "", "graph/eslint.config.js": "", "graph/playwright.config.ts": "", "graph/vercel.json": "{}",
+    "graph/next-env.d.ts": "", "graph/e2e/hosting.e2e.ts": "",
     "docs/plan.md": "# Plan\n", "scripts/deps.mjs": "", "tooling/eslint-config/base.js": "", ".claude/skills/x/SKILL.md": "",
     "backend/verification/run.mjs": "", "backend/verification/pinned-tools.json": "{}",
     "conference-api-contract/src/index.ts": "", ".github/workflows/ci.yml": "",

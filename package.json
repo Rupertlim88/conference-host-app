@@ -4,7 +4,7 @@
   "packageManager": "npm@10.9.3",
   "scripts": {
     "build": "turbo run build",
-    "dev": "node scripts/equip.mjs --turbo dev",
+    "dev": "turbo run dev --filter=@repo/matches-graph",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "boundaries": "turbo boundaries",
@@ -14,8 +14,7 @@
     "deps:check": "node scripts/dependencies.mjs --check",
     "test:scripts": "node --test scripts/*.test.mjs .claude/skills/verify-host-app/scripts/*.test.mjs",
     "graph-page": "node scripts/graph-page.mjs",
-    "ties": "node scripts/claude-ties.mjs",
-    "equip": "node scripts/equip.mjs"
+    "ties": "node scripts/claude-ties.mjs"
   },
   "devDependencies": {
     "prettier": "3.9.6",
@@ -26,7 +25,6 @@
     "node": ">=24"
   },
   "workspaces": [
-    "ui/apps/*",
     "contracts",
     "backend",
     "data/store",

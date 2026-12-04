@@ -9,9 +9,9 @@
 // its first comment line (after any "use client" line), a SQL file's first comment, or a Markdown file's title.
 //
 // Not counted: a file's own tests, an entry point that hands over to one file (Next.js's page, layout, loading, error,
-// not-found, route and manifest files, its icon files, next-intl's request settings, and command-line scripts), files
-// that only set up the tools, overviews, the docs (the hosting guide among them), the tools themselves and the copy of
-// the conference API's contract.
+// not-found, route and manifest files, its icon files, and command-line scripts), files that only set up the tools,
+// overviews, the docs (the hosting guide among them), the tools themselves, the copy of the conference API's contract,
+// and the archived UIs, whose CLAUDE.md files and files are left as they were.
 //
 //     node scripts/claude-ties.mjs            the broken ties, and how many rules and files are not yet tied or marked
 //     node scripts/claude-ties.mjs --list     the same, with every rule and file not yet tied, and every rule not marked
@@ -23,6 +23,8 @@ import { fileURLToPath } from "node:url";
 const WHOLE_FOLDER = "the whole folder";
 const NEEDED = "needed";
 const NOTE = "RULE.md";
+/** The archived UIs: kept to read and to restore from, and never checked. */
+const ARCHIVE = "archived-ui/";
 /** The copied opening of every CLAUDE.md, whose rules are not tied. */
 const OPENING = /^## (What the CLAUDE\.md files are|The rule on who writes the rules|Rules about the CLAUDE\.md files)/;
 
@@ -34,13 +36,12 @@ function isTest(path) {
   return /(^|\/)(tests?|__tests__|e2e)\//.test(path) || /\.(test|spec|e2e)\.[cm]?[jt]sx?$/.test(posix.basename(path));
 }
 
-/** An entry point that only hands over to one file: Next.js's own files in a UI's app folder and its proxy, and
- *  command-line scripts. It counts with the file it hands over to, as a test does. */
+/** An entry point that only hands over to one file: Next.js's own files in an app folder, and command-line scripts.
+ *  It counts with the file it hands over to, as a test does. */
 function isEntryPoint(path) {
   return (
     /(^|\/)app\/(.+\/)?(page|layout|loading|error|global-error|not-found|route|manifest)\.[jt]sx?$/.test(path) ||
     /(^|\/)app\/(.+\/)?(icon|apple-icon|favicon)\.(svg|png|ico)$/.test(path) ||
-    /^ui\/(apps\/)?[^/]+\/proxy\.[jt]s$/.test(path) ||
     /(^|\/)cli\/[^/]+\.[cm]?ts$/.test(path) ||
     /-cli\.[cm]?ts$/.test(path)
   );
@@ -48,7 +49,7 @@ function isEntryPoint(path) {
 
 /** Files that only set up the tools: settings, manifests, lockfiles, ignore lists, generated lists. */
 const SETUP =
-  /^(\.git(ignore|attributes)|\.npmrc|\.python-version|pyproject\.toml|uv\.lock|package(-lock)?\.json|tsconfig(\..+)?\.json|turbo\.json|components\.json|vercel\.json|next-env\.d\.ts|.+\.config\.[cm]?[jt]s|DEPENDENCIES\.md)$/;
+  /^(\.git(ignore|attributes)|\.npmrc|\.python-version|pyproject\.toml|uv\.lock|package(-lock)?\.json|tsconfig(\..+)?\.json|turbo\.json|vercel\.json|next-env\.d\.ts|.+\.config\.[cm]?[jt]s|DEPENDENCIES\.md)$/;
 /** Folders that hold the tools, the docs, or a copy of another product's code. */
 const NOT_COUNTED_FOLDERS = /^(docs|scripts|tooling|\.claude|\.github|backend\/verification|conference-api-contract)\//;
 
@@ -66,7 +67,6 @@ function notCounted(path) {
     SETUP.test(name) ||
     NOT_COUNTED_FOLDERS.test(path) ||
     /\.built\.mjs$/.test(name) ||
-    /(^|\/)i18n\/request\.ts$/.test(path) ||
     isTest(path) ||
     isEntryPoint(path)
   );
@@ -125,7 +125,8 @@ export function repoFiles(root) {
 }
 
 /** The broken ties, and every rule and file not yet tied, in a repo of these files. */
-export function check({ files, read }) {
+export function check({ files: all, read }) {
+  const files = all.filter((f) => !f.startsWith(ARCHIVE));
   const claudes = files.filter((f) => posix.basename(f) === "CLAUDE.md");
   const folders = claudes.map(folderOf);
   const isLowest = (c) => !folders.some((f) => f !== folderOf(c) && inside(f, folderOf(c)));

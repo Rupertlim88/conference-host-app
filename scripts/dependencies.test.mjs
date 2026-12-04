@@ -19,12 +19,12 @@ function fakeRepo() {
       name: "repo",
       packageManager: "npm@10.9.3",
       engines: { node: ">=24" },
-      workspaces: ["ui/apps/*", "data/store"],
+      workspaces: ["apps/*", "data/store"],
       devDependencies: { turbo: "^2.5.0" },
     }),
   );
   write(
-    "ui/apps/ams/package.json",
+    "apps/ams/package.json",
     JSON.stringify({
       name: "ams",
       dependencies: { zod: "^4.4.3", next: "16.0.0" },
@@ -43,7 +43,7 @@ function fakeRepo() {
         "node_modules/turbo": { version: "2.5.4" },
         "node_modules/zod": { version: "4.4.3" },
         "node_modules/shadcn/node_modules/zod": { version: "3.25.0" },
-        "ui/apps/ams/node_modules/next": { version: "16.0.0" },
+        "apps/ams/node_modules/next": { version: "16.0.0" },
         "node_modules/next": { version: "15.0.0" },
         "node_modules/vitest": { version: "4.1.11" },
         "node_modules/drizzle-orm": { version: "0.45.2" },
