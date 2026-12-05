@@ -1,7 +1,7 @@
 // Every field of a talks write is checked as tightly as it can be.
 import { z } from "zod";
 
-import { JobIdSchema, PartnerIdSchema, ProgrammeVersionSchema } from "./ids";
+import { PartnerIdSchema, ProgrammeVersionSchema } from "./ids";
 import { text } from "./text";
 
 /** ORCID's check character: ISO 7064 MOD 11-2 over the first 15 digits. */
@@ -125,6 +125,5 @@ export const TalksWriteResponseSchema = z.strictObject({
   changed: CountSchema,
   withdrawn: CountSchema,
   unchanged: CountSchema,
-  matchingJob: JobIdSchema.nullable(),
 });
 export type TalksWriteResponse = z.infer<typeof TalksWriteResponseSchema>;
