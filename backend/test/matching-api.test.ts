@@ -325,7 +325,7 @@ describe("conferenceApi.check", () => {
 
 describe("conferenceApi.writeTalks", () => {
   test("sends talks:write and returns the parsed answer", async () => {
-    const answer = { programmeVersion: "pv_8f3k2Qw9xLm0ZpT4vN7aBc", added: 1, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: "job_x91Kd02LmQpZ7rT5vWb3Yu" };
+    const answer = { programmeVersion: "pv_8f3k2Qw9xLm0ZpT4vN7aBc", added: 1, changed: 0, withdrawn: 0, unchanged: 0 };
     const { url, seen } = await serve(() => ({ status: 200, body: JSON.stringify(answer) }));
     const api = conferenceApi({ url, key: "k".repeat(16), conference: "ams-2027" });
     const req = { talks: [{ id: "1", title: "One", abstract: "An abstract." }] };

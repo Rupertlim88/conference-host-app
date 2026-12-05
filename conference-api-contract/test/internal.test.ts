@@ -5,7 +5,6 @@ import type { z } from "zod";
 
 import {
   ApiKeySchema,
-  CompleteMatchingJobSchema,
   CorpusSchema,
   EngineTalkSchema,
   INTERNAL_SCHEMAS,
@@ -66,9 +65,9 @@ describe("internal rules", () => {
     expect(issuePaths(EngineTalkSchema, { ...talk, presenterIds: [999_999] })).toContain("presenterIds");
   });
   test("a match carries no kinds of edge: restrictions come after", () => {
-    const job = valid("complete_matching_job");
-    expect(Object.keys(job.matches[0])).not.toContain("pools");
-    expect(CompleteMatchingJobSchema.safeParse({ ...job, matches: [{ ...job.matches[0], pools: [] }] }).success).toBe(false);
+    const result = valid("restriction_result");
+    expect(Object.keys(result.matches[0])).not.toContain("pools");
+    expect(RestrictionResultSchema.safeParse({ ...result, matches: [{ ...result.matches[0], pools: [] }] }).success).toBe(false);
   });
   test("a restriction job names the talk, the talks the restriction holds, and K or none", () => {
     const job = valid("restriction_job");
@@ -86,30 +85,30 @@ describe("internal rules", () => {
     );
   });
   test("an engine score stays between 0 and 1", () => {
-    const job = valid("complete_matching_job");
-    job.matches[0].score = 1.5;
-    expect(issuePaths(CompleteMatchingJobSchema, job)).toContain("matches.0.score");
+    const result = valid("restriction_result");
+    result.matches[0].score = 1.5;
+    expect(issuePaths(RestrictionResultSchema, result)).toContain("matches.0.score");
   });
   test("an engine id is lower case letters, digits and underscores", () => {
-    const job = valid("complete_matching_job");
-    job.run.engineId = "Graph-V1";
-    expect(issuePaths(CompleteMatchingJobSchema, job)).toContain("run.engineId");
+    const result = valid("restriction_result");
+    result.run.engineId = "Graph-V1";
+    expect(issuePaths(RestrictionResultSchema, result)).toContain("run.engineId");
   });
   test("a run records the engine's version and the models it used", () => {
-    const job = valid("complete_matching_job");
-    delete job.run.engineVersion;
-    delete job.run.models;
-    expect(issuePaths(CompleteMatchingJobSchema, job)).toEqual(expect.arrayContaining(["run.engineVersion", "run.models"]));
+    const result = valid("restriction_result");
+    delete result.run.engineVersion;
+    delete result.run.models;
+    expect(issuePaths(RestrictionResultSchema, result)).toEqual(expect.arrayContaining(["run.engineVersion", "run.models"]));
   });
-  test("a job's pair is a match exactly when the two share something", () => {
-    const job = valid("complete_matching_job");
-    job.matches[0].shared = [];
-    expect(issuePaths(CompleteMatchingJobSchema, job)).toContain("matches.0.match");
+  test("a judged pair is a match exactly when the two share something", () => {
+    const result = valid("restriction_result");
+    result.matches[0].shared = [];
+    expect(issuePaths(RestrictionResultSchema, result)).toContain("matches.0.match");
   });
-  test("a job keeps the talks found not to match, with their descriptions", () => {
-    const job = valid("complete_matching_job");
-    expect(job.matches.some((m: { match: boolean }) => !m.match)).toBe(true);
-    expect(CompleteMatchingJobSchema.safeParse(job).success).toBe(true);
+  test("a restriction result keeps the talks found not to match, with their descriptions", () => {
+    const result = valid("restriction_result");
+    expect(result.matches.some((m: { match: boolean }) => !m.match)).toBe(true);
+    expect(RestrictionResultSchema.safeParse(result).success).toBe(true);
   });
   test("a text result keeps its reason and shared methods", () => {
     const result = valid("text_match_result");
@@ -117,14 +116,17 @@ describe("internal rules", () => {
     expect(TextMatchResultSchema.safeParse(result).success).toBe(true);
   });
   test("a talk is never matched with itself", () => {
-    const job = valid("complete_matching_job");
-    job.matches[0].candidate = job.matches[0].anchor;
-    expect(issuePaths(CompleteMatchingJobSchema, job)).toContain("matches.0.candidate");
+    const result = valid("restriction_result");
+    result.matches[0].candidate = result.matches[0].anchor;
+    expect(issuePaths(RestrictionResultSchema, result)).toContain("matches.0.candidate");
   });
-  test("a job's matches name each pair of talks once", () => {
-    const job = valid("complete_matching_job");
-    job.matches[1] = { ...job.matches[0] };
-    expect(issuePaths(CompleteMatchingJobSchema, job)).toContain("matches.1");
+  test("a restriction result names each pair of talks once, in each direction", () => {
+    const result = valid("restriction_result");
+    expect(issuePaths(RestrictionResultSchema, { ...result, matches: [result.matches[0], { ...result.matches[0] }] })).toContain("matches.1");
+  });
+  test("the parts pass no matching jobs", () => {
+    expect(Object.keys(INTERNAL_SCHEMAS)).not.toEqual(expect.arrayContaining(["matching_job"]));
+    expect(Object.keys(INTERNAL_SCHEMAS)).not.toEqual(expect.arrayContaining(["complete_matching_job"]));
   });
   test("a text result names each talk once", () => {
     const result = valid("text_match_result");

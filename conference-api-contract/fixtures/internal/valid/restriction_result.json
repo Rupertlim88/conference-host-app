@@ -33,6 +33,16 @@
           }
         }
       ]
+    },
+    {
+      "anchor": 3,
+      "candidate": 9,
+      "score": 0.12,
+      "kind": "core",
+      "match": false,
+      "shared": [],
+      "description": "This study follows heat flow across an interface with X-ray scattering. The other study surveys how glaciers retreat from satellite images, which shares neither its aim nor its technique.",
+      "methods": []
     }
   ]
 }

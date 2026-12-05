@@ -34,17 +34,6 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 1000000
-            },
-            "matchingJob": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "pattern": "^job_[A-Za-z0-9_-]{22}$"
-                },
-                {
-                  "type": "null"
-                }
-              ]
             }
           },
           "required": [
@@ -52,8 +41,7 @@
             "added",
             "changed",
             "withdrawn",
-            "unchanged",
-            "matchingJob"
+            "unchanged"
           ],
           "additionalProperties": false
         }

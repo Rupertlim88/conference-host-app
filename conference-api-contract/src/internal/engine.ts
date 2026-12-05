@@ -51,14 +51,6 @@ export const RunInfoSchema = z.strictObject({
 });
 export type RunInfo = z.infer<typeof RunInfoSchema>;
 
-/** These talks changed: recompute every match between one of them and any other talk, in either direction. */
-export const MatchingJobSchema = z.strictObject({
-  job: JobIdSchema,
-  programmeVersion: ProgrammeVersionSchema,
-  talks: z.array(InternalIdSchema).min(1).max(100_000),
-});
-export type MatchingJob = z.infer<typeof MatchingJobSchema>;
-
 /** One engine judgment from an anchor talk to a candidate: match or not, what the two share, and the description
  *  written from the anchor's side. The data layer ranks results when it serves them. */
 export const MatchPairSchema = z
@@ -95,19 +87,6 @@ function noRepeatedKeys<T>(keyOf: (item: T) => string, message: string) {
   };
 }
 
-/** A finished matching job: every match involving the job's talks, which replace their old matches all at once.
- *  The programme version is the one the engine read, which is never older than the job's. */
-export const CompleteMatchingJobSchema = z.strictObject({
-  job: JobIdSchema,
-  programmeVersion: ProgrammeVersionSchema,
-  run: RunInfoSchema,
-  matches: z
-    .array(MatchPairSchema)
-    .max(1_000_000)
-    .superRefine(noRepeatedKeys((match) => `${match.anchor}>${match.candidate}`, "this pair of talks is already listed")),
-});
-export type CompleteMatchingJob = z.infer<typeof CompleteMatchingJobSchema>;
-
 /** Match a person's own text against the programme, on the spot. */
 /** A restriction to judge for one talk, the first time a search asks for it: the talks the restriction holds, by the
  *  data layer's IDs, never the talk itself; and K, the connections each of the talk's methods gets inside it (null: the
@@ -136,7 +115,10 @@ export const RestrictionResultSchema = z.strictObject({
   id: JobIdSchema,
   programmeVersion: ProgrammeVersionSchema,
   run: RunInfoSchema,
-  matches: z.array(MatchPairSchema).max(1_000_000),
+  matches: z
+    .array(MatchPairSchema)
+    .max(1_000_000)
+    .superRefine(noRepeatedKeys((match) => `${match.anchor}>${match.candidate}`, "this pair of talks is already listed")),
 });
 export type RestrictionResult = z.infer<typeof RestrictionResultSchema>;
 

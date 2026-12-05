@@ -98,7 +98,7 @@ describe("syncProgramme", () => {
       writeTalks: async (req, signal) => {
         expect(signal).toBe(stop);
         sent.push(req);
-        return { programmeVersion: `pv_${sent.length}`, added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: null };
+        return { programmeVersion: `pv_${sent.length}`, added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0 };
       },
     };
     const rows = [...Array.from({ length: 2500 }, (_, i) => row(String(i))), row("b", { kind: "break" })];
@@ -119,7 +119,7 @@ describe("syncProgramme", () => {
       check: async () => ({ outcome: { kind: "not-set" }, ms: 0 }),
       writeTalks: async (req) => {
         sent.push(req);
-        return { programmeVersion: "pv_x", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: null };
+        return { programmeVersion: "pv_x", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0 };
       },
     };
     // An id may start with a hyphen in the host app, but not at the conference API.

@@ -33,10 +33,12 @@ describe("valid examples parse", () => {
   test("the refusal", () => expect(ProblemSchema.safeParse(read("valid/problem.json")).success).toBe(true));
   test("a talk with only the required fields", () =>
     expect(TalkInputSchema.safeParse({ id: "1", title: "T", abstract: "A" }).success).toBe(true));
-  test("a response with no matching job", () =>
-    expect(
-      TalksWriteResponseSchema.safeParse({ ...read("valid/talks_write_response.json"), matchingJob: null }).success,
-    ).toBe(true));
+  test("a response holds its counts and its programme version, and names no matching job", () => {
+    const response = read("valid/talks_write_response.json");
+    expect(Object.keys(response).sort()).toEqual(["added", "changed", "programmeVersion", "unchanged", "withdrawn"]);
+    expect(TalksWriteResponseSchema.safeParse(response).success).toBe(true);
+    expect(TalksWriteResponseSchema.safeParse({ ...response, matchingJob: null }).success).toBe(false);
+  });
 });
 
 describe("text is counted in characters and never blank", () => {

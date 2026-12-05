@@ -11,10 +11,8 @@ import {
 } from "./data";
 import { ConferenceListSchema } from "./databases";
 import {
-  CompleteMatchingJobSchema,
   CorpusSchema,
   EngineTalkSchema,
-  MatchingJobSchema,
   RestrictionJobSchema,
   RestrictionResultSchema,
   TextMatchJobSchema,
@@ -37,8 +35,6 @@ export const INTERNAL_SCHEMAS = {
   text_request_command: TextRequestCommandSchema,
   engine_talk: EngineTalkSchema,
   corpus: CorpusSchema,
-  matching_job: MatchingJobSchema,
-  complete_matching_job: CompleteMatchingJobSchema,
   restriction_job: RestrictionJobSchema,
   restriction_result: RestrictionResultSchema,
   text_match_job: TextMatchJobSchema,

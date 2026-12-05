@@ -38,7 +38,7 @@ const api: ConferenceApi = {
   wholeConference: async () => ({ status: "unavailable" }),
   writeTalks: async (req) => {
     writes.push(...req.talks.map((t) => t.id));
-    return { programmeVersion: "pv_router", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: null };
+    return { programmeVersion: "pv_router", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0 };
   },
   check: async () => ({ outcome: { kind: "answered", httpStatus: 200, validBody: true }, ms: 12 }),
 };

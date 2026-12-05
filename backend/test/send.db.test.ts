@@ -19,7 +19,7 @@ function taking(sent: TalksWriteRequest[]): ConferenceApi {
     check: async () => ({ outcome: { kind: "not-set" }, ms: 0 }),
     writeTalks: async (req) => {
       sent.push(req);
-      return { programmeVersion: "pv_test", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0, matchingJob: null };
+      return { programmeVersion: "pv_test", added: req.talks.length, changed: 0, withdrawn: 0, unchanged: 0 };
     },
   };
 }
