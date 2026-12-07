@@ -84,22 +84,19 @@ function distinct<T extends z.ZodType>(item: T, what: string) {
     .meta({ uniqueItems: true });
 }
 
-/** The effective K: how many connections each of the talk's methods gets inside a restriction. Left out, it falls with
- *  the logarithm of the restriction's size. */
-const EffectiveKSchema = z.int().min(1).max(100);
-
 /** A standard restriction a search asks for: which ones of its kind, named as results name them (leave out = every
- *  one), and K. A set of talks a search names is restricted to in the same way, with its own K. */
+ *  one). Its candidates are the talks inside it labelled as asking the same question as the main talk, so it sets no
+ *  K. */
 function standard<T extends z.ZodType>(type: Exclude<RestrictionType, "conference" | "talks">, id: T) {
-  return z.strictObject({ type: z.literal(type), ids: distinct(id, "one").optional(), k: EffectiveKSchema.optional() });
+  return z.strictObject({ type: z.literal(type), ids: distinct(id, "one").optional() });
 }
 export const RestrictionRequestSchema = z.discriminatedUnion("type", [
-  z.strictObject({ type: z.literal("conference"), k: EffectiveKSchema.optional() }),
+  z.strictObject({ type: z.literal("conference") }),
   standard("subConference", text(1, 100)),
   standard("day", z.iso.date()),
   standard("timeBlock", z.iso.datetime({ offset: true })),
   standard("session", PartnerIdSchema),
-  z.strictObject({ type: z.literal("talks"), ids: distinct(PartnerIdSchema, "talk"), k: EffectiveKSchema.optional() }),
+  z.strictObject({ type: z.literal("talks"), ids: distinct(PartnerIdSchema, "talk") }),
 ]);
 export type RestrictionRequest = z.infer<typeof RestrictionRequestSchema>;
 

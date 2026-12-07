@@ -10,8 +10,7 @@
       ]
     },
     {
-      "type": "session",
-      "k": 1
+      "type": "session"
     },
     {
       "type": "talks",

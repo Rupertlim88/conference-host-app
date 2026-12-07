@@ -196,33 +196,36 @@ describe("matches:fromText", () => {
 
 describe("matches:search with restrictions", () => {
   const asking = (restrictions: unknown[], extra: object = {}) => ({ likeTalks: ["T42"], restrictions, ...extra });
-  test("a search can restrict to any of the five standard kinds, each with which ones and its own K", () =>
+  test("a search can restrict to any of the five standard kinds, each with which ones", () =>
     expect(
       MatchesSearchRequestSchema.safeParse(
         asking([
-          { type: "conference", k: 2 },
+          { type: "conference" },
           { type: "subConference", ids: ["Hydrology", "Radar"] },
-          { type: "day", ids: ["2027-01-11"], k: 1 },
+          { type: "day", ids: ["2027-01-11"] },
           { type: "timeBlock", ids: ["2027-01-11T08:30:00-06:00"] },
           { type: "session" },
         ]),
       ).success,
     ).toBe(true));
-  test("a search can restrict to a set of talks it names, with its own K like any restriction", () => {
+  test("a search can restrict to a set of talks it names, like any restriction", () => {
     expect(MatchesSearchRequestSchema.safeParse(asking([{ type: "talks", ids: ["T1", "T2"] }])).success).toBe(true);
-    expect(MatchesSearchRequestSchema.safeParse(asking([{ type: "talks", ids: ["T1"], k: 2 }])).success).toBe(true);
     expect(MatchesSearchRequestSchema.safeParse(asking([{ type: "talks" }])).success).toBe(false);
   });
   test("refuses a restriction outside the six kinds", () =>
     expect(MatchesSearchRequestSchema.safeParse(asking([{ type: "building" }])).success).toBe(false));
   test("names each kind of restriction at most once, and each one of a kind at most once", () => {
-    expect(issuePaths(MatchesSearchRequestSchema, asking([{ type: "day" }, { type: "day", k: 1 }]))).toContain("restrictions");
+    expect(issuePaths(MatchesSearchRequestSchema, asking([{ type: "day" }, { type: "day", ids: ["2027-01-11"] }]))).toContain(
+      "restrictions",
+    );
     expect(issuePaths(MatchesSearchRequestSchema, asking([{ type: "session", ids: ["S1", "S1"] }]))).toContain(
       "restrictions.0.ids",
     );
   });
-  test("sets K, when it sets it, to at least one", () =>
-    expect(issuePaths(MatchesSearchRequestSchema, asking([{ type: "session", k: 0 }]))).toContain("restrictions.0.k"));
+  test("sets no K for any restriction, since the labels choose each one's candidates", () => {
+    for (const restriction of [{ type: "conference" }, { type: "session" }, { type: "talks", ids: ["T1"] }])
+      expect(MatchesSearchRequestSchema.safeParse(asking([{ ...restriction, k: 2 }])).success).toBe(false);
+  });
   test("names restrictions in the form results give them, and the whole conference by no id", () => {
     expect(MatchesSearchRequestSchema.safeParse(asking([{ type: "day", ids: ["2027-01-11T08:30:00-06:00"] }])).success).toBe(false);
     expect(MatchesSearchRequestSchema.safeParse(asking([{ type: "timeBlock", ids: ["2027-01-11T08:30:00"] }])).success).toBe(false);
