@@ -28,10 +28,14 @@ The left screen shows the list; the right one shows a talk opened under Satellit
 
 ### 2. A conference's page: Hydrology
 
-A conference's own page, with its sessions in AMS's order: a bar for each day, with how many sessions it holds, then each time slot and its sessions. Breaks and events are plain lines between them. Every conference page on AMS's site has this layout, so this design serves them all; only a conference that holds a match changes.
+A conference's own page, with its sessions in AMS's order, one day at a time. Every conference page on AMS's site has this layout, so this design serves them all; only a conference that holds a match changes.
 
-The header names the conference and its dates. Under it, an orange line says how many talks match yours, and when, with "Show ›", which takes you to the first of them. The day that holds a match carries a "Your match" tag on its bar.
+The header names the conference and its dates. Under it, a white line says how many talks match yours, and when, with "Show ›", which opens the day of the first match at its time slot.
+
+Under the header, a tab for each day picks the day to show. The tab of a day that holds a match has an orange dot and an orange edge. Then come the day's name, each time slot and its sessions; breaks and events are plain lines between them.
 
 A session that holds a matching talk glows, like a conference on page 1. The session itself is not the recommendation, the talk inside it is, so a white strip under the session's card names that talk, such as "3:00 PM Floods after the fire", with "Why ›" at its end. Tapping the plus or the strip opens the same panel as on page 1.
 
-The left screen shows the page as it opens; the right one shows Thursday at 3:00 PM, where "Show ›" leads.
+The page is in the colours chosen for the demo: ink navy and orange on a pale blue-grey background, with white cards. Page 1 is still in the first colours, a brighter navy on cream.
+
+The left screen shows the page as it opens, on Monday; the right one shows Thursday at 3:00 PM, where "Show ›" leads.
