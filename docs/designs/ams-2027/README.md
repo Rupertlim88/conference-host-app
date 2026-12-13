@@ -54,14 +54,14 @@ Then come the session's contents:
 
 Each card shows the talk's number, its title and its presenter, with how many other authors it has. An invited talk carries an "Invited" tag.
 
-The talk that matches yours glows, with an orange edge. Inside its card, under a dashed line, "Matches your talk" says how the two meet, such as "same question", with "Why ›" at its end. Tapping it opens the reason inside the same card:
+The talk that matches yours glows, with an orange edge. Inside its card, under a dashed line, "Matches your talk" says how the two meet, such as "same question", with "Why ›" at its end. Tapping it opens the reason under the card, as on page 1:
 
 - the question both talks ask, as its headline;
-- why it matches yours;
+- the talk's short title, such as "Floods after the fire", and why it matches yours;
 - when and where it is, and how long before or after your own talk;
 - "Add to my schedule", and the abstract.
 
-"Close" folds it away. The page is in the demo's colours, like page 2.
+The panel leaves out the talk's full title and number, since its card just above shows them. "Close" folds it away. The page is in the demo's colours, like page 2.
 
 This page has two pictures, each with its source:
 

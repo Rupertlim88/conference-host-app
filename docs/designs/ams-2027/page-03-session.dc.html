@@ -238,17 +238,19 @@ button.mline{width:100%;border:0;font-family:inherit;text-align:left;cursor:poin
   <sc-if value="{{row.plain}}" hint-placeholder-val="{{true}}"><div class="card pr"><div class="row"><div class="bd">
     <div class="eb"><b class="no">{{row.num}}</b><i class="inv {{row.invcls}}">Invited</i></div><a class="tt" href="#top">{{row.title}}</a><div class="inf">{{row.who}}</div>
   </div><span class="chev">›</span></div></div></sc-if>
-  <sc-if value="{{row.match}}" hint-placeholder-val="{{false}}"><div class="card pr hot" id="{{row.anchor}}"><div class="row"><div class="bd">
-    <div class="eb"><b class="no">{{row.num}}</b></div><a class="tt" href="#top">{{row.title}}</a><div class="inf">{{row.who}}</div>
-  </div><span class="chev">›</span></div>
-    <button class="inrow" onClick="{{row.toggle}}" aria-expanded="{{row.open}}" aria-label="{{row.aria}}"><span class="dot"></span><span><b>Matches your talk</b> · {{row.x.kind}}</span><em>{{row.cue}}</em></button>
-    <sc-if value="{{row.open}}" hint-placeholder-val="{{false}}"><div class="inset"><div class="tc">
-      <div class="bridge"><span class="node you">Your talk</span><span class="wire">{{row.x.kind}}</span><span class="node it">{{row.x.num}}</span></div>
-      <div class="q"><span>{{row.x.q}}</span></div>
-      <p class="why">{{row.x.why}}</p>
-      <div class="facts"><span>{{row.x.day}} · {{row.x.time}}</span><span>{{row.x.room}}</span><span class="rel">{{row.x.rel}}</span></div>
-      <div class="acts"><button class="add">Add to my schedule</button><a class="abs" href="#top">Abstract</a></div>
-    </div></div></sc-if>
+  <sc-if value="{{row.match}}" hint-placeholder-val="{{false}}"><div class="stack {{row.state}}" id="{{row.anchor}}">
+    <div class="card pr hot"><div class="row"><div class="bd">
+      <div class="eb"><b class="no">{{row.num}}</b></div><a class="tt" href="#top">{{row.title}}</a><div class="inf">{{row.who}}</div>
+    </div><span class="chev">›</span></div>
+      <button class="inrow" onClick="{{row.toggle}}" aria-expanded="{{row.open}}" aria-label="{{row.aria}}"><span class="dot"></span><span><b>Matches your talk</b> · {{row.x.kind}}</span><em>{{row.cue}}</em></button></div>
+    <sc-if value="{{row.open}}" hint-placeholder-val="{{false}}"><div class="pulled"><div class="tc">
+  <div class="bridge"><span class="node you">Your talk</span><span class="wire">{{row.x.kind}}</span><span class="node it">{{row.x.num}}</span></div>
+  <div class="q"><span>{{row.x.q}}</span></div>
+  <div><div class="ttl">{{row.x.short}}</div></div>
+  <p class="why">{{row.x.why}}</p>
+  <div class="facts"><span>{{row.x.day}} · {{row.x.time}}</span><span>{{row.x.room}}</span><span class="rel">{{row.x.rel}}</span></div>
+  <div class="acts"><button class="add">Add to my schedule</button><a class="abs" href="#top">Abstract</a></div>
+</div></div></sc-if>
   </div></sc-if>
 </div></div></sc-for>
   <p class="credit">Sessions, talks and authors from the American Meteorological Society (AMS) 2027 programme. Matches are examples written for this mock-up.</p>
@@ -272,7 +274,7 @@ class Component extends DCLogic {
       const s = V[i], open = !!self.state[key];
       const rows = s.rows.map((r) => {
         const match = r.num === X.num;
-        return { ...r, x: X, match, plain: !r.quiet && !match, open: match && open, anchor: 'm-' + key,
+        return { ...r, x: X, match, plain: !r.quiet && !match, open: match && open, anchor: 'm-' + key, state: open ? 'is-open' : 'is-closed',
           cue: open ? 'Close' : 'Why ›', aria: (open ? 'Hide' : 'Show') + ' why this poster matches your talk', toggle: toggle(key) };
       });
       return { ...s, label, rows, x: X, match: rows.some((r) => r.match), show: () => self.setState({ [key]: true }) };
