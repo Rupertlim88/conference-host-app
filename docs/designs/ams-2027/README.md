@@ -30,7 +30,7 @@ The left screen shows the list; the right one shows a talk opened under Satellit
 
 A conference's own page, with its sessions in AMS's order, one day at a time. Every conference page on AMS's site has this layout, so this design serves them all; only a conference that holds a match changes.
 
-The header names the conference and its dates. Under it, a white line says how many talks match yours, and when, with "Show ›", which opens the day of the first match at its time slot.
+The header names the conference and its dates. When the conference holds a match, the header's last line, under a thin rule, says how many talks match yours, and when, with "Show ›", which opens the day of the first match at its time slot. The line is set on the navy, in orange, as part of the header.
 
 Under the header, a tab for each day picks the day to show. The tab of a day that holds a match has an orange dot and an orange edge. Then come the day's name, each time slot and its sessions; breaks and events are plain lines between them.
 
@@ -44,7 +44,7 @@ The left screen shows the page as it opens, on Monday; the right one shows Thurs
 
 The page a session on page 2 opens. Every session in AMS's programme has one; what it lists depends on the kind of session.
 
-The header names the kind of session and its conference, the session's title, and its day, time and room. In a session that holds a match, a white line under the title names the poster or talk that matches yours, such as "Poster 874 matches yours", with "Show ›", which opens its reason. Under the header come the session's people, as AMS lists them: its cochairs, and for a panel its moderator and panelists.
+The header names the kind of session and its conference, the session's title, and its day, time and room. In a session that holds a match, the header's last line, under a thin rule, names the poster or talk that matches yours, such as "Poster 874 matches yours", with "Show ›", which opens its reason. It is set on the navy, as on page 2. Under the header come the session's people, as AMS lists them: its cochairs, and for a panel its moderator and panelists.
 
 Then come the session's contents:
 
