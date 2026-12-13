@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hydrology: a poster session that holds your match</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#e8e3d9}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #243245;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(239,91,42,.55),0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}100%{box-shadow:0 0 0 14px rgba(239,91,42,0),0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}}
+.scr{height:844px;display:flex;flex-direction:column;background:#f6f3ee;border:1px solid #d9d3c7;border-radius:24px;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;box-shadow:0 1px 0 rgba(36,50,69,.08),0 4px 12px -8px rgba(36,50,69,.25);position:relative;z-index:2}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#243245}
+.mst{font-size:12.5px;font-weight:700;padding:5px 10px;background:#243245;color:#fff;border-radius:8px}
+.sub{display:flex;align-items:center;gap:8px;padding:10px 16px 6px;font-size:13px;color:#243245}
+.sub b{font-weight:700}
+.cnt{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:700;color:#c2410c}
+.dot{width:8px;height:8px;border-radius:50%;background:#ef5b2a;box-shadow:0 0 0 3px rgba(239,91,42,.18);flex:none}
+.scroll{flex:1;overflow-y:auto}
+.list{display:flex;flex-direction:column;gap:12px;padding:8px 16px 28px}
+.card{position:relative;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fff,#fcfbf8);border:1px solid rgba(36,50,69,.09);border-radius:16px;padding:14px 12px 14px 20px;
+  box-shadow:inset 0 1px 0 #fff,0 2px 0 #e4ddd0,0 8px 16px -10px rgba(36,50,69,.28)}
+.card::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:4px;border-radius:3px;background:#dcd5c8}
+.bd{flex:1;min-width:0}
+.eb{font-size:12px;color:#6a7481;line-height:1.3}
+.tt{display:block;font-size:15.5px;font-weight:700;color:#243245;line-height:1.3;margin-top:1px}
+.inf{font-size:12px;color:#6a7481;margin-top:5px}
+.own{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#243245;color:#fff}
+.hot{border-color:rgba(239,91,42,.32);transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}
+.hot::before{background:linear-gradient(180deg,#ff9a6b,#ef5b2a)}
+.hot .eb{color:#c2410c;font-weight:600}
+.ml{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;font-weight:700;color:#c2410c}
+.plus{width:44px;height:44px;flex:none;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;line-height:1;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#ffb38f,#ff7a45 45%,#e2481a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(150,40,0,.35),0 6px 12px -4px rgba(226,72,26,.6)}
+.seebtn{height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border:0;border-radius:999px;font-weight:700;font-size:13px;color:#fff;margin-top:10px;
+  background:linear-gradient(180deg,#ff8a5c,#e2481a);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 12px -6px rgba(226,72,26,.7)}
+.badge{position:absolute;top:-9px;right:14px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#243245;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px -3px rgba(36,50,69,.5)}
+.tc{display:flex;flex-direction:column;gap:9px;color:#243245}
+.bridge{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700}
+.node{padding:4px 9px;border-radius:999px;white-space:nowrap}
+.node.you{background:#243245;color:#fff}
+.node.it{background:#ef5b2a;color:#fff}
+.wire{flex:1;display:flex;align-items:center;gap:6px;color:#c2410c;white-space:nowrap}
+.wire::before,.wire::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#243245,#ef5b2a)}
+.q{font-size:20px;font-weight:800;line-height:1.3}
+.q span{background:linear-gradient(transparent 58%,#fde68a 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ttl{font-size:15.5px;font-weight:800;line-height:1.3}
+.full{font-size:12px;color:#6a7481;line-height:1.4;margin-top:2px}
+.why{margin:0;font-size:13.5px;line-height:1.5;color:#384250}
+.facts{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
+.facts>span{padding:5px 9px;border-radius:8px;background:#f2eee6;color:#384250}
+.facts .rel{background:#ffe9de;color:#c2410c}
+.acts{display:flex;gap:8px}
+.add{flex:1;height:46px;border:0;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(180deg,#33455d,#243245);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #16202e,0 8px 14px -8px rgba(36,50,69,.7)}
+.abs{height:46px;display:flex;align-items:center;padding:0 16px;border-radius:12px;font-weight:700;background:#fff;border:1px solid rgba(36,50,69,.14);box-shadow:0 2px 0 #e4ddd0}
+.ex{font-size:11px;color:#9ba4b0}
+.inset{margin-top:12px;padding:14px;border-radius:14px;background:#fff7f2;border:1px solid rgba(239,91,42,.18);animation:rise .28s cubic-bezier(.2,.8,.2,1)}
+.openwrap{display:block;padding:14px 12px 14px 20px}
+.openwrap .row{display:flex;align-items:center;gap:12px}
+.stack{position:relative}
+.stack>.card{z-index:2}
+.tuck{position:relative;z-index:1;display:flex;align-items:center;gap:8px;width:calc(100% - 28px);margin:-12px 14px 0;padding:20px 12px 9px;border:1px solid rgba(239,91,42,.28);border-top:0;border-radius:0 0 14px 14px;
+  background:#fff;text-align:left;font-size:12.5px;color:#243245;box-shadow:0 20px 34px -12px rgba(239,91,42,.55)}
+.tuck b{font-weight:800;color:#c2410c}
+.tuck em{font-style:normal;margin-left:auto;font-weight:800;color:#c2410c}
+.pulled{position:relative;z-index:1;margin:-12px 8px 0;padding:26px 14px 14px;border:1px solid rgba(239,91,42,.28);border-top:0;border-radius:0 0 18px 18px;background:#fff7f2;
+  box-shadow:0 20px 34px -12px rgba(239,91,42,.55);animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+.scrim{position:absolute;inset:0;z-index:5;background:rgba(36,50,69,.42);animation:fade .25s ease-out}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:80%;overflow-y:auto;background:#fffdf9;border-radius:24px 24px 0 0;padding:8px 18px 22px;
+  box-shadow:0 -12px 30px -10px rgba(36,50,69,.45);animation:sheet .32s cubic-bezier(.2,.8,.2,1)}
+.handle{width:40px;height:5px;border-radius:3px;background:#d0c8b9;margin:0 auto 8px}
+.sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sh .bd{padding-top:4px}
+.x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#f2eee6;font-size:22px;line-height:1;color:#243245}
+.pinwrap{position:relative}
+.pin{position:relative;margin:14px 0 4px 26px;padding:14px;border-radius:18px;background:#fffdf9;border:1px solid rgba(239,91,42,.25);
+  box-shadow:0 24px 40px -16px rgba(36,50,69,.5),0 4px 10px -4px rgba(36,50,69,.2);transform-origin:calc(100% - 34px) -12px;animation:pop .24s cubic-bezier(.2,.8,.2,1)}
+.pin::before{content:'';position:absolute;top:-8px;right:30px;width:16px;height:16px;background:#fffdf9;border-left:1px solid rgba(239,91,42,.25);border-top:1px solid rgba(239,91,42,.25);transform:rotate(45deg)}
+.modal{position:absolute;left:14px;right:14px;top:84px;max-height:calc(100% - 108px);z-index:6;overflow-y:auto;border-radius:22px;background:#fffdf9;
+  box-shadow:0 30px 60px -20px rgba(20,29,40,.7),0 0 0 1px rgba(255,255,255,.5);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.mh{position:relative;padding:16px 64px 16px 18px;background:linear-gradient(135deg,#ff8a5c,#e2481a);color:#fff;border-radius:22px 22px 0 0}
+.mh .eb{color:rgba(255,255,255,.85)}
+.mh .tt{color:#fff}
+.mh .x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.22);color:#fff}
+.mb{padding:16px 18px 20px}
+.h1{margin:6px 16px 4px;font-size:24px;font-weight:800;color:#243245;letter-spacing:-.01em}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ticket{flex:0 0 232px;scroll-snap-align:start;position:relative;text-align:left;border:0;border-radius:16px;padding:12px 14px 12px 14px;color:#fff;
+  background:linear-gradient(150deg,#33455d,#243245 60%);box-shadow:0 3px 0 #16202e,0 14px 22px -12px rgba(36,50,69,.7)}
+.ticket .n{position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:#ef5b2a;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ticket .c{font-size:12px;color:#ffb38f;font-weight:700}
+.ticket .s{font-size:15px;font-weight:800;line-height:1.25;margin-top:3px;padding-right:20px}
+.ticket .w{font-size:12px;color:#d0d8e3;margin-top:8px}
+.flash{animation:flash 1.2s ease-out 2}
+.stack{margin-bottom:6px}
+.stack.is-closed{transform:translateY(-2px);filter:drop-shadow(0 3px 0 #f1b79f) drop-shadow(0 10px 12px rgba(239,91,42,.46))}
+.stack>.card.hot{transform:none;box-shadow:inset 0 1px 0 #fff}
+.stack .tuck{border-color:rgba(239,91,42,.32);box-shadow:none}
+.stack.is-open{transform:translateY(-2px)}
+.stack .pulled{border-color:rgba(239,91,42,.32);box-shadow:0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}
+
+.lbl{height:24px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#6a7481}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;font-size:13.5px;font-weight:700;color:#243245}
+.hero{margin:0 16px 8px;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,#364a64,#243245);color:#fff;box-shadow:0 3px 0 #16202e,0 14px 24px -14px rgba(36,50,69,.7)}
+.he{font-size:12.5px;color:#d0d8e3}
+.hh{font-size:24px;font-weight:800;line-height:1.2;margin-top:2px}
+.hi{font-size:12.5px;color:#d0d8e3;margin-top:4px}
+.mline{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 12px;border-radius:12px;background:#fff;color:#243245;font-size:13px;box-shadow:0 0 0 1px rgba(239,91,42,.4),0 8px 16px -8px rgba(239,91,42,.8)}
+.mline b{color:#c2410c}
+.mline em{margin-left:auto;font-style:normal;font-weight:800;color:#c2410c;white-space:nowrap}
+.tl{padding:2px 16px 28px}
+.dayb{position:sticky;top:0;z-index:4;margin:6px -16px 2px;padding:6px 16px;background:#f6f3ee}
+.dayb>span{display:block;padding:7px 14px;border-radius:10px;background:#243245;color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 2px 0 #16202e}
+.slot{margin-top:8px}
+.slot-t{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:12.5px;font-weight:800;color:#6a7481}
+.slot-t::after{content:'';flex:1;height:1px;background:rgba(36,50,69,.12)}
+.it{margin-bottom:10px}
+.card.ses{align-items:flex-start;padding:12px 12px 12px 20px}
+.ses .tt{font-size:14.5px}
+.ses .plus{margin-top:4px}
+.no{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#f0f2f4;color:#243245;font-weight:800;font-size:11.5px}
+.no.none{display:none}
+.hot .no{background:#ffe9de;color:#c2410c}
+.quiet{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px;font-size:12.5px;color:#7d8691;border-bottom:1px dashed rgba(36,50,69,.14)}
+.qd{width:6px;height:6px;border-radius:50%;background:#c9c1b2;flex:none}
+.qr{margin-left:auto;font-size:11.5px;color:#9ba4b0;white-space:nowrap}
+.credit{margin:14px 0 0;font-size:11.5px;line-height:1.45;color:#6a7481}
+.stack{scroll-margin-top:70px}
+/* idea 2: day tabs */
+.chips{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 10px;background:#f6f3ee;box-shadow:0 8px 10px -10px rgba(36,50,69,.45)}
+.chip{position:relative;flex:none;min-width:50px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(36,50,69,.12);background:#fff;box-shadow:0 2px 0 #e4ddd0}
+.chip b{font-size:11.5px;font-weight:700;color:#6a7481}
+.chip span{font-size:17px;font-weight:800;line-height:1.1;color:#243245}
+.chip.on{background:#243245;border-color:#243245;box-shadow:0 3px 0 #16202e}
+.chip.on b{color:#d0d8e3}
+.chip.on span{color:#fff}
+.cdot{display:none;position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ef5b2a;box-shadow:0 0 0 3px rgba(239,91,42,.2)}
+.chip.has .cdot{display:block}
+.chip.has:not(.on){border-color:rgba(239,91,42,.45);box-shadow:0 2px 0 #f1b79f,0 8px 14px -8px rgba(239,91,42,.6)}
+.dayname{margin:14px 2px 4px;font-size:18px;font-weight:800}
+/* idea 3: a rail of times */
+.rrow{display:grid;grid-template-columns:44px 1fr;gap:8px}
+.rt{padding-top:10px;text-align:right}
+.rt b{display:block;font-size:14px;font-weight:800;color:#243245;line-height:1}
+.rt span{font-size:11px;font-weight:700;color:#9ba4b0}
+.rc{position:relative;padding:8px 0 4px 16px;border-left:2px solid #e0d9cc}
+.rc::before{content:'';position:absolute;left:-8px;top:12px;width:10px;height:10px;border-radius:50%;background:#f6f3ee;border:2px solid #c9c1b2}
+.rrow.hasm .rc::before{background:#ef5b2a;border-color:#ef5b2a;box-shadow:0 0 0 4px rgba(239,91,42,.2)}
+.rrow.hasm .rt b{color:#c2410c}
+/* idea 4: sessions at the same time, side by side */
+.ph2{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:12.5px;font-weight:800;color:#6a7481}
+.at.none{display:none}
+.at{padding:2px 8px;border-radius:999px;background:#f0f2f4;color:#243245;font-size:11.5px}
+.prow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 20px}
+.prow>div{flex:0 0 262px;scroll-snap-align:start}
+.prow .stack{margin-bottom:0}
+.pulled.wide{margin:-8px 0 8px;border-radius:18px;border-top:1px solid rgba(239,91,42,.32)}
+/* idea 5: the session opens to its posters */
+.plist{padding:22px 10px 10px}
+.plh{font-size:12px;font-weight:800;color:#6a7481;margin:0 4px 6px}
+.pp{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:8px 10px;border:0;border-radius:10px;background:none;text-align:left;font-size:12.5px;line-height:1.35;color:#384250}
+.pn{flex:none;min-width:30px;font-weight:800;color:#243245}
+.pt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hotp{min-height:44px;margin:4px 0;background:#fff;border:1px solid rgba(239,91,42,.4);box-shadow:0 3px 0 #f1b79f,0 12px 22px -12px rgba(239,91,42,.6);color:#243245;font-weight:600}
+.hotp em{flex:none;margin-left:auto;align-self:center;font-style:normal;font-weight:800;color:#c2410c}
+.pulled.inner{margin:-6px 2px 8px;padding:18px 12px 12px;border-radius:0 0 14px 14px}
+/* idea 6: days fold away */
+.fold{margin-bottom:10px}
+.foldh{width:100%;box-sizing:border-box;min-height:58px;text-align:left}
+.foldh .fw{font-size:15px;font-weight:800;color:#243245}
+.foldh .fc{margin-left:auto;font-size:12.5px;color:#6a7481}
+.foldh .chev{width:20px;text-align:center;color:#6a7481;font-weight:800}
+.fold.on>.foldh,.fold.on>.stack>.foldh{background:#243245;border-color:#243245;box-shadow:0 3px 0 #16202e}
+.fold.on .fw{color:#fff}
+.fold.on .fc,.fold.on .chev{color:#d0d8e3}
+.fold.on .foldh::before{background:#4f637c}
+.fbody{padding:4px 0 2px}
+
+button.mline{width:100%;border:0;font-family:inherit;text-align:left;cursor:pointer}
+.hero.s .he{font-weight:600}
+.hero.s .hh{font-size:19px;line-height:1.3;margin-top:4px}
+.ppl{margin:8px 16px 0;font-size:12.5px;line-height:1.5;color:#6a7481}
+.ppl b{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#243245}
+.tl.s{padding-top:10px}
+.rw{margin-bottom:10px}
+.rw.timed{display:grid;grid-template-columns:40px 1fr;gap:8px}
+.rw.untimed .rt{display:none}
+.rw .rt{padding-top:13px;text-align:right}
+.rw .rt b{display:block;font-size:14px;font-weight:800;line-height:1;color:#243245}
+.rw .rt span{font-size:11px;font-weight:700;color:#6a7481}
+.card.pr{display:block;padding:12px 12px 12px 20px}
+.pr .row{display:flex;align-items:flex-start;gap:8px}
+.pr .tt{font-size:14.5px}
+.pr .eb{display:flex;align-items:center;gap:6px}
+.pr .no{margin-right:0}
+.inv{font-style:normal;font-size:11px;font-weight:800;padding:1px 7px;border-radius:6px;background:#eceff3;color:#243245}
+.inv.none{display:none}
+.chev{flex:none;align-self:center;width:20px;text-align:center;font-size:20px;font-weight:700;line-height:1;color:#9ba4b0}
+.inrow{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin-top:10px;padding:8px 2px 0;border:0;border-top:1px dashed rgba(239,91,42,.35);
+  background:none;font-family:inherit;font-size:12.5px;color:#243245;text-align:left;cursor:pointer}
+.inrow b{font-weight:800;color:#c2410c}
+.inrow em{margin-left:auto;font-style:normal;font-weight:800;color:#c2410c;white-space:nowrap}
+.pr .inset{margin-top:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 820px; height: 880px; display: flex; gap: 40px; background: #e8e3d9; color: #243245; font: 15px/1.5 'Plus Jakarta Sans', system-ui, sans-serif">
+  <sc-for list="{{screens}}" as="s" hint-placeholder-count="2">
+    <div style="width: 390px; display: flex; flex-direction: column; gap: 12px">
+      <div class="lbl">{{s.label}}</div>
+      <div class="scr">
+        <div class="top"><button class="ib" aria-label="Sign in" style="width: auto; gap: 6px; padding: 0 6px; font-size: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"></path></svg>Sign in</button><span class="mst">MST</span><div style="flex: 1"></div><button class="ib" aria-label="Alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg></button><button class="ib" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button><button class="ib" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+        <div class="scroll">
+<a class="back" href="#top">‹ {{s.back}}</a>
+<div class="hero s"><div class="he">{{s.he}}</div><div class="hh">{{s.hh}}</div><div class="hi">{{s.hi}}</div>
+  <sc-if value="{{s.match}}" hint-placeholder-val="{{true}}"><button class="mline" onClick="{{s.show}}"><span class="dot"></span><span><b>Poster {{s.x.num}} matches yours</b></span><em>Show ›</em></button></sc-if>
+</div>
+<sc-for list="{{s.people}}" as="p" hint-placeholder-count="1"><div class="ppl"><b>{{p.role}}</b>{{p.names}}</div></sc-for>
+<div class="tl s">
+  <div class="slot-t">{{s.head}}</div>
+  <sc-for list="{{s.rows}}" as="row" hint-placeholder-count="4"><div class="rw {{s.rowcls}}"><div class="rt"><b>{{row.hm}}</b><span>{{row.ap}}</span></div><div>
+  <sc-if value="{{row.quiet}}" hint-placeholder-val="{{false}}"><div class="quiet"><span class="qd"></span><span>{{row.title}}</span></div></sc-if>
+  <sc-if value="{{row.plain}}" hint-placeholder-val="{{true}}"><div class="card pr"><div class="row"><div class="bd">
+    <div class="eb"><b class="no">{{row.num}}</b><i class="inv {{row.invcls}}">Invited</i></div><a class="tt" href="#top">{{row.title}}</a><div class="inf">{{row.who}}</div>
+  </div><span class="chev">›</span></div></div></sc-if>
+  <sc-if value="{{row.match}}" hint-placeholder-val="{{false}}"><div class="card pr hot" id="{{row.anchor}}"><div class="row"><div class="bd">
+    <div class="eb"><b class="no">{{row.num}}</b></div><a class="tt" href="#top">{{row.title}}</a><div class="inf">{{row.who}}</div>
+  </div><span class="chev">›</span></div>
+    <button class="inrow" onClick="{{row.toggle}}" aria-expanded="{{row.open}}" aria-label="{{row.aria}}"><span class="dot"></span><span><b>Matches your talk</b> · {{row.x.kind}}</span><em>{{row.cue}}</em></button>
+    <sc-if value="{{row.open}}" hint-placeholder-val="{{false}}"><div class="inset"><div class="tc">
+      <div class="bridge"><span class="node you">Your talk</span><span class="wire">{{row.x.kind}}</span><span class="node it">{{row.x.num}}</span></div>
+      <div class="q"><span>{{row.x.q}}</span></div>
+      <p class="why">{{row.x.why}}</p>
+      <div class="facts"><span>{{row.x.day}} · {{row.x.time}}</span><span>{{row.x.room}}</span><span class="rel">{{row.x.rel}}</span></div>
+      <div class="acts"><button class="add">Add to my schedule</button><a class="abs" href="#top">Abstract</a></div>
+    </div></div></sc-if>
+  </div></sc-if>
+</div></div></sc-for>
+  <p class="credit">Sessions, talks and authors from the American Meteorological Society (AMS) 2027 programme. Matches are examples written for this mock-up.</p>
+</div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":880}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { a: false, b: true };
+  }
+  renderVals() {
+    const V = [{"back": "Hydrology · Thursday", "he": "Poster Session · 41st Conference on Hydrology", "hh": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes", "hi": "Thu 14 Jan · 3:00 – 4:30 PM · Hall A", "people": [{"role": "Cochairs", "names": "Katie van Werkhoven, Steven J. Burian, Greg M. McFarquhar, Humberto Vergara and Jonathan J. Gourley"}], "head": "10 posters, all up 3:00 – 4:30 PM", "rowcls": "untimed", "rows": [{"num": "874", "title": "Assembly and Quantitative Analysis of Burn Scar Induced Flash Flood and Debris Flow Events in Colorado (2000-2025)", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Addison Meyer"}, {"num": "875", "title": "Propagating Tropical Cyclone Forecast Uncertainty from Atmospheric Forcing to Flood Impacts", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Renato Amorim and 5 others"}, {"num": "876", "title": "Investigating Spatial Error of QPE and QPF in the Northern Great Plains for Increased Agricultural Production and Decreased Waste", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "J. W. Marquis and 2 others"}, {"num": "877", "title": "A Scenario-Based Decision-Support Tool for Flash Flood Forecasting", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Domenic C Brooks and 1 other"}, {"num": "878", "title": "Where and When Is Seasonal Flood Risk Predictable? An Assessment Using GFDL SPEAR and Hydrological Modeling", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Donghui Li and 4 others"}, {"num": "879", "title": "Atmospheric Column Conditions Help Resolve Precipitation Phase Uncertainty in Complex Terrain", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Sean O'Neil and 1 other"}, {"num": "880", "title": "Meteorology of December 18 - 19, 2025 Pacific Northwest Atmospheric River and Associated Impacts", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Amy M. Johnson and 2 others"}, {"num": "881", "title": "A Hydrologic Digital Twin: Integrating Earth Observations, Data Assimilation, and Machine Learning for Adaptive Hydrologic Prediction and Water Management", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Parnian Ghaneei and 1 other"}, {"num": "882", "title": "FLDAS3-Global: An Advanced Hydrologic Model to Assess the Impact of Climate Extremes on Food Security World-Wide", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "A. Hazra and 7 others"}, {"num": "883", "title": "Urban Land-Surface and Grid-Spacing Controls on Simulated Flash-Flood Response: Contrasting Organized and Localized Convection in New Jersey", "hm": "3:00", "ap": "PM", "quiet": false, "invcls": "none", "who": "Juan Camacho and 5 others"}]}, {"back": "Hydrology · Thursday", "he": "Session 13B · 41st Conference on Hydrology", "hh": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes II", "hi": "Thu 14 Jan · 8:30 – 10:00 AM · Room 304", "people": [{"role": "Cochairs", "names": "Katie van Werkhoven, Steven J. Burian, Greg M. McFarquhar, Humberto Vergara and Jonathan J. Gourley"}], "head": "6 talks", "rowcls": "timed", "rows": [{"num": "13B.1", "title": "On Operationalizing Research and Prediction Advances in Hydrometeorology", "hm": "8:30", "ap": "AM", "quiet": false, "invcls": "", "who": "Russ S. Schumacher"}, {"num": "13B.2", "title": "Coupling WoFS to FLASH: Case Studies and Next Steps for Real-Time Implementation", "hm": "8:45", "ap": "AM", "quiet": false, "invcls": "none", "who": "Jonathan J. Gourley and 6 others"}, {"num": "13B.3", "title": "From Observations to Hazardous-Weather Nowcasts: Machine Learning to Improve the Use of Radar, Satellite Data", "hm": "9:00", "ap": "AM", "quiet": false, "invcls": "none", "who": "Ethan D. Gutmann and 3 others"}, {"num": "13B.4", "title": "Enhancements of Radar Quantitative Precipitation Estimation for Flash Flood Forecasting", "hm": "9:15", "ap": "AM", "quiet": false, "invcls": "none", "who": "James Anderson Smith and 2 others"}, {"num": "13B.5", "title": "Leveraging High-Resolution Hydrologic Model Output and Quantified Flash Flood Reports for Conceptual Impact-Based Forecasting", "hm": "9:30", "ap": "AM", "quiet": false, "invcls": "none", "who": "Steven M. Martinaitis and 2 others"}, {"num": "13B.6", "title": "Bridging the Gap in Flash Flood Communication through the Weather Prediction Center’s Excessive Rainfall Outlook Service Improvements", "hm": "9:45", "ap": "AM", "quiet": false, "invcls": "none", "who": "Amanda Kay Reinhart and 7 others"}]}, {"back": "Hydrology · Tuesday", "he": "Panel Discussion 7 · 41st Conference on Hydrology", "hh": "Managing the Colorado River Basin in an Era of Aridification", "hi": "Tue 12 Jan · 1:45 – 3:00 PM · Room 108", "people": [{"role": "Cochairs", "names": "Janice L. Bytheway, Eric J. Anderson and Molly Woloszyn"}, {"role": "Moderator", "names": "Molly Woloszyn"}, {"role": "Panelists", "names": "Adrienne Michelle Marshall, Benét Duncan and David Raff"}], "head": "Programme", "rowcls": "timed", "rows": [{"num": "", "title": "Introductory Remarks", "hm": "1:45", "ap": "PM", "quiet": true, "invcls": "none", "who": ""}]}], X = {"num": "874", "short": "Floods after the fire", "kind": "same question", "title": "Assembly and Quantitative Analysis of Burn Scar Induced Flash Flood and Debris Flow Events in Colorado (2000-2025)", "q": "What harm follows a wildfire, and where?", "why": "You follow a fire’s smoke downwind; this poster follows the floods it leaves behind.", "day": "Thu 14 Jan", "time": "3:00 PM", "room": "Hall A, poster", "rel": "The day after your talk"}, self = this;
+    const toggle = (key) => () => self.setState({ [key]: !self.state[key] });
+    const screen = ([i, label, key]) => {
+      const s = V[i], open = !!self.state[key];
+      const rows = s.rows.map((r) => {
+        const match = r.num === X.num;
+        return { ...r, x: X, match, plain: !r.quiet && !match, open: match && open, anchor: 'm-' + key,
+          cue: open ? 'Close' : 'Why ›', aria: (open ? 'Hide' : 'Show') + ' why this poster matches your talk', toggle: toggle(key) };
+      });
+      return { ...s, label, rows, x: X, match: rows.some((r) => r.match), show: () => self.setState({ [key]: true }) };
+    };
+    return { screens: [[0, "ARRIVING FROM HYDROLOGY'S PAGE", "a"], [0, "AFTER TAPPING WHY", "b"]].map(screen) };
+  }
+}
+</script>
+</body>
+</html>

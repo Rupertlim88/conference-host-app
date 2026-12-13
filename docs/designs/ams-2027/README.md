@@ -36,6 +36,34 @@ Under the header, a tab for each day picks the day to show. The tab of a day tha
 
 A session that holds a matching talk glows, like a conference on page 1. The session itself is not the recommendation, the talk inside it is, so a white strip under the session's card names that talk, such as "3:00 PM Floods after the fire", with "Why ›" at its end. Tapping the plus or the strip opens the same panel as on page 1.
 
-The page is in the colours chosen for the demo: ink navy and orange on a pale blue-grey background, with white cards. Page 1 is still in the first colours, a brighter navy on cream.
+The page is in the colours chosen for the demo: ink navy and orange on cream, with white cards. Page 1 is still in the first colours, a brighter navy on the same cream.
 
 The left screen shows the page as it opens, on Monday; the right one shows Thursday at 3:00 PM, where "Show ›" leads.
+
+### 3. A session's page
+
+The page a session on page 2 opens. Every session in AMS's programme has one; what it lists depends on the kind of session.
+
+The header names the kind of session and its conference, the session's title, and its day, time and room. In a session that holds a match, a white line under the title names the poster or talk that matches yours, such as "Poster 874 matches yours", with "Show ›", which opens its reason. Under the header come the session's people, as AMS lists them: its cochairs, and for a panel its moderator and panelists.
+
+Then come the session's contents:
+
+- a poster session lists its posters by number, all up for the whole session;
+- a talk session lists each talk at its own time;
+- a panel has no talks: its people stand in for them, and its programme holds only what AMS lists, such as the introductory remarks.
+
+Each card shows the talk's number, its title and its presenter, with how many other authors it has. An invited talk carries an "Invited" tag.
+
+The talk that matches yours glows, with an orange edge. Inside its card, under a dashed line, "Matches your talk" says how the two meet, such as "same question", with "Why ›" at its end. Tapping it opens the reason inside the same card:
+
+- the question both talks ask, as its headline;
+- why it matches yours;
+- when and where it is, and how long before or after your own talk;
+- "Add to my schedule", and the abstract.
+
+"Close" folds it away. The page is in the demo's colours, like page 2.
+
+This page has two pictures, each with its source:
+
+- the poster session that holds the match: on the left as it opens from Hydrology's page, on the right after tapping "Why ›";
+- the same page for other kinds of session: on the left a talk session, each talk at its time; on the right a panel, with its people and no talks.
