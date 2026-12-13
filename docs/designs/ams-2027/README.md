@@ -7,7 +7,7 @@ Each page has two files:
 - a picture (`.png`), to look at;
 - its source (`.dc.html`), the design canvas board it was drawn on. Its styles are plain CSS, so the build can reuse them exactly.
 
-The pages were designed on a private design canvas on claude.ai. That canvas also keeps the designs that were tried and not chosen.
+The pages were designed on a private design canvas on claude.ai, which now holds only these pages. The designs that were tried and not chosen are kept on a second private canvas.
 
 The conference and talk details come from AMS's published 2027 programme. The matches, the attendee's own talk and the wording that explains each match are examples written for the designs; the built app takes its matches from the conference API.
 
