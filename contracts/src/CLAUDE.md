@@ -82,4 +82,4 @@ Everything else is a lower level, written by Claude to carry out these specifica
    refused with the reason, each have one form.
    *How:* code alone: zod schemas, with types inferred from them; the limits of what the API wrote taken from the host
    app's copy of the conference API's contract.
-   *File:* needed
+   *File:* `site.ts`
