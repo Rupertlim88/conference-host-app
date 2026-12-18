@@ -53,6 +53,7 @@
     "GOOGLE_CLIENT_SECRET",
     "HOST_DATABASE_URL",
     "HOST_SOCIETY",
+    "MATCHES_OWNERS",
     "PLAYWRIGHT_BASE_URL",
     "TESTER_TOKEN"
   ],
@@ -99,7 +100,7 @@
           ]
         }
       },
-      "graph": {
+      "site": {
         "dependencies": {
           "allow": [
             "host-backend",

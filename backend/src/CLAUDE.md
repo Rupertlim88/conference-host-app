@@ -21,11 +21,12 @@ Everything else is a lower level, written by Claude to carry out these specifica
    at all, as do Google's client id and secret; the key has at least 16 characters, the sign-in secret at least 32, and
    the keep-alive's secret, when set, at least 16, and the tester's token, when set, at least 32. The key for each
    other conference the matches graph can show sits in a setting of its own, has at least 16 characters, and needs the
-   matching API's address. From the settings it builds one backend: the store, the matching API for the meeting's
+   matching API's address. The owners who may change the site's matches are named by their email addresses, separated
+   by commas, in a setting of their own; with none set, nobody can change them. From the settings it builds one backend: the store, the matching API for the meeting's
    conference (or none, when no address is set), the matches graph's conferences, sign-in, the keep-alive, the
-   tester's requests, and one router joining the attendee app's, the consoles' and the
-   matches graph's requests. The web app is served only the matches graph's requests; the attendee app's and the
-   consoles' stay, for a UI brought back from the archive. A page's caller answers as the guest the page has already looked up, without looking them up again.
+   tester's requests, the site's matches, and one router joining the site's, the attendee app's, the consoles' and the
+   matches graph's requests. The web app is served only the site's requests; the attendee app's, the consoles' and the
+   matches graph's stay, for a front end brought back from the archive. A page's caller answers as the guest the page has already looked up, without looking them up again.
    The developer console is told only the API's address, without any query
    or credentials, and whether a key is set: never the key. An unexpected error in a request from the browser is logged
    on the server. On Vercel, each request stays awake until the database connections it used have closed.
@@ -35,11 +36,11 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 3. **Every request passes one gate: only a signed-in guest gets in, and errors never show their insides.** Anyone with
    a Google account may sign in, through Better Auth, choosing their account each time, when Google is set up. Every
-   request for the programme, the consoles or the matches graph is refused without a signed-in guest, with "Sign in to see the
+   request for the programme, the consoles, the matches graph or the site is refused without a signed-in guest, with "Sign in to see the
    programme."; only the question of who is signed in is open to everyone. An unexpected error tells the browser only
    "Something went wrong", with no stack, unless the app runs in development mode. The gate also fixes what every
    request carries: the store, the organiser's store, the run log, the demo's settings, the latest test set, the matching API, the API's
-   settings without the key, the matches graph's conferences,
+   settings without the key, the matches graph's conferences, the site's programme, its matches and its owners,
    and the signed-in guest.
    *How:* code alone: Better Auth reads the session from the request's cookies; every request but "who is signed in" is
    built on one tRPC middleware that refuses a request with no guest; tRPC's error formatter strips internal errors.
@@ -278,6 +279,60 @@ Everything else is a lower level, written by Claude to carry out these specifica
     *How:* the conference API's session sends each answer from the conference API's own run; Claude puts it in
     unchanged, and the tests check that every one fits the conference API's contract.
     *File:* `saved-answers/`
+
+### The site
+
+21. **What the conference API returned is read as its answers, and your talk's matches are taken from them in the API's order.**
+   - **A paste** is the match JSON the conference API printed: one answer, a list of answers, or several answers
+     printed one after another. Each must be what the conference API's contract says a matches search returns; a
+     paste that is empty, is not JSON, or holds anything else is refused, with the reason, and its text is never
+     logged.
+   - **The talks the answers are for** are the main talks of their entries, in the order they first appear.
+   - **Your talk's matches** are the other talks of every connection listed for your talk, in the API's order, a talk
+     listed twice keeping its first listing; each carries its kind, its score, what it shares with your talk, and why
+     the two meet, in the main talk's description, as the API wrote it.
+   *How:* code alone: pure functions, each answer checked with the host app's copy of the conference API's contract.
+   *File:* needed
+
+22. **Each of the site's five pages is made from AMS's published programme and your talk's matches.** A match counts
+   only where the programme holds its talk; everything else on the pages is the programme as AMS published it, its
+   times on the meeting's clock, to the minute.
+   - **The conferences and symposia** are those the conferences list shows, in AMS's order, each with its days and
+     how many sessions it holds; a conference holding a talk that matches yours, or yours, says so, with how many
+     matched talks it holds, in which of its sessions.
+   - **A conference** shows its sessions on one of its days at a time, the first day holding a match unless another
+     is chosen, in time blocks of the same start and end, each session with its talks counted and its chairs;
+     the days that hold a match are marked, and a session holding a match says which of its talks match, and when.
+   - **A session** shows its time and place, its chairs, and its talks in AMS's order, each with its presenter, the
+     talks that match yours marked with what they share with yours and why the two meet.
+   - **A talk** shows its time and place, its abstract, its authors and their affiliations, and, when it matches
+     yours, your talk's title, what the two share and why they meet.
+   - **The Meeting Calendar** shows every session of the meeting on one day at a time, the first day holding a match
+     unless another is chosen: sessions of five hours or more are folded into one all-day line, and the rest sit in
+     time blocks of the same start and end, the sessions holding a match first, each with its matched talks, when
+     they start and why, and a note when another session in the same block also holds a match, saying whether their
+     matched talks start at least 15 minutes apart; each day says how many matched talks it holds.
+   - A page asked for a conference, session, talk or day the programme does not hold is not found.
+   *How:* code alone: pure functions from the store's published programme and the matches to each page's form in the
+   host app's contract.
+   *File:* needed
+
+23. **The site's requests give each page behind the gate, and only an owner can change the matches.**
+   - **The pages.** Each page's request reads the published programme, kept for ten minutes in each process, and the
+     newest saved matches, and answers that page, checked against the host app's contract.
+   - **The matches.** Anyone signed in may ask what the matches are: the talk they are for, how and when they came,
+     and how many of its matches the programme holds; an owner is also told that they may change them, and whether
+     the matching API is set.
+   - **Pasting.** An owner's paste is read as the conference API's answers and saved, for the talk it names, or else
+     the first talk the answers are for; a talk the answers are not for, or one the programme does not hold, is
+     refused by name.
+   - **Asking the API.** An owner names a talk of the programme, and the host app asks the matching API for its
+     matches in the whole conference; they are saved, in the conference API's own form, only when it answers. While
+     the API is still judging the talk, or cannot answer, or is not set, nothing is saved and the answer says so.
+   - **Refusals.** A request from anyone but an owner to change the matches is refused as forbidden, and changes
+     nothing.
+   *How:* code alone: tRPC procedures behind the gate, the owners' addresses compared without regard to case.
+   *File:* needed
 
 ### Staying on
 

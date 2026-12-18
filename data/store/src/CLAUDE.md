@@ -17,7 +17,8 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 2. **The meeting has its own schema in the database, and sign-in has a schema of its own.** The meeting's schema
    holds its meeting, tracks, sessions, talks, people, who gives which talk, the pages of names, the demo's settings,
-   stars, notes, send runs, every talk AMS publishes with its people, and the latest test set. A track says whether
+   stars, notes, send runs, every talk AMS publishes with its people, the latest test set, and the newest matches the
+   site shows. A track says whether
    the conferences list shows it, and sessions and talks carry Program Highlights' marks. Sessions
    and talks keep the published programme beside the live one, so that every organiser's change can be shown and undone.
    Sign-in's tables (users, sessions, accounts, verifications) sit in their own schema, and an account is unique by
@@ -157,6 +158,14 @@ Everything else is a lower level, written by Claude to carry out these specifica
     *How:* code alone: a partial unique index allows one running row; the model check in verify-send-runs covers it.
     *File:* `sync-log.ts`
 
+19. **The site reads AMS's whole published programme as AMS published it.** It reads the meeting, every conference in
+    AMS's order with whether the conferences list shows it, every session at its published time and place, and every
+    talk AMS publishes, each time as the meeting's clock shows it, with its offset; a talk's abstract, authors and
+    affiliations are read only for the one talk a page shows. Nothing the demo holds, no organiser's edit and no test
+    set's layout changes what it reads.
+    *How:* code alone: SQL through Drizzle on the sessions' published columns and the whole programme's talks.
+    *File:* needed
+
 ### The demo's settings
 
 18. **The demo is fixed to one abstract, which the developer console sets.** A shown talk with an abstract, not a
@@ -167,3 +176,12 @@ Everything else is a lower level, written by Claude to carry out these specifica
     *How:* code alone: one row of settings, read and written through Drizzle; it is written only after that one check,
     whether the developer console or a test set fixes it.
     *File:* `demo-settings.ts`
+
+### The site's matches
+
+20. **The newest matches the site shows are kept as the conference API gave them, with the talk they are for and how they came.**
+    Saving keeps the answers exactly as given, the talk they are for, whether they were pasted or fetched from the
+    API, and when, and replaces the matches before in one step; before anything is saved there are none. Who saved
+    them is not kept.
+    *How:* code alone: one row, written and read through Drizzle.
+    *File:* needed
