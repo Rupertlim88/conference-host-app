@@ -3,7 +3,7 @@
 import { fileURLToPath } from "node:url";
 
 const APPS = {
-  ams: { dir: "graph", port: 3001, name: "Matches graph", conference: "ams-2027", schema: "ams2027", sampleTalk: "493803" },
+  ams: { dir: "site", port: 3001, name: "AMS 2027 programme", conference: "ams-2027", schema: "ams2027", sampleTalk: "498388", owner: "owner@example.com" },
 };
 
 export function appFor(society) {
@@ -19,7 +19,7 @@ function pair(option, value, left, right) {
   return [value.slice(0, at), value.slice(at + 1)];
 }
 
-const USAGE = "usage: look.mts ams <route> <name> [--computer] [--signed-out] [--click role=name] [--fill label=text] [--press key] [--expect role=name]";
+const USAGE = "usage: look.mts ams <route> <name> [--computer] [--signed-out] [--owner] [--click role=name] [--fill label=text] [--press key] [--expect role=name]";
 
 export function parseLook(argv) {
   const [society, route, name, ...rest] = argv;
@@ -30,11 +30,13 @@ export function parseLook(argv) {
 
   let device = "phone";
   let signedIn = true;
+  let owner = false;
   const steps = [];
   for (let i = 0; i < rest.length; i++) {
     const option = rest[i];
     if (option === "--computer") device = "computer";
     else if (option === "--signed-out") signedIn = false;
+    else if (option === "--owner") owner = true;
     else if (option === "--click" || option === "--expect") {
       const [role, label] = pair(option, rest[++i], "role", "name");
       steps.push({ [option.slice(2)]: { role, name: label } });
@@ -47,7 +49,7 @@ export function parseLook(argv) {
       steps.push({ press: key });
     } else throw new Error(`unknown option ${option}\n${USAGE}`);
   }
-  return { app, route, name, device, signedIn, steps };
+  return { app, route, name, device, signedIn, owner, steps };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -55,4 +57,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const value = appFor(society)[field];
   if (value === undefined) throw new Error(`no field ${JSON.stringify(field)}`);
   console.log(value);
+}
+
+/** Whether a browser state Playwright saved still carries the host app's sign-in cookie. Signing out clears it. */
+export function holdsSession(state) {
+  return state.cookies.some((cookie) => cookie.name.endsWith("session_token"));
 }

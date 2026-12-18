@@ -36,7 +36,13 @@ load_env() {
 
 # A pid file names the process group this script started; alive means that group still runs.
 alive() { [ -f "$1" ] && kill -0 "-$(cat "$1")" 2>/dev/null; }
-listener() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1; }
+# lsof finds the listener on a Mac; some Linux containers hide it from lsof, and fuser still sees it there.
+listener() {
+  local pid
+  pid=$(lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1)
+  [ -n "$pid" ] || pid=$(fuser -n tcp "$1" 2>/dev/null | awk '{print $1}')
+  echo "$pid"
+}
 owned() { local pid; pid=$(listener "$2"); [ -n "$pid" ] && alive "$1" && [ "$(ps -o pgid= -p "$pid" | tr -d ' ')" = "$(cat "$1")" ]; }
 http_code() { curl -s -o /dev/null -w '%{http_code}' "$@" || true; }
 api_code() { http_code --cacert "$TLS_CERT" "$@"; }
@@ -116,7 +122,7 @@ api_answers() {
 
 launch() {
   load_env
-  rm -f "$RUN/$SOCIETY-state.json"
+  rm -f "$RUN/$SOCIETY-state.json" "$RUN/$SOCIETY-owner-state.json"
   if [ -n "$(listener "$PORT")" ] && ! owned "$APP_PID" "$PORT"; then
     fail "port $PORT is in use by pid $(listener "$PORT"), which this skill did not start. Stop it first."
   fi
@@ -149,9 +155,8 @@ launch() {
   (cd "$ROOT" && npm run build --workspace="$(field dir)") >"$RUN/build-$SOCIETY.log" 2>&1 ||
     { tail -30 "$RUN/build-$SOCIETY.log"; fail "build failed"; }
 
-  # The demo hides the UI behind the matches graph; the skill drives the UI, so it shows it.
   start_group "$APP_PID" "$RUN/app-$SOCIETY.log" "$APP_DIR" "$ROOT/node_modules/.bin/next" start --port "$PORT"
-  wait_for "http://localhost:$PORT/" 200 || { tail -20 "$RUN/app-$SOCIETY.log"; fail "$SOCIETY did not answer on port $PORT"; }
+  wait_for "http://localhost:$PORT/sign-in" 200 || { tail -20 "$RUN/app-$SOCIETY.log"; fail "$SOCIETY did not answer on port $PORT"; }
   echo "READY $SOCIETY http://localhost:$PORT (process group $(cat "$APP_PID"))"
 }
 
@@ -160,8 +165,8 @@ doctor() {
   trust_api
   owned "$APP_PID" "$PORT" && ok "$SOCIETY listens on $PORT, started by this skill" ||
     fail "nothing this skill started listens on $PORT. Run: verify.sh launch $SOCIETY"
-  curl -s "http://localhost:$PORT/" | grep -q "$NAME" && ok "the sign-in page names $NAME" ||
-    fail "http://localhost:$PORT/ does not name $NAME; another app may hold the port"
+  curl -s "http://localhost:$PORT/sign-in" | grep -q "$NAME" && ok "the sign-in page names $NAME" ||
+    fail "http://localhost:$PORT/sign-in does not name $NAME; another app may hold the port"
   local talks
   talks=$(cd "$ROOT" && node --input-type=module -e "
     import postgres from 'postgres';
@@ -187,7 +192,7 @@ judge() {
 
 stop() {
   if alive "$APP_PID"; then kill -TERM "-$(cat "$APP_PID")" && echo "stopped $SOCIETY"; fi
-  rm -f "$APP_PID" "$RUN/$SOCIETY-state.json"
+  rm -f "$APP_PID" "$RUN/$SOCIETY-state.json" "$RUN/$SOCIETY-owner-state.json"
   local other
   for other in "$RUN"/app-*.pid; do alive "$other" && { echo "kept the conference API: $(basename "$other" .pid) still runs"; return; }; done
   if alive "$API_PID"; then kill -TERM "-$(cat "$API_PID")" && echo "stopped the conference API"; fi

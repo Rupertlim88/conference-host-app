@@ -1,6 +1,6 @@
 // Opens one host-app route in a real browser, runs the given steps, and saves an ARIA
 // snapshot and a screenshot. Usage is in ../SKILL.md; run it with `npx tsx`.
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -8,7 +8,7 @@ import nextEnv from "@next/env";
 import { signInForTest } from "@repo/host-backend/testing";
 import { chromium, devices } from "playwright";
 
-import { parseLook } from "./lib.mjs";
+import { holdsSession, parseLook } from "./lib.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const look = parseLook(process.argv.slice(2));
@@ -21,18 +21,20 @@ const evidence = join(root, ".verify/evidence", app.society);
 mkdirSync(run, { recursive: true });
 mkdirSync(evidence, { recursive: true });
 
-// One guest per launch: the first signed-in look creates it, later looks reuse its cookies.
-const statePath = join(run, `${app.society}-state.json`);
+// One guest per launch: the first signed-in look creates it, later looks reuse its cookies, and a look that signs out
+// leaves the next one to sign in again. An owner's looks sign in as the made-up owner the app's MATCHES_OWNERS names.
+const statePath = join(run, `${app.society}-${look.owner ? "owner-" : ""}state.json`);
+const saved = look.signedIn && existsSync(statePath) && holdsSession(JSON.parse(readFileSync(statePath, "utf8")));
 // A machine whose installed browser differs from Playwright's own names it in CHROMIUM_PATH.
 // eslint-disable-next-line turbo/no-undeclared-env-vars
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const context = await browser.newContext({
   baseURL,
   ...(look.device === "phone" ? { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } : { viewport: { width: 1280, height: 900 } }),
-  ...(look.signedIn && existsSync(statePath) ? { storageState: statePath } : {}),
+  ...(saved ? { storageState: statePath } : {}),
 });
-if (look.signedIn && !existsSync(statePath)) {
-  const { email, cookies } = await signInForTest(process.env, "localhost");
+if (look.signedIn && !saved) {
+  const { email, cookies } = await signInForTest(process.env, "localhost", look.owner ? app.owner : undefined);
   await context.addCookies(cookies);
   await context.storageState({ path: statePath });
   console.log(`signed in as ${email}`);
@@ -73,5 +75,6 @@ try {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
 } finally {
+  if (look.signedIn) await context.storageState({ path: statePath });
   await browser.close();
 }

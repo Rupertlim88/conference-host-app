@@ -21,14 +21,16 @@ export interface TestCookie {
 export async function signInForTest(
   env: Record<string, string | undefined>,
   domain: string,
+  email = `e2e-${randomUUID()}@example.com`,
 ): Promise<{ email: string; cookies: TestCookie[] }> {
   const config = readConfig(env);
   const { db, close } = connect(config.databaseUrl);
   try {
-    const email = `e2e-${randomUUID()}@example.com`;
     const auth = betterAuth({ ...authOptions(config, db), plugins: [testUtils()] });
-    const helpers = (await auth.$context).test;
-    const user = await helpers.saveUser(helpers.createUser({ email, name: "E2E Guest" }));
+    const { internalAdapter, test: helpers } = await auth.$context;
+    // A guest named by email is signed in again as the same person.
+    const found = await internalAdapter.findUserByEmail(email);
+    const user = found?.user ?? (await helpers.saveUser(helpers.createUser({ email, name: "E2E Guest" })));
     const cookies = (await helpers.getCookies({ userId: user.id, domain })) as TestCookie[];
     return { email, cookies };
   } finally {

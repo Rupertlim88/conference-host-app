@@ -1,17 +1,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { appFor, parseLook } from "./lib.mjs";
+import { appFor, holdsSession, parseLook } from "./lib.mjs";
 
 test("the host app, holding AMS's meeting, has its folder, port, name and conference id", () => {
   assert.deepEqual(appFor("ams"), {
     society: "ams",
-    dir: "graph",
+    dir: "site",
     port: 3001,
-    name: "Matches graph",
+    name: "AMS 2027 programme",
     conference: "ams-2027",
     schema: "ams2027",
-    sampleTalk: "493803",
+    sampleTalk: "498388",
+    owner: "owner@example.com",
   });
 });
 
@@ -27,10 +28,12 @@ test("a look names the society, the route and the evidence name, on a phone by d
     name: "talk",
     device: "phone",
     signedIn: true,
+    owner: false,
     steps: [],
   });
   assert.equal(parseLook(["ams", "/", "home", "--computer"]).device, "computer");
   assert.equal(parseLook(["ams", "/talks/493803", "gate", "--signed-out"]).signedIn, false);
+  assert.equal(parseLook(["ams", "/matches", "paste", "--owner"]).owner, true);
 });
 
 test("steps run in the order given", () => {
@@ -64,4 +67,11 @@ test("bad looks are refused with the reason", () => {
   assert.throws(() => parseLook(["ams", "/", "Bad Name"]), /name must be lowercase/);
   assert.throws(() => parseLook(["ams", "/", "x", "--click", "Save"]), /--click takes role=name/);
   assert.throws(() => parseLook(["ams", "/", "x", "--wobble"]), /unknown option --wobble/);
+});
+
+test("a saved browser state holds a session only while it keeps the sign-in cookie", () => {
+  const cookie = (name) => ({ name, value: "v", domain: "localhost", path: "/" });
+  assert.equal(holdsSession({ cookies: [cookie("better-auth.session_token")], origins: [] }), true);
+  assert.equal(holdsSession({ cookies: [], origins: [] }), false);
+  assert.equal(holdsSession({ cookies: [cookie("other")], origins: [] }), false);
 });

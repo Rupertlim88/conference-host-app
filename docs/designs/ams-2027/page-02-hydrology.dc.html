@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hydrology: a conference's page, with day tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#e8e3d9}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #243245;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateY(-34px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(239,91,42,.55),0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}100%{box-shadow:0 0 0 14px rgba(239,91,42,0),0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}}
+.scr{height:844px;display:flex;flex-direction:column;background:#f6f3ee;border:1px solid #d9d3c7;border-radius:24px;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#fff;box-shadow:0 1px 0 rgba(36,50,69,.08),0 4px 12px -8px rgba(36,50,69,.25);position:relative;z-index:2}
+.ib{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#243245}
+.mst{font-size:12.5px;font-weight:700;padding:5px 10px;background:#243245;color:#fff;border-radius:8px}
+.sub{display:flex;align-items:center;gap:8px;padding:10px 16px 6px;font-size:13px;color:#243245}
+.sub b{font-weight:700}
+.cnt{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:700;color:#c2410c}
+.dot{width:8px;height:8px;border-radius:50%;background:#ef5b2a;box-shadow:0 0 0 3px rgba(239,91,42,.18);flex:none}
+.scroll{flex:1;overflow-y:auto}
+.list{display:flex;flex-direction:column;gap:12px;padding:8px 16px 28px}
+.card{position:relative;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fff,#fcfbf8);border:1px solid rgba(36,50,69,.09);border-radius:16px;padding:14px 12px 14px 20px;
+  box-shadow:inset 0 1px 0 #fff,0 2px 0 #e4ddd0,0 8px 16px -10px rgba(36,50,69,.28)}
+.card::before{content:'';position:absolute;left:8px;top:14px;bottom:14px;width:4px;border-radius:3px;background:#dcd5c8}
+.bd{flex:1;min-width:0}
+.eb{font-size:12px;color:#6a7481;line-height:1.3}
+.tt{display:block;font-size:15.5px;font-weight:700;color:#243245;line-height:1.3;margin-top:1px}
+.inf{font-size:12px;color:#6a7481;margin-top:5px}
+.own{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#243245;color:#fff}
+.hot{border-color:rgba(239,91,42,.32);transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}
+.hot::before{background:linear-gradient(180deg,#ff9a6b,#ef5b2a)}
+.hot .eb{color:#c2410c;font-weight:600}
+.ml{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;font-weight:700;color:#c2410c}
+.plus{width:44px;height:44px;flex:none;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;line-height:1;color:#fff;
+  background:radial-gradient(circle at 35% 28%,#ffb38f,#ff7a45 45%,#e2481a);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(150,40,0,.35),0 6px 12px -4px rgba(226,72,26,.6)}
+.seebtn{height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border:0;border-radius:999px;font-weight:700;font-size:13px;color:#fff;margin-top:10px;
+  background:linear-gradient(180deg,#ff8a5c,#e2481a);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 12px -6px rgba(226,72,26,.7)}
+.badge{position:absolute;top:-9px;right:14px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#243245;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px -3px rgba(36,50,69,.5)}
+.tc{display:flex;flex-direction:column;gap:9px;color:#243245}
+.bridge{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700}
+.node{padding:4px 9px;border-radius:999px;white-space:nowrap}
+.node.you{background:#243245;color:#fff}
+.node.it{background:#ef5b2a;color:#fff}
+.wire{flex:1;display:flex;align-items:center;gap:6px;color:#c2410c;white-space:nowrap}
+.wire::before,.wire::after{content:'';flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#243245,#ef5b2a)}
+.q{font-size:20px;font-weight:800;line-height:1.3}
+.q span{background:linear-gradient(transparent 58%,#fde68a 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ttl{font-size:15.5px;font-weight:800;line-height:1.3}
+.full{font-size:12px;color:#6a7481;line-height:1.4;margin-top:2px}
+.why{margin:0;font-size:13.5px;line-height:1.5;color:#384250}
+.facts{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
+.facts>span{padding:5px 9px;border-radius:8px;background:#f2eee6;color:#384250}
+.facts .rel{background:#ffe9de;color:#c2410c}
+.acts{display:flex;gap:8px}
+.add{flex:1;height:46px;border:0;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(180deg,#33455d,#243245);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 3px 0 #16202e,0 8px 14px -8px rgba(36,50,69,.7)}
+.abs{height:46px;display:flex;align-items:center;padding:0 16px;border-radius:12px;font-weight:700;background:#fff;border:1px solid rgba(36,50,69,.14);box-shadow:0 2px 0 #e4ddd0}
+.ex{font-size:11px;color:#9ba4b0}
+.inset{margin-top:12px;padding:14px;border-radius:14px;background:#fff7f2;border:1px solid rgba(239,91,42,.18);animation:rise .28s cubic-bezier(.2,.8,.2,1)}
+.openwrap{display:block;padding:14px 12px 14px 20px}
+.openwrap .row{display:flex;align-items:center;gap:12px}
+.stack{position:relative}
+.stack>.card{z-index:2}
+.tuck{position:relative;z-index:1;display:flex;align-items:center;gap:8px;width:calc(100% - 28px);margin:-12px 14px 0;padding:20px 12px 9px;border:1px solid rgba(239,91,42,.28);border-top:0;border-radius:0 0 14px 14px;
+  background:#fff;text-align:left;font-size:12.5px;color:#243245;box-shadow:0 20px 34px -12px rgba(239,91,42,.55)}
+.tuck b{font-weight:800;color:#c2410c}
+.tuck em{font-style:normal;margin-left:auto;font-weight:800;color:#c2410c}
+.pulled{position:relative;z-index:1;margin:-12px 8px 0;padding:26px 14px 14px;border:1px solid rgba(239,91,42,.28);border-top:0;border-radius:0 0 18px 18px;background:#fff7f2;
+  box-shadow:0 20px 34px -12px rgba(239,91,42,.55);animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+.scrim{position:absolute;inset:0;z-index:5;background:rgba(36,50,69,.42);animation:fade .25s ease-out}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;max-height:80%;overflow-y:auto;background:#fffdf9;border-radius:24px 24px 0 0;padding:8px 18px 22px;
+  box-shadow:0 -12px 30px -10px rgba(36,50,69,.45);animation:sheet .32s cubic-bezier(.2,.8,.2,1)}
+.handle{width:40px;height:5px;border-radius:3px;background:#d0c8b9;margin:0 auto 8px}
+.sh{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sh .bd{padding-top:4px}
+.x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#f2eee6;font-size:22px;line-height:1;color:#243245}
+.pinwrap{position:relative}
+.pin{position:relative;margin:14px 0 4px 26px;padding:14px;border-radius:18px;background:#fffdf9;border:1px solid rgba(239,91,42,.25);
+  box-shadow:0 24px 40px -16px rgba(36,50,69,.5),0 4px 10px -4px rgba(36,50,69,.2);transform-origin:calc(100% - 34px) -12px;animation:pop .24s cubic-bezier(.2,.8,.2,1)}
+.pin::before{content:'';position:absolute;top:-8px;right:30px;width:16px;height:16px;background:#fffdf9;border-left:1px solid rgba(239,91,42,.25);border-top:1px solid rgba(239,91,42,.25);transform:rotate(45deg)}
+.modal{position:absolute;left:14px;right:14px;top:84px;max-height:calc(100% - 108px);z-index:6;overflow-y:auto;border-radius:22px;background:#fffdf9;
+  box-shadow:0 30px 60px -20px rgba(20,29,40,.7),0 0 0 1px rgba(255,255,255,.5);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.mh{position:relative;padding:16px 64px 16px 18px;background:linear-gradient(135deg,#ff8a5c,#e2481a);color:#fff;border-radius:22px 22px 0 0}
+.mh .eb{color:rgba(255,255,255,.85)}
+.mh .tt{color:#fff}
+.mh .x{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.22);color:#fff}
+.mb{padding:16px 18px 20px}
+.h1{margin:6px 16px 4px;font-size:24px;font-weight:800;color:#243245;letter-spacing:-.01em}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:6px 16px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ticket{flex:0 0 232px;scroll-snap-align:start;position:relative;text-align:left;border:0;border-radius:16px;padding:12px 14px 12px 14px;color:#fff;
+  background:linear-gradient(150deg,#33455d,#243245 60%);box-shadow:0 3px 0 #16202e,0 14px 22px -12px rgba(36,50,69,.7)}
+.ticket .n{position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:#ef5b2a;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ticket .c{font-size:12px;color:#ffb38f;font-weight:700}
+.ticket .s{font-size:15px;font-weight:800;line-height:1.25;margin-top:3px;padding-right:20px}
+.ticket .w{font-size:12px;color:#d0d8e3;margin-top:8px}
+.flash{animation:flash 1.2s ease-out 2}
+.stack{margin-bottom:6px}
+.stack.is-closed{transform:translateY(-2px);filter:drop-shadow(0 3px 0 #f1b79f) drop-shadow(0 10px 12px rgba(239,91,42,.46))}
+.stack>.card.hot{transform:none;box-shadow:inset 0 1px 0 #fff}
+.stack .tuck{border-color:rgba(239,91,42,.32);box-shadow:none}
+.stack.is-open{transform:translateY(-2px)}
+.stack .pulled{border-color:rgba(239,91,42,.32);box-shadow:0 3px 0 #f1b79f,0 16px 30px -12px rgba(239,91,42,.5)}
+
+.lbl{height:24px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#6a7481}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;font-size:13.5px;font-weight:700;color:#243245}
+.hero{margin:0 16px 8px;padding:16px 18px;border-radius:18px;background:linear-gradient(160deg,#364a64,#243245);color:#fff;box-shadow:0 3px 0 #16202e,0 14px 24px -14px rgba(36,50,69,.7)}
+.he{font-size:12.5px;color:#d0d8e3}
+.hh{font-size:24px;font-weight:800;line-height:1.2;margin-top:2px}
+.hi{font-size:12.5px;color:#d0d8e3;margin-top:4px}
+.mline{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:44px;padding:0 12px;border-radius:12px;background:#fff;color:#243245;font-size:13px;box-shadow:0 0 0 1px rgba(239,91,42,.4),0 8px 16px -8px rgba(239,91,42,.8)}
+.mline b{color:#c2410c}
+.mline em{margin-left:auto;font-style:normal;font-weight:800;color:#c2410c;white-space:nowrap}
+.tl{padding:2px 16px 28px}
+.dayb{position:sticky;top:0;z-index:4;margin:6px -16px 2px;padding:6px 16px;background:#f6f3ee}
+.dayb>span{display:block;padding:7px 14px;border-radius:10px;background:#243245;color:#fff;font-size:13.5px;font-weight:800;box-shadow:0 2px 0 #16202e}
+.slot{margin-top:8px}
+.slot-t{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:12.5px;font-weight:800;color:#6a7481}
+.slot-t::after{content:'';flex:1;height:1px;background:rgba(36,50,69,.12)}
+.it{margin-bottom:10px}
+.card.ses{align-items:flex-start;padding:12px 12px 12px 20px}
+.ses .tt{font-size:14.5px}
+.ses .plus{margin-top:4px}
+.no{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#f0f2f4;color:#243245;font-weight:800;font-size:11.5px}
+.no.none{display:none}
+.hot .no{background:#ffe9de;color:#c2410c}
+.quiet{display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 4px;font-size:12.5px;color:#7d8691;border-bottom:1px dashed rgba(36,50,69,.14)}
+.qd{width:6px;height:6px;border-radius:50%;background:#c9c1b2;flex:none}
+.qr{margin-left:auto;font-size:11.5px;color:#9ba4b0;white-space:nowrap}
+.credit{margin:14px 0 0;font-size:11.5px;line-height:1.45;color:#6a7481}
+.stack{scroll-margin-top:70px}
+/* idea 2: day tabs */
+.chips{position:sticky;top:0;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 16px 10px;background:#f6f3ee;box-shadow:0 8px 10px -10px rgba(36,50,69,.45)}
+.chip{position:relative;flex:none;min-width:50px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;border:1px solid rgba(36,50,69,.12);background:#fff;box-shadow:0 2px 0 #e4ddd0}
+.chip b{font-size:11.5px;font-weight:700;color:#6a7481}
+.chip span{font-size:17px;font-weight:800;line-height:1.1;color:#243245}
+.chip.on{background:#243245;border-color:#243245;box-shadow:0 3px 0 #16202e}
+.chip.on b{color:#d0d8e3}
+.chip.on span{color:#fff}
+.cdot{display:none;position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ef5b2a;box-shadow:0 0 0 3px rgba(239,91,42,.2)}
+.chip.has .cdot{display:block}
+.chip.has:not(.on){border-color:rgba(239,91,42,.45);box-shadow:0 2px 0 #f1b79f,0 8px 14px -8px rgba(239,91,42,.6)}
+.dayname{margin:14px 2px 4px;font-size:18px;font-weight:800}
+/* idea 3: a rail of times */
+.rrow{display:grid;grid-template-columns:44px 1fr;gap:8px}
+.rt{padding-top:10px;text-align:right}
+.rt b{display:block;font-size:14px;font-weight:800;color:#243245;line-height:1}
+.rt span{font-size:11px;font-weight:700;color:#9ba4b0}
+.rc{position:relative;padding:8px 0 4px 16px;border-left:2px solid #e0d9cc}
+.rc::before{content:'';position:absolute;left:-8px;top:12px;width:10px;height:10px;border-radius:50%;background:#f6f3ee;border:2px solid #c9c1b2}
+.rrow.hasm .rc::before{background:#ef5b2a;border-color:#ef5b2a;box-shadow:0 0 0 4px rgba(239,91,42,.2)}
+.rrow.hasm .rt b{color:#c2410c}
+/* idea 4: sessions at the same time, side by side */
+.ph2{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:12.5px;font-weight:800;color:#6a7481}
+.at.none{display:none}
+.at{padding:2px 8px;border-radius:999px;background:#f0f2f4;color:#243245;font-size:11.5px}
+.prow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 20px}
+.prow>div{flex:0 0 262px;scroll-snap-align:start}
+.prow .stack{margin-bottom:0}
+.pulled.wide{margin:-8px 0 8px;border-radius:18px;border-top:1px solid rgba(239,91,42,.32)}
+/* idea 5: the session opens to its posters */
+.plist{padding:22px 10px 10px}
+.plh{font-size:12px;font-weight:800;color:#6a7481;margin:0 4px 6px}
+.pp{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:8px 10px;border:0;border-radius:10px;background:none;text-align:left;font-size:12.5px;line-height:1.35;color:#384250}
+.pn{flex:none;min-width:30px;font-weight:800;color:#243245}
+.pt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hotp{min-height:44px;margin:4px 0;background:#fff;border:1px solid rgba(239,91,42,.4);box-shadow:0 3px 0 #f1b79f,0 12px 22px -12px rgba(239,91,42,.6);color:#243245;font-weight:600}
+.hotp em{flex:none;margin-left:auto;align-self:center;font-style:normal;font-weight:800;color:#c2410c}
+.pulled.inner{margin:-6px 2px 8px;padding:18px 12px 12px;border-radius:0 0 14px 14px}
+/* idea 6: days fold away */
+.fold{margin-bottom:10px}
+.foldh{width:100%;box-sizing:border-box;min-height:58px;text-align:left}
+.foldh .fw{font-size:15px;font-weight:800;color:#243245}
+.foldh .fc{margin-left:auto;font-size:12.5px;color:#6a7481}
+.foldh .chev{width:20px;text-align:center;color:#6a7481;font-weight:800}
+.fold.on>.foldh,.fold.on>.stack>.foldh{background:#243245;border-color:#243245;box-shadow:0 3px 0 #16202e}
+.fold.on .fw{color:#fff}
+.fold.on .fc,.fold.on .chev{color:#d0d8e3}
+.fold.on .foldh::before{background:#4f637c}
+.fbody{padding:4px 0 2px}
+
+.chip{flex:1 1 0;min-width:0}
+button.mline{width:100%;border:0;font-family:inherit;text-align:left;cursor:pointer}
+
+.hero .mline{margin-top:14px;padding:10px 0 0;min-height:44px;border-radius:0;background:none;box-shadow:none;border-top:1px solid rgba(255,255,255,.16);color:#d0d8e3}
+.hero .mline b,.hero .mline em{color:#ffa77c}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 820px; height: 880px; display: flex; gap: 40px; background: #e8e3d9; color: #243245; font: 15px/1.5 'Plus Jakarta Sans', system-ui, sans-serif">
+  <sc-for list="{{screens}}" as="s" hint-placeholder-count="2">
+    <div style="width: 390px; display: flex; flex-direction: column; gap: 12px">
+      <div class="lbl">{{s.label}}</div>
+      <div class="scr">
+        <div class="top"><button class="ib" aria-label="Sign in" style="width: auto; gap: 6px; padding: 0 6px; font-size: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"></path></svg>Sign in</button><span class="mst">MST</span><div style="flex: 1"></div><button class="ib" aria-label="Alerts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"></path></svg></button><button class="ib" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button><button class="ib" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+        <div class="scroll">
+<sc-if value="{{s.top}}" hint-placeholder-val="{{true}}">
+  <a class="back" href="#top">‹ Conferences and Symposia</a>
+  <div class="hero"><div class="he">41st Conference on</div><div class="hh">Hydrology</div><div class="hi">Mon 11 – Thu 14 Jan · AMS 2027, Denver</div>
+    <button class="mline" onClick="{{s.show}}"><span class="dot"></span><span><b>1 talk matches yours</b> · Thu 3:00 PM</span><em>Show ›</em></button></div>
+</sc-if>
+<div class="chips"><sc-for list="{{s.chips}}" as="c" hint-placeholder-count="6"><button class="chip {{c.cls}}" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}"><b>{{c.wd}}</b><span>{{c.dd}}</span><i class="cdot"></i></button></sc-for></div>
+<div class="tl">
+  <sc-for list="{{s.days}}" as="d" hint-placeholder-count="1">
+    <div class="dayname">{{d.name}}</div>
+    <sc-for list="{{d.slots}}" as="t" hint-placeholder-count="3"><div class="slot"><div class="slot-t">{{t.time}}</div>
+  <sc-for list="{{t.items}}" as="i" hint-placeholder-count="2"><div class="it"><sc-if value="{{i.quiet}}" hint-placeholder-val="{{false}}"><div class="quiet"><span class="qd"></span><span>{{i.title}}</span><span class="qr">{{i.room}}</span></div></sc-if>
+<sc-if value="{{i.plain}}" hint-placeholder-val="{{true}}"><div class="card ses"><div class="bd"><div class="eb"><b class="no {{i.nocls}}">{{i.num}}</b>{{i.kind}}</div><a class="tt" href="#top">{{i.title}}</a><div class="inf">{{i.info}}</div></div></div></sc-if>
+<sc-if value="{{i.match}}" hint-placeholder-val="{{false}}"><div class="stack {{i.state}}" id="{{i.anchor}}">
+  <div class="card hot ses"><div class="bd"><div class="eb"><b class="no {{i.nocls}}">{{i.num}}</b>{{i.kind}}</div><a class="tt" href="#top">{{i.title}}</a><div class="inf">{{i.info}}</div></div><button class="plus" onClick="{{i.toggle}}" aria-label="{{i.aria}}" aria-expanded="{{i.open}}">{{i.sign}}</button></div>
+  <sc-if value="{{i.closed}}" hint-placeholder-val="{{true}}"><button class="tuck" onClick="{{i.toggle}}" aria-label="{{i.aria}}"><span class="dot"></span><span><b>{{i.x.time}}</b> {{i.x.short}}</span><em>Why ›</em></button></sc-if>
+  <sc-if value="{{i.open}}" hint-placeholder-val="{{false}}"><div class="pulled"><div class="tc">
+  <div class="bridge"><span class="node you">Your talk</span><span class="wire">{{i.x.kind}}</span><span class="node it">{{i.x.num}}</span></div>
+  <div class="q"><span>{{i.x.q}}</span></div>
+  <div><div class="ttl">{{i.x.short}}</div><div class="full">{{i.x.title}} · {{i.x.num}}</div></div>
+  <p class="why">{{i.x.why}}</p>
+  <div class="facts"><span>{{i.x.day}} · {{i.x.time}}</span><span>{{i.x.room}}</span><span class="rel">{{i.x.rel}}</span></div>
+  <div class="acts"><button class="add">Add to my schedule</button><a class="abs" href="#top">Abstract</a></div>
+</div></div></sc-if>
+</div></sc-if></div></sc-for>
+</div></sc-for>
+  </sc-for>
+  <p class="credit">Conference and session details from the American Meteorological Society (AMS) 2027 programme. Matches are examples written for this mock-up.</p>
+</div>
+        </div>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":820,"height":880}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { o0: {}, o1: {}, d0: 11, d1: 14, j0: false, j1: true };
+  }
+  renderVals() {
+    const P = {"title": "41st Conference on Hydrology", "days": [{"day": "Tuesday, January 5", "date": 5, "slots": [{"start": "1:00 PM", "end": "2:00 PM", "items": [{"kind": "Virtual Poster Session", "num": "", "title": "Online Poster Showcase Zoom #1", "quiet": false, "talks": 0, "id": ""}]}]}, {"day": "Sunday, January 10", "date": 10, "slots": [{"start": "2:30 PM", "end": "3:30 PM", "items": [{"kind": "Event", "num": "", "title": "Newcomers Welcome and Information Exchange", "quiet": true, "room": "401"}]}, {"start": "6:00 PM", "end": "7:45 PM", "items": [{"kind": "Event", "num": "", "title": "Annual Meeting Welcome & Annual Awards Ceremony/Business Meeting", "quiet": true, "room": "Mile High 1"}]}]}, {"day": "Monday, January 11", "date": 11, "slots": [{"start": "8:30 AM", "end": "9:45 AM", "items": [{"kind": "Joint Session", "num": "J1B", "title": "Building Urban and Community Resilience to Increasing Hydrometeorological Extremes I", "quiet": false, "chairs": ["Alka Tiwari", "Megan Fowler", "Mariana Goodall Cains", "Venkataraman Lakshmi", "Environmental Engineering"], "room": "304", "talks": 5, "id": "76792"}]}, {"start": "8:30 AM", "end": "10:00 AM", "items": [{"kind": "Joint Session", "num": "J1A", "title": "Extreme Precipitation I", "quiet": false, "chairs": ["Kelly M. Mahoney", "Sarah Marie Trojniak", "Nanette Hosenfeld", "Alyssa L Griffin"], "room": "303", "talks": 6, "id": "76794"}]}, {"start": "10:00 AM", "end": "10:45 AM", "items": [{"kind": "", "num": "", "title": "Coffee Break", "quiet": true}]}, {"start": "10:45 AM", "end": "12:00 PM", "items": [{"kind": "Joint Session", "num": "J2A", "title": "Extreme Precipitation II", "quiet": false, "chairs": ["Kelly M. Mahoney", "Sarah Marie Trojniak", "Nanette Hosenfeld", "Alyssa L Griffin"], "room": "303", "talks": 5, "id": "76795"}, {"kind": "Joint Session", "num": "J2B", "title": "Building Urban and Community Resilience to Increasing Hydrometeorological Extremes II", "quiet": false, "chairs": ["Alka Tiwari", "Megan Fowler", "Mariana Goodall Cains", "Venkataraman Lakshmi", "Environmental Engineering"], "room": "304", "talks": 5, "id": "76793"}]}, {"start": "12:45 PM", "end": "1:05 PM", "items": [{"kind": "", "num": "", "title": "Daily Weather Briefings", "quiet": true, "room": "207"}]}, {"start": "1:45 PM", "end": "2:45 PM", "items": [{"kind": "Session", "num": "3B", "title": "National and Human Security Aspects of Water Resources", "quiet": false, "chairs": ["Francisco Munoz-Arriola", "Lauren F. Stuart", "Anna M. Wilson"], "room": "304", "talks": 4, "id": "76810"}]}, {"start": "1:45 PM", "end": "3:00 PM", "items": [{"kind": "Joint Session", "num": "J3A", "title": "Extreme Precipitation III", "quiet": false, "chairs": ["Kelly M. Mahoney", "Sarah Marie Trojniak", "Alyssa L Griffin", "Nanette Hosenfeld"], "room": "303", "talks": 5, "id": "76796"}]}, {"start": "3:00 PM", "end": "4:30 PM", "items": [{"kind": "", "num": "", "title": "Formal Poster Viewing and Coffee Break", "quiet": true}, {"kind": "Poster Session", "num": "", "title": "Building Urban and Community Resilience to Increasing Hydrometeorological Extremes", "quiet": false, "chairs": ["Alka Tiwari", "Planetary Sciences", "Megan Fowler", "Mariana Goodall Cains", "Venkataraman Lakshmi", "Environmental Engineering"], "room": "Hall A", "talks": 3, "id": "75548"}, {"kind": "Poster Session", "num": "", "title": "Extreme Precipitation", "quiet": false, "chairs": ["Alyssa L Griffin", "Nanette Hosenfeld", "Kelly M. Mahoney", "Sarah Marie Trojniak"], "room": "Hall A", "talks": 13, "id": "75684"}, {"kind": "Poster Session", "num": "", "title": "National and Human Security Aspects of Water Resources", "quiet": false, "chairs": ["Francisco Munoz-Arriola", "Lauren F. Stuart", "Anna M. Wilson", "Water Extremes", "Francisco Munoz-Arriola", "Lauren F. Stuart", "Anna M. Wilson", "Water Extremes"], "room": "Hall A", "talks": 1, "id": "75705"}]}, {"start": "4:30 PM", "end": "6:00 PM", "items": [{"kind": "Joint Session", "num": "J4A", "title": "Extreme Precipitation IV", "quiet": false, "chairs": ["Kelly M. Mahoney", "Sarah Marie Trojniak", "Alyssa L Griffin", "Nanette Hosenfeld"], "room": "303", "talks": 6, "id": "76797"}, {"kind": "Session", "num": "4B", "title": "Urban Hydrology and Flood Risks", "quiet": false, "chairs": ["Ranjan Muttiah", "Benjamin Choat"], "room": "304", "talks": 6, "id": "76834"}]}]}, {"day": "Tuesday, January 12", "date": 12, "slots": [{"start": "8:30 AM", "end": "10:00 AM", "items": [{"kind": "Joint Session", "num": "J5A", "title": "Extreme Precipitation V", "quiet": false, "chairs": ["Kelly M. Mahoney", "Sarah Marie Trojniak", "Alyssa L Griffin", "Nanette Hosenfeld"], "room": "303", "talks": 6, "id": "76798"}, {"kind": "Session", "num": "5B", "title": "From Snowpack to Society: Advancing Snow Hydrology Science and Applications to Empower Communities I", "quiet": false, "chairs": ["Eunsang Cho", "Melissa Wrzesien", "Engela Sthapit", "Carrie Vuyovich"], "room": "304", "talks": 6, "id": "76799"}]}, {"start": "10:00 AM", "end": "10:45 AM", "items": [{"kind": "", "num": "", "title": "Coffee Break", "quiet": true}]}, {"start": "10:45 AM", "end": "12:00 PM", "items": [{"kind": "Lecture", "num": "6", "title": "Robert E. Horton Lecture", "quiet": false, "chairs": ["Eric J. Anderson"], "room": "303", "talks": 1, "id": "76654"}]}, {"start": "12:45 PM", "end": "1:05 PM", "items": [{"kind": "", "num": "", "title": "Daily Weather Briefings", "quiet": true, "room": "207"}]}, {"start": "1:45 PM", "end": "3:00 PM", "items": [{"kind": "Panel Discussion", "num": "7", "title": "Managing the Colorado River Basin in an Era of Aridification", "quiet": false, "chairs": ["Janice L. Bytheway", "Eric J. Anderson", "Molly Woloszyn", "William Farmer", "Adrienne Michelle Marshall", "Benét Duncan", "David Raff", "Mark Olalde"], "room": "108", "talks": 1, "id": "75525"}]}, {"start": "3:00 PM", "end": "4:30 PM", "items": [{"kind": "", "num": "", "title": "Formal Poster Viewing and Coffee Break", "quiet": true}, {"kind": "Poster Session", "num": "", "title": "From Snowpack to Society: Advancing Snow Hydrology Science and Applications to Empower Communities", "quiet": false, "chairs": ["Melissa Wrzesien", "Engela Ryan Sthapit", "Carrie Vuyovich"], "room": "Hall A", "talks": 6, "id": "75781"}, {"kind": "Poster Session", "num": "", "title": "Urban Hydrology and Flood Risks", "quiet": false, "room": "Hall A", "talks": 2, "id": "75564"}]}, {"start": "4:30 PM", "end": "6:00 PM", "items": [{"kind": "Session", "num": "8A", "title": "Large-Scale Flood Modeling, Forecasting, Analysis, and Management: Innovations and Applications I", "quiet": false, "chairs": ["Ganesh R Ghimire", "Sudershan Gangrade", "Shih-Chieh Kao", "Mario Morales-Hernández"], "room": "303", "talks": 6, "id": "76808"}, {"kind": "Session", "num": "8B", "title": "From Snowpack to Society: Advancing Snow Hydrology Science and Applications to Empower Communities II", "quiet": false, "chairs": ["Eunsang Cho", "Melissa Wrzesien", "Engela Sthapit", "Carrie Vuyovich"], "room": "304", "talks": 6, "id": "76800"}]}]}, {"day": "Wednesday, January 13", "date": 13, "slots": [{"start": "8:30 AM", "end": "10:00 AM", "items": [{"kind": "Joint Session", "num": "J9B", "title": "Remote Sensing of Precipitation at Regional, Continental, and Global Scales: Estimation, Evaluation, and Applications I", "quiet": false, "chairs": ["Janice L. Bytheway", "Haonan Chen", "Jason Apke", "Lihang Zhou"], "room": "304", "talks": 6, "id": "76813"}, {"kind": "Session", "num": "9A", "title": "Large-Scale Flood Modeling, Forecasting, Analysis, and Management: Innovations and Applications II", "quiet": false, "chairs": ["Ganesh R Ghimire", "Sudershan Gangrade", "Shih-Chieh Kao", "Mario Morales-Hernández"], "room": "303", "talks": 6, "id": "76807"}]}, {"start": "10:00 AM", "end": "10:45 AM", "items": [{"kind": "", "num": "", "title": "Coffee Break", "quiet": true}]}, {"start": "10:45 AM", "end": "12:00 PM", "items": [{"kind": "Joint Session", "num": "J10B", "title": "Remote Sensing of Precipitation at Regional, Continental, and Global Scales: Estimation, Evaluation, and Applications II", "quiet": false, "chairs": ["Janice L. Bytheway", "Haonan Chen", "Jason Apke", "Lihang Zhou"], "room": "304", "talks": 5, "id": "76814"}, {"kind": "Session", "num": "10A", "title": "Large-Scale Flood Modeling, Forecasting, Analysis, and Management: Innovations and Applications III", "quiet": false, "chairs": ["Ganesh R Ghimire", "Sudershan Gangrade", "Shih-Chieh Kao", "Mario Morales-Hernández"], "room": "303", "talks": 5, "id": "76809"}]}, {"start": "12:45 PM", "end": "1:05 PM", "items": [{"kind": "", "num": "", "title": "Daily Weather Briefings", "quiet": true, "room": "207"}]}, {"start": "1:45 PM", "end": "3:00 PM", "items": [{"kind": "Joint Session", "num": "J11B", "title": "Remote Sensing of Precipitation at Regional, Continental, and Global Scales: Estimation, Evaluation, and Applications III", "quiet": false, "chairs": ["Janice L. Bytheway", "Haonan Chen"], "room": "304", "talks": 5, "id": "76815"}, {"kind": "Session", "num": "11A", "title": "Land-Atmosphere Interactions in a Changing Climate I", "quiet": false, "chairs": ["Kirsten L. Findell", "Megan Fowler", "Patricia M. Lawston Parker"], "room": "303", "talks": 5, "id": "76803"}, {"kind": "Joint Session", "num": "J11B", "title": "Advancements in Drought Prediction and Analysis", "quiet": false, "chairs": ["Joshua K. Roundy", "Architectural Engineering", "Hailan Wang", "Michael Hobbins", "Jason A. Otkin"], "room": "102", "talks": 5, "id": "75786"}]}, {"start": "3:00 PM", "end": "4:30 PM", "items": [{"kind": "", "num": "", "title": "Formal Poster Viewing and Coffee Break", "quiet": true}, {"kind": "Poster Session", "num": "", "title": "Land-Atmosphere Interactions in a Changing Climate", "quiet": false, "chairs": ["Megan Fowler", "Joshua K. Roundy", "Architectural Engineering", "Patricia M. Lawston Parker"], "room": "Hall A", "talks": 6, "id": "75798"}, {"kind": "Poster Session", "num": "", "title": "Large-Scale Flood Modeling, Forecasting, Analysis, and Management: Innovations and Applications", "quiet": false, "chairs": ["Sudershan Gangrade", "Shih-Chieh Kao", "Mario Morales-Hernández"], "room": "Hall A", "talks": 5, "id": "75571"}, {"kind": "Poster Session", "num": "", "title": "Remote Sensing of Precipitation at Regional, Continental, and Global Scales: Estimation, Evaluation, and Applications", "quiet": false, "chairs": ["Janice L. Bytheway", "Haonan Chen", "Jason Apke", "Lihang Zhou", "Galina Chirokova"], "room": "Hall A", "talks": 7, "id": "75435"}]}, {"start": "4:30 PM", "end": "6:00 PM", "items": [{"kind": "Session", "num": "12A", "title": "Land-Atmosphere Interactions in a Changing Climate II", "quiet": false, "chairs": ["Kirsten L. Findell", "Megan Fowler", "Patricia M. Lawston Parker"], "room": "303", "talks": 6, "id": "76804"}, {"kind": "Session", "num": "12B", "title": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes I", "quiet": false, "chairs": ["Katie van Werkhoven", "Steven J. Burian", "Greg M. McFarquhar", "Humberto Vergara", "Jonathan J. Gourley"], "room": "304", "talks": 6, "id": "76787"}]}, {"start": "7:00 PM", "end": "9:00 PM", "items": [{"kind": "Event", "num": "", "title": "Wednesday Night Live: Après-Ski", "quiet": true, "room": "Bluebird Ballroom"}]}]}, {"day": "Thursday, January 14", "date": 14, "slots": [{"start": "8:30 AM", "end": "10:00 AM", "items": [{"kind": "Joint Session", "num": "J13C", "title": "Innovations in Drought: Integrating Data, Surface Processes, and Impacts for Improved Monitoring and Prediction I", "quiet": false, "chairs": ["Lauren E. L. Lowman", "Rachel Maya Robinson", "Andrew J. Hoell", "Jordan I. Christian"], "room": "401", "talks": 6, "id": "76801"}, {"kind": "Session", "num": "13A", "title": "Land-Atmosphere Interactions in a Changing Climate III", "quiet": false, "chairs": ["Kirsten L. Findell", "Megan Fowler", "Joshua K. Roundy", "Architectural Engineering", "Patricia M. Lawston Parker"], "room": "303", "talks": 6, "id": "76806"}, {"kind": "Session", "num": "13B", "title": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes II", "quiet": false, "chairs": ["Katie van Werkhoven", "Steven J. Burian", "Greg M. McFarquhar", "Humberto Vergara", "Jonathan J. Gourley"], "room": "304", "talks": 6, "id": "76788"}]}, {"start": "10:00 AM", "end": "10:45 AM", "items": [{"kind": "", "num": "", "title": "Exhibit Hall Breakfast", "quiet": true, "room": "Hall F"}]}, {"start": "10:45 AM", "end": "12:00 PM", "items": [{"kind": "Joint Session", "num": "J14C", "title": "Innovations in Drought: Integrating Data, Surface Processes, and Impacts for Improved Monitoring and Prediction II", "quiet": false, "chairs": ["Joshua K. Roundy", "Architectural Engineering", "Lauren E. L. Lowman", "Rachel Maya Robinson", "Andrew J. Hoell", "Jordan I. Christian"], "room": "401", "talks": 5, "id": "76802"}, {"kind": "Session", "num": "14A", "title": "The Earth's Water Cycle: Variability, Changes, and Extremes I", "quiet": false, "chairs": ["Guiling Wang", "Kyle R. Knipper", "Yelin Jiang"], "room": "303", "talks": 5, "id": "76821"}, {"kind": "Session", "num": "14B", "title": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes III", "quiet": false, "chairs": ["Katie van Werkhoven", "Steven J. Burian", "Humberto Vergara", "Jonathan J. Gourley"], "room": "304", "talks": 5, "id": "76789"}]}, {"start": "12:45 PM", "end": "1:05 PM", "items": [{"kind": "", "num": "", "title": "Daily Weather Briefings", "quiet": true, "room": "207"}]}, {"start": "1:45 PM", "end": "3:00 PM", "items": [{"kind": "Joint Session", "num": "J15C", "title": "Precipitation Processes and Observations for Atmospheric, Land Surface, and Hydrological Modeling I", "quiet": false, "chairs": ["Andrew J. Newman", "Viviana Maggioni", "Samantha Hartke", "Infrastructure Engineering", "Youcun Qi"], "room": "401", "talks": 5, "id": "76811"}, {"kind": "Session", "num": "15A", "title": "The Earth's Water Cycle: Variability, Changes, and Extremes II", "quiet": false, "chairs": ["Guiling Wang", "Kyle R. Knipper", "Yelin Jiang"], "room": "303", "talks": 5, "id": "76822"}, {"kind": "Session", "num": "15B", "title": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes IV", "quiet": false, "chairs": ["Katie van Werkhoven", "Steven J. Burian", "Humberto Vergara", "Jonathan J. Gourley"], "room": "304", "talks": 5, "id": "76790"}]}, {"start": "2:00 PM", "end": "3:00 PM", "items": [{"kind": "Joint Session", "num": "J15", "title": "From Data to Decisions: Innovations in User-Driven Drought Monitoring and Communication for Decision Making I", "quiet": false, "chairs": ["Molly Woloszyn", "Trent W. Ford", "Eleanor Hasenbeck", "Liz Cox", "Daniel J. Brouillette", "Allysa Rose Dallmann", "Planetary Sciences", "Jared J. Rennie"], "room": "405", "talks": 4, "id": "75760"}]}, {"start": "3:00 PM", "end": "4:30 PM", "items": [{"kind": "", "num": "", "title": "Formal Poster Viewing and Coffee Break", "quiet": true}, {"kind": "Poster Session", "num": "", "title": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes", "quiet": false, "chairs": ["Katie van Werkhoven", "Steven J. Burian", "Greg M. McFarquhar", "Humberto Vergara", "Jonathan J. Gourley"], "room": "Hall A", "talks": 10, "id": "75775"}, {"kind": "Poster Session", "num": "", "title": "Innovations in Drought: Integrating Data, Surface Processes, and Impacts for Improved Monitoring and Prediction", "quiet": false, "chairs": ["Lauren E. L. Lowman", "Rachel Maya Robinson", "Andrew J. Hoell", "Jordan I. Christian"], "room": "Hall A", "talks": 5, "id": "75794"}, {"kind": "Poster Session", "num": "", "title": "Precipitation Processes and Observations for Atmospheric, Land Surface, and Hydrological Modeling", "quiet": false, "chairs": ["Viviana Maggioni", "Samantha Hartke", "Infrastructure Engineering", "Youcun Qi"], "room": "Hall A", "talks": 2, "id": "75788"}, {"kind": "Poster Session", "num": "", "title": "The Earth's Water Cycle: Variability, Changes, and Extremes", "quiet": false, "chairs": ["Guiling Wang", "Yelin Jiang", "Kyle R. Knipper"], "room": "Hall A", "talks": 7, "id": "75648"}]}, {"start": "4:30 PM", "end": "5:45 PM", "items": [{"kind": "Joint Session", "num": "J16", "title": "From Data to Decisions: Innovations in User-Driven Drought Monitoring and Communication for Decision Making II", "quiet": false, "chairs": ["Liz Cox", "Molly Woloszyn", "Trent Ford", "Jared J. Rennie", "Daniel J. Brouillette", "Allysa Rose Dallmann", "Planetary Sciences", "Eleanor Hasenbeck"], "room": "405", "talks": 5, "id": "77091"}]}, {"start": "4:30 PM", "end": "6:00 PM", "items": [{"kind": "Joint Session", "num": "J16C", "title": "Precipitation Processes and Observations for Atmospheric, Land Surface, and Hydrological Modeling II", "quiet": false, "chairs": ["Andrew J. Newman", "Viviana Maggioni", "Samantha Hartke", "Infrastructure Engineering", "Youcun Qi"], "room": "401", "talks": 6, "id": "76812"}, {"kind": "Session", "num": "16A", "title": "The Earth's Water Cycle: Variability, Changes, and Extremes III", "quiet": false, "chairs": ["Guiling Wang", "Kyle R. Knipper", "Yelin Jiang"], "room": "303", "talks": 6, "id": "76823"}, {"kind": "Session", "num": "16B", "title": "Advancing the Hydrology–Meteorology Interface: From Atmospheric Forcing to Societal Outcomes V", "quiet": false, "chairs": ["Katie van Werkhoven", "Steven J. Burian", "Greg M. McFarquhar", "Humberto Vergara", "Jonathan J. Gourley"], "room": "304", "talks": 6, "id": "76791"}]}]}]}, X = {"num": "874", "short": "Floods after the fire", "kind": "same question", "title": "Assembly and Quantitative Analysis of Burn Scar Induced Flash Flood and Debris Flow Events in Colorado (2000-2025)", "q": "What harm follows a wildfire, and where?", "why": "You follow a fire’s smoke downwind; this poster follows the floods it leaves behind.", "day": "Thu 14 Jan", "time": "3:00 PM", "room": "Hall A, poster", "rel": "The day after your talk"}, PL = [["874", "Assembly and Quantitative Analysis of Burn Scar Induced Flash Flood and Debris Flow Events in Colorado (2000-2025)"], ["875", "Propagating Tropical Cyclone Forecast Uncertainty from Atmospheric Forcing to Flood Impacts"], ["876", "Investigating Spatial Error of QPE and QPF in the Northern Great Plains for Increased Agricultural Productivity"], ["877", "A Scenario-Based Decision-Support Tool for Flash Flood Forecasting"], ["878", "Where and When Is Seasonal Flood Risk Predictable? An Assessment Using GFDL SPEAR and Hydrological Models"], ["879", "Atmospheric Column Conditions Help Resolve Precipitation Phase Uncertainty in Complex Terrain"], ["880", "Meteorology of December 18 - 19, 2025 Pacific Northwest Atmospheric River and Associated Impacts"], ["881", "A Hydrologic Digital Twin: Integrating Earth Observations, Data Assimilation, and Machine Learning"], ["882", "FLDAS3-Global: An Advanced Hydrologic Model to Assess the Impact of Climate Extremes on Food Security"], ["883", "Urban Land-Surface and Grid-Spacing Controls on Simulated Flash-Flood Response"]];
+    const self = this;
+    const toMin = (t) => { const [hm, ap] = t.split(' '); let [h, m] = hm.split(':').map(Number); if (ap === 'PM' && h !== 12) h += 12; if (ap === 'AM' && h === 12) h = 0; return h * 60 + m; };
+    const set = (key, patch) => () => self.setState({ [key]: { ...self.state[key], ...patch } });
+    const flip = (key, name) => () => self.setState({ [key]: { ...self.state[key], [name]: !self.state[key][name] } });
+    const room = (r) => r ? (/^\d/.test(r) ? 'Room ' + r : r) : '';
+    const count = (n, kind) => n ? n + ' ' + (kind.includes('Poster') ? 'poster' : 'talk') + (n === 1 ? '' : 's') : '';
+    const chair = (c) => c && c.length ? c[0] + (c.length > 1 ? ' and co-chairs' : '') : '';
+    const item = (it, key, n) => {
+      const match = it.id === '75775', st = self.state[key];
+      const open = match && !!st.m;
+      return {
+        ...it, quiet: !!it.quiet, plain: !it.quiet && !match, match, open, closed: match && !open,
+        state: open ? 'is-open' : 'is-closed', sign: open ? '−' : '+', x: X, anchor: 'm' + n, room: room(it.room),
+        info: [room(it.room), count(it.talks, it.kind), chair(it.chairs)].filter(Boolean).join(' · '),
+        nocls: it.num ? '' : 'none',
+        info2: [room(it.room), count(it.talks, it.kind)].filter(Boolean).join(' · '),
+        kcls: /Poster/.test(it.kind) ? 'k-post' : /Panel/.test(it.kind) ? 'k-panel' : /Lecture|Keynote/.test(it.kind) ? 'k-lect' : 'k-talk',
+        aria: (open ? 'Hide' : 'Show') + ' your match in this session', toggle: flip(key, 'm'),
+        posters: PL.map(([num, title]) => {
+          const mine = num === X.num, po = mine && !!st.p;
+          return { num, title, x: X, plain: !mine, match: mine, open: po, toggle: flip(key, 'p') };
+        })
+      };
+    };
+    const slot = (t, key, n) => {
+      const items = t.items.map((it) => ({ ...item(it, key, n), tm: t.start }));
+      const m = items.find((i) => i.match);
+      const sessions = items.filter((i) => !i.quiet), quiets = items.filter((i) => i.quiet);
+      const [hm, ap] = t.start.split(' ');
+      return {
+        time: t.start + (t.end ? ' – ' + t.end : ''), hm, ap, items, sessions, quiets, hasRow: sessions.length > 0,
+        at: sessions.length > 1 ? sessions.length + ' at once' : (sessions.length ? '1 session' : ''),
+        cls: m ? 'hasm' : '', atcls: sessions.length ? '' : 'none', m: m || { x: X }, openMatch: !!m && m.open
+      };
+    };
+    const days = (key, n, from) => P.days
+      .filter((d) => !from || d.date >= from[0])
+      .map((d) => ({
+        ...d, name: d.day,
+        count: ((c) => c ? c + ' session' + (c === 1 ? '' : 's') : 'Meeting events')(d.slots.reduce((a, t) => a + t.items.filter((i) => !i.quiet).length, 0)),
+        mcls: d.slots.some((t) => t.items.some((i) => i.id === '75775')) ? 'on' : '',
+        slots: d.slots.filter((t) => !from || d.date > from[0] || toMin(t.start) >= toMin(from[1])).map((t) => slot(t, key, n))
+      }));
+
+    const screen = (n, label, top) => {
+      const key = 'o' + n, pick = self.state['d' + n];
+      const chips = P.days.map((d) => {
+        const has = d.slots.some((t) => t.items.some((i) => i.id === '75775'));
+        return { wd: d.day.slice(0, 3), dd: String(d.date), on: d.date === pick, cls: (d.date === pick ? 'on ' : '') + (has ? 'has' : ''),
+          aria: d.day + (has ? ', holds your match' : ''), pick: () => self.setState({ ['d' + n]: d.date, ['j' + n]: false }) };
+      });
+      const from = self.state['j' + n] && pick === 14 ? [14, '3:00 PM'] : null;
+      return { label, top, anchor: 'm' + n, chips, days: days(key, n, from).filter((d) => d.date === pick),
+        show: () => self.setState({ ['d' + n]: 14, ['j' + n]: true }) };
+    };
+    return { screens: [
+      screen(0, 'ARRIVING ON THE PAGE', true),
+      screen(1, 'AFTER TAPPING SHOW, THURSDAY 3:00 PM', false)
+    ] };
+  }
+}
+</script>
+</body>
+</html>

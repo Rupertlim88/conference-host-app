@@ -1,10 +1,24 @@
-import { amsTables, connect, createDemoSettings, createOrganiserStore, createGuestData, createProgramme, createSyncLog, createTestSets, loadRows, type Db } from "@repo/host-store";
+import {
+  amsTables,
+  connect,
+  createDemoSettings,
+  createGuestData,
+  createOrganiserStore,
+  createProgramme,
+  createPublished,
+  createSavedMatches,
+  createSyncLog,
+  createTestSets,
+  type Db,
+  loadRows,
+} from "@repo/host-store";
 import { migrateStore } from "@repo/host-store/migrate";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, test } from "vitest";
 
 import type { ConferenceApi } from "../src/matching-api";
 import { appRouter } from "../src/server";
+import { siteContext } from "../src/site-router";
 import { createCallerFactory, type Context } from "../src/gate";
 import { rows as baseRows } from "./programme";
 
@@ -55,6 +69,7 @@ describe.skipIf(!url)("organiser and developer procedures", { timeout: 60_000 },
     testSets: createTestSets(db, "ams"),
     api,
     settings,
+    site: siteContext({ published: createPublished(db, "ams"), saved: createSavedMatches(db, "ams"), owners: [] }),
     conferences: [],
     viewer,
     ...over,

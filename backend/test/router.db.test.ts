@@ -1,5 +1,18 @@
 import { migrateStore } from "@repo/host-store/migrate";
-import { amsTables, connect, createDemoSettings, createOrganiserStore, createGuestData, createProgramme, createSyncLog, createTestSets, loadRows, type Db } from "@repo/host-store";
+import {
+  amsTables,
+  connect,
+  createDemoSettings,
+  createGuestData,
+  createOrganiserStore,
+  createProgramme,
+  createPublished,
+  createSavedMatches,
+  createSyncLog,
+  createTestSets,
+  type Db,
+  loadRows,
+} from "@repo/host-store";
 import type { Restriction } from "@repo/contracts";
 import { TRPCError } from "@trpc/server";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -7,6 +20,7 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import type { ConferenceApi, RestrictedAnswer } from "../src/matching-api";
 import { unconfiguredApi } from "../src/matching-api";
 import { appRouter } from "../src/server";
+import { siteContext } from "../src/site-router";
 import { createCallerFactory, type Context } from "../src/gate";
 import { graphConferences } from "../src/graph-conferences";
 import { rows } from "./programme";
@@ -39,6 +53,7 @@ describe.skipIf(!url)("appRouter", { timeout: 60_000 }, () => {
       api: api({ status: "unavailable" }),
       settings: { apiAddress: null, keySet: false },
       conferences: graphConferences({ society: "ams", store, api: api({ status: "unavailable" }), url: null, keys: {}, pubmed: { papers: async () => new Map() }, saved: () => unconfiguredApi }),
+      site: siteContext({ published: createPublished(db, "ams"), saved: createSavedMatches(db, "ams"), owners: [] }),
       viewer,
       ...ctx,
     });

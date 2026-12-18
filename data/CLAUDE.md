@@ -27,4 +27,6 @@ Everything else is a lower level, written by Claude to carry out these specifica
 
 6. **Data is gathered gently.** Where a society offers a public download, it is used; where pages must be read one by one, they are read slowly enough never to burden the society's site, and each page is read once and kept.
 
-7. **The whole published programme is loaded, and a test set chooses which of its talks the demo holds.** The load, run from one of the computers that look after the database, stores every talk AMS publishes. The demo holds and shows only the talks of the latest test set, or the sample until a test set arrives. Choosing which loaded talks the demo holds is not loading: the host app does it when a test set arrives, and every session and conference stays.
+7. **The whole published programme is loaded, the site shows all of it, and a test set chooses which of its talks the demo holds.** The load, run from one of the computers that look after the database, stores every talk AMS publishes, and the site shows AMS's whole published programme. The demo holds, and sends to the matching API, only the talks of the latest test set, or the sample until a test set arrives. Choosing which loaded talks the demo holds is not loading: the host app does it when a test set arrives, and every session and conference stays.
+
+8. **The newest matches the site shows are kept in the database, as the conference API gave them.** Each time an owner pastes or fetches new matches, they replace the ones before, so the site always shows the newest.

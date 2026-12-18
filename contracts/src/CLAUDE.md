@@ -72,3 +72,14 @@ Everything else is a lower level, written by Claude to carry out these specifica
    *How:* code alone: zod schemas, with types inferred from them; the pasted abstract's limits taken from the host
    app's copy of the conference API's contract.
    *File:* `graph.ts`
+
+8. **The site's pages and its matches have fixed forms.** Each of the five pages has one form, holding the programme
+   as the page shows it, with every time on the meeting's clock to the minute and AMS's ids as strings, and the
+   matches it marks, each with what it shares with your talk and why the two meet, in the API's words, within the
+   conference API's limits for them. A page names its conference, session or talk by AMS's id, and a day by its date.
+   A paste is text of at most four million characters, and may name the talk its matches are for; asking the API
+   names a talk. What the matches are, how and when they came, and what pasting or asking answered, saved or
+   refused with the reason, each have one form.
+   *How:* code alone: zod schemas, with types inferred from them; the limits of what the API wrote taken from the host
+   app's copy of the conference API's contract.
+   *File:* `site.ts`

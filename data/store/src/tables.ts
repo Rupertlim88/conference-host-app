@@ -234,6 +234,20 @@ function societyTables(schemaName: string) {
     storedAt: instant("stored_at").notNull().defaultNow(),
   });
 
+  /** The newest matches the site shows, in one row: the conference API's answers exactly as given, the talk they are
+   *  for, and whether they were pasted or fetched from the API. */
+  const savedMatches = schema.table(
+    "saved_matches",
+    {
+      id: smallint("id").primaryKey().default(1),
+      answers: jsonb("answers").$type<unknown[]>().notNull(),
+      source: text("source").$type<"paste" | "api">().notNull(),
+      yourTalk: text("your_talk").notNull(),
+      savedAt: instant("saved_at").notNull().defaultNow(),
+    },
+    (t) => [check("saved_matches_source", sql`${t.source} in ('paste', 'api')`)],
+  );
+
   return {
     schema,
     meeting,
@@ -251,6 +265,7 @@ function societyTables(schemaName: string) {
     wholePeople,
     wholeTalkPeople,
     testSet,
+    savedMatches,
   };
 }
 
@@ -278,6 +293,7 @@ export const {
   wholePeople: amsWholePeople,
   wholeTalkPeople: amsWholeTalkPeople,
   testSet: amsTestSet,
+  savedMatches: amsSavedMatches,
 } = amsTables;
 
 export const authSchema = pgSchema("sign_in");

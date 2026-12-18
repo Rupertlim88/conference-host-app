@@ -5,7 +5,7 @@ import { testUtils } from "better-auth/plugins";
 import { sql } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
-import { authOptions, viewerFrom } from "../src/gate";
+import { authOptions, signOut, viewerFrom } from "../src/gate";
 import type { HostConfig } from "../src/server";
 
 const url = process.env.HOST_BACKEND_TEST_DATABASE_URL;
@@ -16,6 +16,7 @@ const config: HostConfig = {
   authUrl: "http://localhost:3001",
   cronSecret: null,
   testerToken: null,
+  owners: [],
   google: null,
   api: null,
   otherKeys: {},
@@ -54,5 +55,22 @@ describe.skipIf(!url)("sign-in", { timeout: 60_000 }, () => {
 
   test("no session is no viewer", async () => {
     expect(await viewerFrom(auth, new Headers())).toBeNull();
+  });
+
+  test("signing out ends the session, clears its cookie and sends the browser to the sign-in page", async () => {
+    const helpers = (await auth.$context).test;
+    const user = await helpers.saveUser(helpers.createUser({ email: "leaving@example.com", name: "Leaving" }));
+    const { headers } = await helpers.login({ userId: user.id });
+    const res = await signOut(auth, new Request("http://localhost:3001/api/sign-out", { method: "POST", headers }));
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("/sign-in");
+    expect(res.headers.getSetCookie().some((c) => /session_token=;/.test(c))).toBe(true);
+    expect(await viewerFrom(auth, headers)).toBeNull();
+  });
+
+  test("signing out with no session still sends the browser to the sign-in page", async () => {
+    const res = await signOut(auth, new Request("http://localhost:3001/api/sign-out", { method: "POST" }));
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toBe("/sign-in");
   });
 });

@@ -1,4 +1,4 @@
-# Host the matches graph on Vercel and Supabase
+# Host the site on Vercel and Supabase
 
 This guide puts the host app online on free tiers. One Supabase project holds the data, and the app is a Vercel Hobby project. The owner does every step that creates an account, a project or a secret, in each service's own dashboard. Secrets go straight into those dashboards, never into the repository or a chat.
 
@@ -11,11 +11,11 @@ You need these:
 - a Vercel access token, saved once as the conference API repository's `VERCEL_TOKEN` secret, so its key workflow can hand this project its key (section 5)
 - this repository on your machine, with `npm install` done, for the one-off load
 
-A key lasts the number of days it is issued for, at most a year. When it expires, the graph's matches for AMS and the tester's sends stop until the key workflow hands over a new one (section 5).
+A key lasts the number of days it is issued for, at most a year. When it expires, asking the conference API for matches and the tester's sends stop until the key workflow hands over a new one (section 5). The pages keep showing the saved matches.
 
 ## 1. Create the database
 
-1. In Supabase, create a project on the free plan, in West US (Oregon). The app's functions run beside it, in Portland, Oregon (`pdx1`), as `graph/vercel.json` sets: every request asks the database several times in a row, so the two must be close. If the database is ever in another region, set `regions` in that file to the Vercel region nearest it.
+1. In Supabase, create a project on the free plan, in West US (Oregon). The app's functions run beside it, in Portland, Oregon (`pdx1`), as `site/vercel.json` sets: every request asks the database several times in a row, so the two must be close. If the database is ever in another region, set `regions` in that file to the Vercel region nearest it.
 2. Open **Connect** and copy two connection strings, each with the database password filled in:
    - the **transaction pooler** string (port 6543), which the app uses
    - the **session pooler** string (port 5432), which you use from your machine
@@ -48,7 +48,7 @@ Import the repository:
 
 | Project setting | Value |
 | --- | --- |
-| Root Directory | `graph` |
+| Root Directory | `site` |
 | Framework Preset | Next.js |
 | Node.js Version | 24.x |
 | Include files outside the root directory | on |
@@ -68,6 +68,7 @@ In the project, open **Settings**, then **Environment Variables**, and add these
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | from step 3 | yes |
 | `CONFERENCE_API_URL` | set by the conference API's key workflow, below | no |
 | `CONFERENCE_API_KEY` | set by the conference API's key workflow, below | yes |
+| `MATCHES_OWNERS` | the email addresses, separated by commas, of the people who may change the site's matches. Without it, nobody can | no |
 | `CRON_SECRET` | the output of `openssl rand -hex 24` | yes |
 | `TESTER_TOKEN` | optional: the output of `openssl rand -hex 24`, at least 32 characters. Without it, the tester's requests answer 503 | yes |
 
@@ -77,14 +78,16 @@ The app checks every setting when it starts and names each one that is wrong. Se
 
 ## 6. Deploy and send the programme
 
-1. Deploy the project to production.
-2. The programme reaches the conference API when the tester sends a test set (below). No page sends it.
+1. Apply any new migrations to the hosted database first ("Change the schema later", below). The site needs the table that keeps its matches.
+2. Deploy the project to production.
+3. The programme reaches the conference API when the tester sends a test set (below). No page sends it.
 
 ## 7. Check that it works
 
-1. On the app's address, sign in with a Google account. The matches graph opens, on the demo's fixed abstract, and draws its matches.
-2. Choose **Paste an abstract**, paste one of the conference's papers, and check that its matches are drawn.
-3. In the Vercel project, open **Schedules**, then **Cron Jobs**. `/api/keep-alive` runs daily at 06:00 UTC, at any minute within that hour. Its log shows status 200. Supabase pauses a free project that goes unused, and this daily database read keeps the project in use.
+1. On the app's address, sign in with a Google account. The site opens on its first page, the conferences and symposia.
+2. As an owner, open **Matches** in the menu. Paste the match JSON the conference API printed and choose **Save the matches**, or give a talk's id and choose **Ask the conference API**. The status line says what was saved.
+3. Open the first page and the Meeting Calendar, and check that the talks matching your talk are marked.
+4. In the Vercel project, open **Schedules**, then **Cron Jobs**. `/api/keep-alive` runs daily at 06:00 UTC, at any minute within that hour. Its log shows status 200. Supabase pauses a free project that goes unused, and this daily database read keeps the project in use.
 
 ## Let a tester send test sets
 
@@ -115,4 +118,4 @@ HOST_DATABASE_URL='<session pooler string>' npm run migrate --workspace=@repo/ho
 
 - Google sign-in works only on the production addresses, because the client lists only those callbacks. Preview deployments show the sign-in page but cannot complete it.
 - A test set's send stops at its 5-minute deadline, which is also the longest a Hobby function may run (300 seconds). A send to the local conference API took about 2 seconds.
-- Anyone with a Google account can sign in and use the matches graph, by the owner's decision. Nothing a signed-in visitor can call edits or sends the programme.
+- Anyone with a Google account can sign in and use the site, by the owner's decision. Nothing a signed-in visitor can call edits or sends the programme, and only the owners in `MATCHES_OWNERS` can change the matches.
