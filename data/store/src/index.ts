@@ -12,14 +12,5 @@ export { zonedInstant } from "./time";
 export { createSyncLog, STALE_AFTER_MINUTES, type SyncCounts, type SyncLog } from "./sync-log";
 export { createWholeProgramme, type WholeProgramme, type WholeProgrammeStore, type WholeSession, type WholeTalk } from "./whole-programme";
 export { createTestSets, type TestSets } from "./test-set";
-export {
-  createPublished,
-  type Published,
-  type PublishedMeeting,
-  type PublishedSession,
-  type PublishedStore,
-  type PublishedTalk,
-  type PublishedTalkDetail,
-  type PublishedTrack,
-} from "./published";
+export { createPublished, type Published, type PublishedMeeting, type PublishedSession, type PublishedStore, type PublishedTalk, type PublishedTalkDetail, type PublishedTrack } from "./published";
 export { createSavedMatches, type SavedMatches, type SavedMatchesStore } from "./saved-matches";
