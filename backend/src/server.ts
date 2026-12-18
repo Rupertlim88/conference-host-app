@@ -19,7 +19,7 @@ import { z } from "zod";
 
 import { attendeeRoutes } from "./attendee-router";
 import { developerRouter, organiserRouter } from "./console-router";
-import { authOptions, createCallerFactory, router, viewerFrom, type Context } from "./gate";
+import { authOptions, createCallerFactory, router, signOut, viewerFrom, type Context } from "./gate";
 import { graphRouter } from "./graph";
 import { graphConferences, OTHER_CONFERENCES } from "./graph-conferences";
 import { savedApiFor } from "./saved-api";
@@ -202,6 +202,7 @@ function build(env: Record<string, string | undefined>) {
     config,
     viewer,
     handleAuth: (req: Request) => auth.handler(req),
+    handleSignOut: (req: Request) => signOut(auth, req),
     handleKeepAlive: (req: Request) => keepAlive(req, config.cronSecret, () => store.ping()),
     handleProgrammeMap: (req: Request) => tester(req, () => answerProgrammeMap(whole, conference)),
     handleTestSet: (req: Request) => tester(req, () => takeTestSet(req, { conference, whole, testSets, store, log, api })),

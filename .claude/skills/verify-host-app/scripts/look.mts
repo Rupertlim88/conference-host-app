@@ -21,8 +21,9 @@ const evidence = join(root, ".verify/evidence", app.society);
 mkdirSync(run, { recursive: true });
 mkdirSync(evidence, { recursive: true });
 
-// One guest per launch: the first signed-in look creates it, later looks reuse its cookies.
-const statePath = join(run, `${app.society}-state.json`);
+// One guest per launch: the first signed-in look creates it, later looks reuse its cookies. An owner's looks sign in as
+// the made-up owner the app's MATCHES_OWNERS names.
+const statePath = join(run, `${app.society}-${look.owner ? "owner-" : ""}state.json`);
 // A machine whose installed browser differs from Playwright's own names it in CHROMIUM_PATH.
 // eslint-disable-next-line turbo/no-undeclared-env-vars
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -32,7 +33,7 @@ const context = await browser.newContext({
   ...(look.signedIn && existsSync(statePath) ? { storageState: statePath } : {}),
 });
 if (look.signedIn && !existsSync(statePath)) {
-  const { email, cookies } = await signInForTest(process.env, "localhost");
+  const { email, cookies } = await signInForTest(process.env, "localhost", look.owner ? app.owner : undefined);
   await context.addCookies(cookies);
   await context.storageState({ path: statePath });
   console.log(`signed in as ${email}`);

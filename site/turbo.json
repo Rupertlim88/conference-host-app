@@ -1,0 +1,10 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tags": ["site"],
+  "tasks": {
+    "e2e": {
+      "passThroughEnv": ["CHROMIUM_PATH", "PLAYWRIGHT_BASE_URL"]
+    }
+  }
+}

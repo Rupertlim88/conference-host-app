@@ -34,6 +34,24 @@ export async function viewerFrom(auth: SessionReader, headers: Headers): Promise
   return { id, name, email, image: image ?? null };
 }
 
+/** Better Auth's sign-out, as signing out uses it. */
+interface SessionEnder {
+  api: { signOut: (opts: { headers: Headers; asResponse: true }) => Promise<Response> };
+}
+
+/** Ends the session behind the request's cookies, clears them, and sends the browser to the sign-in page; with no
+ *  session, or when the session cannot be ended, it still sends the browser there. */
+export async function signOut(auth: SessionEnder, req: Request): Promise<Response> {
+  const res = new Response(null, { status: 303, headers: { location: "/sign-in", "cache-control": "no-store" } });
+  try {
+    const ended = await auth.api.signOut({ headers: req.headers, asResponse: true });
+    for (const cookie of ended.headers.getSetCookie()) res.headers.append("set-cookie", cookie);
+  } catch (error) {
+    console.error("Signing out failed:", error);
+  }
+  return res;
+}
+
 /** What the developer console may show about the API settings: never the key itself. */
 export interface ApiSettings {
   apiAddress: string | null;

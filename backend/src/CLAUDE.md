@@ -37,13 +37,15 @@ Everything else is a lower level, written by Claude to carry out these specifica
 3. **Every request passes one gate: only a signed-in guest gets in, and errors never show their insides.** Anyone with
    a Google account may sign in, through Better Auth, choosing their account each time, when Google is set up. Every
    request for the programme, the consoles, the matches graph or the site is refused without a signed-in guest, with "Sign in to see the
-   programme."; only the question of who is signed in is open to everyone. An unexpected error tells the browser only
+   programme."; only the question of who is signed in is open to everyone. Signing out ends the guest's session,
+   clears its cookies and sends the browser to the sign-in page. An unexpected error tells the browser only
    "Something went wrong", with no stack, unless the app runs in development mode. The gate also fixes what every
    request carries: the store, the organiser's store, the run log, the demo's settings, the latest test set, the matching API, the API's
    settings without the key, the matches graph's conferences, the site's programme, its matches and its owners,
    and the signed-in guest.
-   *How:* code alone: Better Auth reads the session from the request's cookies; every request but "who is signed in" is
-   built on one tRPC middleware that refuses a request with no guest; tRPC's error formatter strips internal errors.
+   *How:* code alone: Better Auth reads the session from the request's cookies, and ends it when the guest signs out;
+   every request but "who is signed in" is built on one tRPC middleware that refuses a request with no guest; tRPC's
+   error formatter strips internal errors.
    *File:* `gate.ts`
 
 ### The attendee app

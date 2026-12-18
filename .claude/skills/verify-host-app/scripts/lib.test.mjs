@@ -6,12 +6,13 @@ import { appFor, parseLook } from "./lib.mjs";
 test("the host app, holding AMS's meeting, has its folder, port, name and conference id", () => {
   assert.deepEqual(appFor("ams"), {
     society: "ams",
-    dir: "graph",
+    dir: "site",
     port: 3001,
-    name: "Matches graph",
+    name: "AMS 2027 programme",
     conference: "ams-2027",
     schema: "ams2027",
     sampleTalk: "493803",
+    owner: "owner@example.com",
   });
 });
 
@@ -27,10 +28,12 @@ test("a look names the society, the route and the evidence name, on a phone by d
     name: "talk",
     device: "phone",
     signedIn: true,
+    owner: false,
     steps: [],
   });
   assert.equal(parseLook(["ams", "/", "home", "--computer"]).device, "computer");
   assert.equal(parseLook(["ams", "/talks/493803", "gate", "--signed-out"]).signedIn, false);
+  assert.equal(parseLook(["ams", "/matches", "paste", "--owner"]).owner, true);
 });
 
 test("steps run in the order given", () => {
