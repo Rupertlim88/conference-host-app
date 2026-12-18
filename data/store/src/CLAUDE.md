@@ -164,7 +164,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
     affiliations are read only for the one talk a page shows. Nothing the demo holds, no organiser's edit and no test
     set's layout changes what it reads.
     *How:* code alone: SQL through Drizzle on the sessions' published columns and the whole programme's talks.
-    *File:* needed
+    *File:* `published.ts`
 
 ### The demo's settings
 
@@ -184,4 +184,4 @@ Everything else is a lower level, written by Claude to carry out these specifica
     API, and when, and replaces the matches before in one step; before anything is saved there are none. Who saved
     them is not kept.
     *How:* code alone: one row, written and read through Drizzle.
-    *File:* needed
+    *File:* `saved-matches.ts`
