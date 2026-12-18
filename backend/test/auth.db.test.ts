@@ -16,6 +16,7 @@ const config: HostConfig = {
   authUrl: "http://localhost:3001",
   cronSecret: null,
   testerToken: null,
+  owners: [],
   google: null,
   api: null,
   otherKeys: {},

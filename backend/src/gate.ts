@@ -8,6 +8,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import type { GraphConference } from "./graph-conferences";
 import type { ConferenceApi } from "./matching-api";
 import type { HostConfig } from "./server";
+import type { SiteContext } from "./site-router";
 
 /** Better Auth settings for one hosted copy. Anyone with a Google account may sign in, because this is a demo. Tests add plugins to these same settings. */
 export function authOptions(config: HostConfig, db: Db) {
@@ -49,6 +50,8 @@ export interface Context {
   settings: ApiSettings;
   /** The conferences the matches graph can show, the meeting's first. */
   conferences: GraphConference[];
+  /** The site's programme, its matches and its owners. */
+  site: SiteContext;
   viewer: (Viewer & { id: string }) | null;
 }
 

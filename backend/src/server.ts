@@ -6,6 +6,8 @@ import {
   createGuestData,
   createOrganiserStore,
   createProgramme,
+  createPublished,
+  createSavedMatches,
   createSyncLog,
   createTestSets,
   createWholeProgramme,
@@ -28,6 +30,7 @@ import { createPubmed } from "./pubmed";
 import { answerRecommendations } from "./recommendations";
 import { takeTestSet } from "./test-set";
 import { testerOnly } from "./tester-token";
+import { siteContext, siteRouter } from "./site-router";
 
 const optional = z.preprocess((v) => (v === "" ? undefined : v), z.string().optional());
 const optionalKey = z.preprocess((v) => (v === "" ? undefined : v), z.string().min(16).optional());
@@ -45,6 +48,11 @@ const WebAddress = z
     return protocol === "https:" || LOCAL_HOSTS.has(hostname);
   }, "must use https unless it is on this machine");
 const optionalAddress = z.preprocess((v) => (v === "" ? undefined : v), WebAddress.optional());
+/** Email addresses separated by commas; blank entries are skipped, and an unset setting names nobody. */
+const emailList = z.preprocess(
+  (v) => (typeof v === "string" ? v.split(",").map((s) => s.trim()).filter(Boolean) : []),
+  z.array(z.email()),
+);
 
 const EnvSchema = z
   .object({
@@ -59,6 +67,7 @@ const EnvSchema = z
     ...Object.fromEntries(OTHER_KEY_SETTINGS.map((name) => [name, optionalKey])),
     CRON_SECRET: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(16).optional()),
     TESTER_TOKEN: z.preprocess((v) => (v === "" ? undefined : v), z.string().min(32).optional()),
+    MATCHES_OWNERS: emailList,
   });
 
 /** Settings that come together or not at all. They are checked on the raw settings, so a pair is named even when
@@ -90,6 +99,8 @@ export interface HostConfig {
   cronSecret: string | null;
   /** The secret every tester request carries; with none, the tester's requests are switched off. */
   testerToken: string | null;
+  /** The email addresses of the owners who may change the site's matches; with none, nobody can. */
+  owners: string[];
 }
 
 /** Parses settings once, naming every setting that is wrong. */
@@ -117,6 +128,7 @@ export function readConfig(env: Record<string, string | undefined>): HostConfig 
     })),
     cronSecret: e.CRON_SECRET ?? null,
     testerToken: e.TESTER_TOKEN ?? null,
+    owners: e.MATCHES_OWNERS,
   };
 }
 
@@ -126,13 +138,19 @@ export function safeApiAddress(url: string): string {
   return `${u.origin}${u.pathname}`;
 }
 
-export const appRouter = router({ organiser: organiserRouter, developer: developerRouter, graph: graphRouter, ...attendeeRoutes });
+export const appRouter = router({
+  site: siteRouter,
+  organiser: organiserRouter,
+  developer: developerRouter,
+  graph: graphRouter,
+  ...attendeeRoutes,
+});
 
 export type AppRouter = typeof appRouter;
 
-/** The requests the web app serves: only the matches graph's. The attendee app's and the consoles' stay in the
- *  router above, for a UI brought back from the archive, but no front end is served them. */
-export const graphApiRouter = router({ graph: graphRouter });
+/** The requests the web app serves: only the site's. The attendee app's, the consoles' and the matches graph's stay
+ *  in the router above, for a front end brought back from the archive, but no front end is served them. */
+export const siteApiRouter = router({ site: siteRouter });
 
 export const createHostCaller = createCallerFactory(appRouter);
 /** The router called directly, as server components use it. */
@@ -170,6 +188,13 @@ function build(env: Record<string, string | undefined>) {
     pubmed: createPubmed(),
     saved: savedApiFor,
   });
+  const site = siteContext({
+    published: createPublished(db, config.society),
+    saved: createSavedMatches(db, config.society),
+    owners: config.owners,
+  });
+  /** What every request carries, as the guest given. */
+  const context = (guest: Context["viewer"]): Context => ({ store, organiser, log, demo, testSets, api, settings, conferences, site, viewer: guest });
   /** A tester's request, handled only with the secret token. */
   const tester = (req: Request, handle: () => Promise<Response>) => testerOnly(req, config.testerToken, handle);
 
@@ -181,15 +206,14 @@ function build(env: Record<string, string | undefined>) {
     handleProgrammeMap: (req: Request) => tester(req, () => answerProgrammeMap(whole, conference)),
     handleTestSet: (req: Request) => tester(req, () => takeTestSet(req, { conference, whole, testSets, store, log, api })),
     handleRecommendations: (req: Request) => tester(req, () => answerRecommendations(req, { store, testSets, log, api })),
-    /** The router for server components, as the person behind these headers. */
     /** The router as a guest the page has already looked up, so a page looks its guest up only once. */
-    callerFor: (guest: Context["viewer"]): HostCaller => createHostCaller({ store, organiser, log, demo, testSets, api, settings, conferences, viewer: guest }),
+    callerFor: (guest: Context["viewer"]): HostCaller => createHostCaller(context(guest)),
     handleTrpc: (req: Request) =>
       fetchRequestHandler({
         endpoint: "/api/trpc",
         req,
-        router: graphApiRouter,
-        createContext: async () => ({ store, organiser, log, demo, testSets, api, settings, conferences, viewer: await viewer(req.headers) }),
+        router: siteApiRouter,
+        createContext: async () => context(await viewer(req.headers)),
         onError({ path, error }) {
           if (error.code === "INTERNAL_SERVER_ERROR") console.error(`tRPC error on ${path ?? "?"}:`, error);
         },

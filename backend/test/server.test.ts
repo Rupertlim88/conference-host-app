@@ -2,7 +2,7 @@ import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { describe, expect, test } from "vitest";
 
 import type { Context } from "../src/gate";
-import { graphApiRouter, readConfig, safeApiAddress } from "../src/server";
+import { readConfig, safeApiAddress, siteApiRouter } from "../src/server";
 
 const base = {
   HOST_SOCIETY: "ams",
@@ -23,6 +23,7 @@ describe("readConfig", () => {
       otherKeys: {},
       cronSecret: null,
       testerToken: null,
+      owners: [],
     });
   });
   test("the key for each other conference the graph can show is in a setting of its own, at least 16 characters, and needs the API's address", () => {
@@ -67,6 +68,11 @@ describe("readConfig", () => {
     expect(readConfig({ ...base, TESTER_TOKEN: "t".repeat(32) }).testerToken).toBe("t".repeat(32));
     expect(() => readConfig({ ...base, TESTER_TOKEN: "t".repeat(31) })).toThrow(/TESTER_TOKEN/);
   });
+  test("the owners who may change the site's matches are email addresses separated by commas, and none when unset", () => {
+    expect(readConfig({ ...base, MATCHES_OWNERS: "" }).owners).toEqual([]);
+    expect(readConfig({ ...base, MATCHES_OWNERS: " a@example.org, B@Example.org ,," }).owners).toEqual(["a@example.org", "B@Example.org"]);
+    expect(() => readConfig({ ...base, MATCHES_OWNERS: "a@example.org, not an address" })).toThrow(/MATCHES_OWNERS/);
+  });
   test("Google sign-in needs both its client id and secret", () => {
     const google = { GOOGLE_CLIENT_ID: "id", GOOGLE_CLIENT_SECRET: "secret" };
     expect(readConfig({ ...base, ...google }).google).toEqual({ clientId: "id", clientSecret: "secret" });
@@ -90,18 +96,20 @@ describe("the requests the front end is served", () => {
     const res = await fetchRequestHandler({
       endpoint: "/api/trpc",
       req: new Request(`http://localhost/api/trpc/${path}`),
-      router: graphApiRouter,
+      router: siteApiRouter,
       createContext: async () => ({ viewer: guest }) as unknown as Context,
     });
     return (await res.json()) as { error?: { data: { code: string } } };
   }
 
-  test("are only the matches graph's two requests", () => {
-    expect(Object.keys(graphApiRouter._def.procedures).sort()).toEqual(["graph.fromText", "graph.view"]);
+  test("are only the site's requests", () => {
+    expect(Object.keys(siteApiRouter._def.procedures).sort()).toEqual(
+      ["site.ask", "site.calendar", "site.conference", "site.conferences", "site.matches", "site.paste", "site.session", "site.talk"],
+    );
   });
 
-  test("never include the consoles' or the attendee app's, even for a signed-in guest", async () => {
-    for (const path of ["developer.settings", "organiser.papers", "talks.get", "viewer"]) {
+  test("never include the consoles', the attendee app's or the matches graph's, even for a signed-in guest", async () => {
+    for (const path of ["developer.settings", "organiser.papers", "talks.get", "viewer", "graph.view"]) {
       expect((await ask(path)).error?.data.code, path).toBe("NOT_FOUND");
     }
   });

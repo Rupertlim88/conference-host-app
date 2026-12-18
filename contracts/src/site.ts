@@ -209,7 +209,8 @@ export const MatchesStateSchema = z.strictObject({
       answers: count,
       matches: count,
       held: count,
-      talksFor: z.array(ConferenceRefSchema),
+      // The API's own ids for the talks it answered about, which may be any partner's ids.
+      talksFor: z.array(z.strictObject({ id: z.string(), title: z.string() })),
     })
     .nullable(),
 });

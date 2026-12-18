@@ -292,7 +292,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
      listed twice keeping its first listing; each carries its kind, its score, what it shares with your talk, and why
      the two meet, in the main talk's description, as the API wrote it.
    *How:* code alone: pure functions, each answer checked with the host app's copy of the conference API's contract.
-   *File:* needed
+   *File:* `site-matches.ts`
 
 22. **Each of the site's five pages is made from AMS's published programme and your talk's matches.** A match counts
    only where the programme holds its talk; everything else on the pages is the programme as AMS published it, its
@@ -315,7 +315,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
    - A page asked for a conference, session, talk or day the programme does not hold is not found.
    *How:* code alone: pure functions from the store's published programme and the matches to each page's form in the
    host app's contract.
-   *File:* needed
+   *File:* `site-pages.ts`
 
 23. **The site's requests give each page behind the gate, and only an owner can change the matches.**
    - **The pages.** Each page's request reads the published programme, kept for ten minutes in each process, and the
@@ -332,7 +332,7 @@ Everything else is a lower level, written by Claude to carry out these specifica
    - **Refusals.** A request from anyone but an owner to change the matches is refused as forbidden, and changes
      nothing.
    *How:* code alone: tRPC procedures behind the gate, the owners' addresses compared without regard to case.
-   *File:* needed
+   *File:* `site-router.ts`
 
 ### Staying on
 
