@@ -36,7 +36,13 @@ load_env() {
 
 # A pid file names the process group this script started; alive means that group still runs.
 alive() { [ -f "$1" ] && kill -0 "-$(cat "$1")" 2>/dev/null; }
-listener() { lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1; }
+# lsof finds the listener on a Mac; some Linux containers hide it from lsof, and fuser still sees it there.
+listener() {
+  local pid
+  pid=$(lsof -nP -iTCP:"$1" -sTCP:LISTEN -t 2>/dev/null | head -1)
+  [ -n "$pid" ] || pid=$(fuser -n tcp "$1" 2>/dev/null | awk '{print $1}')
+  echo "$pid"
+}
 owned() { local pid; pid=$(listener "$2"); [ -n "$pid" ] && alive "$1" && [ "$(ps -o pgid= -p "$pid" | tr -d ' ')" = "$(cat "$1")" ]; }
 http_code() { curl -s -o /dev/null -w '%{http_code}' "$@" || true; }
 api_code() { http_code --cacert "$TLS_CERT" "$@"; }

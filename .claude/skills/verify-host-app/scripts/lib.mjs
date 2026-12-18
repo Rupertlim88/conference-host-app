@@ -3,7 +3,7 @@
 import { fileURLToPath } from "node:url";
 
 const APPS = {
-  ams: { dir: "site", port: 3001, name: "AMS 2027 programme", conference: "ams-2027", schema: "ams2027", sampleTalk: "493803", owner: "owner@example.com" },
+  ams: { dir: "site", port: 3001, name: "AMS 2027 programme", conference: "ams-2027", schema: "ams2027", sampleTalk: "498388", owner: "owner@example.com" },
 };
 
 export function appFor(society) {
@@ -57,4 +57,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const value = appFor(society)[field];
   if (value === undefined) throw new Error(`no field ${JSON.stringify(field)}`);
   console.log(value);
+}
+
+/** Whether a browser state Playwright saved still carries the host app's sign-in cookie. Signing out clears it. */
+export function holdsSession(state) {
+  return state.cookies.some((cookie) => cookie.name.endsWith("session_token"));
 }
